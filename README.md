@@ -18,6 +18,7 @@ https://kuce26.github.io/SW-Test/
 | `files/cpp-basics.pdf` | 「C++ 기초 문법 (개념서 · 준비편)」. 10장. 장 번호가 「C++ 문법」 문제와 같아요 |
 | `files/ds-algo-concept.pdf` | 「자료구조 · 알고리즘 (개념서 · A형)」. 0장(준비)과 유형별 단원과 번호가 같은 12장, 부록. 앞쪽에 1월 1일부터 평일 2시간씩의 학습 계획표 |
 | `files/video-00-start.mp4` ~ `video-12-shortest-path.mp4` | 0~12장 설명 영상 13편(편마다 2~3분). 언어와 상관없는 개념만 그림과 우리말 풀이 순서로 설명해요. 음성은 합성 음성(Supertonic 3)이에요 |
+| `files/video-cpp-01-io.mp4` ~ `video-cpp-10-pointer-debug.mp4` | C++ 기초 문법 1~10장 설명 영상 10편(편마다 2~3분). 코드와 실행 결과를 함께 보여요 |
 
 원고와 조판 도구는 `tools/book/cpp` 와 `tools/book/algo` 에 있어요. 영상 대본과 만드는 도구는 `tools/video` 에 있어요.
 

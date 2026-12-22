@@ -127,6 +127,12 @@
     if (out) { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
   }
 
+  /* 고른 장의 개념서와 설명 영상 */
+  function media(no) {
+    var B = window.SW_BOOK || {}, cpp = kind === 'cpp';
+    return { book: B[cpp ? 'cpp' : 'algo'], video: (B[cpp ? 'cppVideos' : 'videos'] || {})[no] };
+  }
+
   /* ── 아래: 고른 단원의 핵심 정리 ── */
   function renderConcept() {
     var c = kind !== 'step' && theSet().concept, box = document.getElementById('concept');
@@ -139,9 +145,9 @@
     tabs.hidden = !c.c;
     tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l); });
     document.getElementById('c-code').textContent = c[l] || c.code;
-    var book = (window.SW_BOOK || {})[kind === 'cpp' ? 'cpp' : 'algo'], no = kind === 'cpp' ? cur + 1 : cur, ch = book && book.chapters[no], link = document.getElementById('concept-book');
+    var no = kind === 'cpp' ? cur + 1 : cur, book = media(no).book, ch = book && book.chapters[no], link = document.getElementById('concept-book');
     link.hidden = !ch;
-    var v = kind === 'unit' && window.SW_BOOK && SW_BOOK.videos[no], vid = document.getElementById('concept-video');
+    var v = media(no).video, vid = document.getElementById('concept-video');
     vid.hidden = !v; if (v) { vid.href = v.file; vid.textContent = '설명 영상 보기 (' + v.time + ') ▶'; }
     if (ch) { link.href = book.file + '#page=' + ch.page; link.textContent = '개념서 ' + no + '장으로 자세히 읽기 (' + ch.page + '쪽) ↗'; }
   }
