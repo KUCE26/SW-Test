@@ -12,14 +12,14 @@ using namespace std;
 
 int main() {
     int t;
-    cin >> t;                              // 테스트의 수
+    cin >> t;  // 테스트의 수
     for (int tc = 1; tc <= t; tc++) {
         int n;
         cin >> n;
-        vector<int> a(n);                  // 테스트마다 새로 만들기
+        vector<int> a(n);  // 테스트마다 새로 만들기
         for (int i = 0; i < n; i++) cin >> a[i];
 
-        long long sum = 0;                 // 합계도 테스트마다 0부터
+        long long sum = 0;  // 합계도 테스트마다 0부터
         for (int i = 0; i < n; i++) sum += a[i];
         cout << "#" << tc << " " << sum << "\n";
     }
