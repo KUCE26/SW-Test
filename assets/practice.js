@@ -44,8 +44,10 @@
   }).join('') + (Q.tips ? '<details class="tips" open><summary>TIPS</summary><div>' + Q.tips + '</div></details>' : '');
   var NO = KIND === 'cpp' ? S.n - 150 : S.n > 100 ? S.n - 100 : 0, B = window.SW_BOOK || {}, book = B[KIND === 'cpp' ? 'cpp' : 'algo'], chap = book && book.chapters[NO];   // 이 단원의 개념서 장
   if (chap) { $('q-book').href = book.file + '#page=' + chap.page; $('q-book').title = '개념서 ' + NO + '장 (' + chap.page + '쪽부터) 새 창'; $('q-book').hidden = false; }
+  var vid = (B[KIND === 'cpp' ? 'cppVideos' : 'videos'] || {})[NO];   // 이 단원의 설명 영상
+  if (vid) { $('q-video').href = vid.file; $('q-video').title = '설명 영상 (' + vid.time + ') 새 창'; $('q-video').hidden = false; }
   function links() {
-    var v = KIND === 'unit' && B.videos && B.videos[NO], a = function (h, t) { return '<a class="btn" href="' + h + '" target="_blank" rel="noopener">' + t + '</a> '; };
+    var v = vid, a = function (h, t) { return '<a class="btn" href="' + h + '" target="_blank" rel="noopener">' + t + '</a> '; };
     return '<p class="links">' + (chap ? a(book.file + '#page=' + chap.page, '개념서 ' + NO + '장 ↗') : '') + (v ? a(v.file, '설명 영상 (' + v.time + ') ▶') : '') + '</p>';
   }
   var after = qNo < N ? link(S, qNo + 1) : D.sets[at + 1] && D.sets[at + 1].kind === S.kind ? link(D.sets[at + 1], 1) : '';
