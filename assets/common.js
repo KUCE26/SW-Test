@@ -4,7 +4,7 @@
    그래서 초기화할 때는 이 사이트 문제의 기록만 지우고 기초프로그래밍 기록은 그대로 둬요. */
 (function () {
   var PKEY = 'bp.progress.v1';   // { s12q1: {passed, total, at} }
-  var CKEY = 'bp.code.v1';       // { s12q1: "코드" }
+  var CKEY = 'bp.code.v1';       // { s12q1: "코드" }  C++ 은 문제 id 그대로, C 는 s12q1@c, Python 은 s12q1@py
   var RKEY = 'bp.swea.v1';       // { 1204: 체크한 시각 }
   var mem = {};
 
@@ -20,7 +20,7 @@
   }
   function dropMine(key) {
     var obj = read(key);
-    window.BP_PROBLEMS.sets.forEach(function (set) { set.problems.forEach(function (q) { delete obj[q.id]; }); });
+    window.BP_PROBLEMS.sets.forEach(function (set) { set.problems.forEach(function (q) { delete obj[q.id]; delete obj[q.id + '@c']; delete obj[q.id + '@py']; }); });
     write(key, obj);
   }
 

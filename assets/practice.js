@@ -22,6 +22,12 @@
   var UKEY = 'sw.ui.v1', ui = {};
   try { ui = JSON.parse(localStorage.getItem(UKEY)) || {}; } catch (e) {}
   function keep(k, v) { ui[k] = v; try { localStorage.setItem(UKEY, JSON.stringify(ui)); } catch (e) {} }
+  /* ── 언어: 고른 언어를 기억해요. C++ 문법 문제는 C++ 만 ── */
+  var MODE = { cpp: ['main.cpp', 'c_cpp', 'C++'], c: ['main.c', 'c_cpp', 'C'], py: ['main.py', 'python', 'Python'] };
+  var START = { c: '#include <stdio.h>\n\nint main(void) {\n    // 여기에 코드를 작성하세요.\n\n    return 0;\n}\n', py: '# 여기에 코드를 작성하세요.\n# 입력을 읽는 방법은 위의 「입출력 예제」에 있어요.\n\n' };
+  var LANG = KIND !== 'cpp' && MODE[ui.lang] ? ui.lang : 'cpp';
+  function starter() { return LANG === 'cpp' ? Q.starter : START[LANG]; }
+  function codeId() { return LANG === 'cpp' ? Q.id : Q.id + '@' + LANG; }
   if (ui.left) root.style.setProperty('--left', ui.left + '%');
   if (ui.rh) root.style.setProperty('--rh', ui.rh + '%');
   if (ui.fs) root.style.setProperty('--fs', ui.fs + 'px');
@@ -32,7 +38,7 @@
   $('q-slot').textContent = Q.slot;
   $('q-lesson').textContent = Q.lesson;
   $('q-title').textContent = Q.title;
-  $('q-body').innerHTML = Q.story + Q.instructions + Q.examples.map(function (ex, i) {
+  $('q-body').innerHTML = (/①/.test(Q.starter) ? '<p class="only" id="only" hidden>빈칸(①)은 C++ 시작 코드에만 있어요. 이 언어로는 처음부터 작성해요.</p>' : '') + Q.story + Q.instructions + Q.examples.map(function (ex, i) {
     return '<h3>입출력 예시 ' + (Q.examples.length > 1 ? i + 1 : '') + '</h3><div class="ex"><div><span class="lbl">입력</span>' + pre(ex['in']) + '</div><div><span class="lbl">출력</span>' + pre(ex.out) + '</div></div>';
   }).join('') + (Q.tips ? '<details class="tips" open><summary>TIPS</summary><div>' + Q.tips + '</div></details>' : '');
   var NO = KIND === 'cpp' ? S.n - 150 : S.n > 100 ? S.n - 100 : 0, B = window.SW_BOOK || {}, book = B[KIND === 'cpp' ? 'cpp' : 'algo'], chap = book && book.chapters[NO];   // 이 단원의 개념서 장
@@ -156,23 +162,28 @@
   })();
 
   /* ── 편집기 ── */
-  var editor = null, plain = null, codes = BP.loadCode(), first = codes[Q.id] != null ? codes[Q.id] : Q.starter;
+  var editor = null, plain = null, codes = BP.loadCode();
+  function stored() { return codes[codeId()] != null ? codes[codeId()] : starter(); }
   if (window.ace) {
     ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/');
-    editor = ace.edit('editor', { mode: 'ace/mode/c_cpp', fontSize: ui.fs || 15, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: false, showFoldWidgets: false, scrollPastEnd: .5, useWorker: false });
+    editor = ace.edit('editor', { mode: 'ace/mode/' + MODE[LANG][1], fontSize: ui.fs || 15, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: false, showFoldWidgets: false, scrollPastEnd: .5, useWorker: false });
     editor.renderer.setPadding(10);
     editor.textInput.getElement().setAttribute('aria-label', '코드 편집기. Esc 를 누르면 실행 단추로 나가요');
-    editor.session.setValue(first, -1);
     editor.commands.addCommand({ name: 'leave', bindKey: 'Esc', exec: function () { $('btn-run').focus(); } });   // Tab 이 들여쓰기라서, 키보드만 쓸 때 나가는 길
-    if (!narrow()) {   // 채울 자리로 커서를 보내고, 되도록 맨 위 줄부터 보이게
-      var row = bodyLine(first); editor.focus(); editor.gotoLine(row, 99);
-      requestAnimationFrame(function () { editor.renderer.scrollToRow(Math.max(0, row - Math.floor($('editor').clientHeight / editor.renderer.lineHeight) + 4)); });
-    }
   } else {   // 편집기를 못 불러오면 평범한 글 상자
-    plain = document.createElement('textarea'); plain.className = 'plain'; plain.spellcheck = false; plain.value = first; plain.setAttribute('aria-label', '코드 편집기'); $('editor').appendChild(plain);
+    plain = document.createElement('textarea'); plain.className = 'plain'; plain.spellcheck = false; plain.setAttribute('aria-label', '코드 편집기'); $('editor').appendChild(plain);
+  }
+  function load() {   // 고른 언어의 코드를 편집기에 올리고 채울 자리로 커서를 보내요. 되도록 맨 위 줄부터 보이게
+    var text = stored();
+    if (plain) { plain.value = text; return; }
+    editor.session.setMode('ace/mode/' + MODE[LANG][1]); editor.session.setValue(text, -1);
+    if (narrow()) return;
+    var row = bodyLine(text); editor.focus(); editor.gotoLine(row, 99);
+    requestAnimationFrame(function () { editor.renderer.scrollToRow(Math.max(0, row - Math.floor($('editor').clientHeight / editor.renderer.lineHeight) + 4)); });
   }
   function bodyLine(s) {   // 채울 자리: ① 표시, 없으면 「작성하세요」, 없으면 main 안의 첫 빈 줄
     var l = s.split('\n'), i = l.findIndex(function (x) { return /①/.test(x); });
+    if (LANG === 'py') return l.length;
     if (i < 0) i = l.findIndex(function (x) { return /세요/.test(x); });
     if (i < 0) { i = l.findIndex(function (x) { return /\bmain\s*\(/.test(x); }); if (i >= 0) i = l.findIndex(function (x, k) { return k > i && !x.trim(); }); }
     return Math.max(i, 0) + 1;
@@ -182,7 +193,7 @@
   var timer = null;
   function save() {
     clearTimeout(timer); codes = BP.loadCode();
-    var c = getCode(); if (c === Q.starter) delete codes[Q.id]; else codes[Q.id] = c;
+    var c = getCode(); if (c === starter()) delete codes[codeId()]; else codes[codeId()] = c;
     BP.saveCode(codes); $('saved').textContent = '저장됨';
   }
   function later() { $('saved').textContent = '저장 중'; clearTimeout(timer); timer = setTimeout(save, 400); }
@@ -193,16 +204,51 @@
   $('font-up').onclick = function () { font(1); };
   $('ed-reset').onclick = function () {
     var b = this;
-    if (b.classList.contains('armed')) { off(); setCode(Q.starter); return; }
+    if (b.classList.contains('armed')) { off(); setCode(starter()); return; }
     b.classList.add('armed'); b.textContent = '한 번 더 누르면 지워요'; setTimeout(off, 3000);
     function off() { b.classList.remove('armed'); b.textContent = '처음 코드로'; }
   };
   $('sol-code').textContent = Q.solution;
-  $('ed-sol').onclick = function () {
-    var open = $('sol').hidden;
-    $('sol').hidden = !open; this.setAttribute('aria-pressed', open); this.textContent = open ? '정답 닫기' : '정답 보기'; if (editor) editor.resize();
-  };
   $('sol-copy').onclick = function () { setCode(Q.solution); };
+  function side(id, on) {   // 오른쪽 칸: 정답과 입출력 예제 가운데 하나만
+    ['sol', 'io'].forEach(function (k) { $(k).hidden = !(on && k === id); $('ed-' + k).setAttribute('aria-pressed', !$(k).hidden); });
+    $('ed-sol').textContent = $('sol').hidden ? '정답 보기' : '정답 닫기'; if (editor) editor.resize();
+  }
+  $('ed-sol').onclick = function () { side('sol', $('sol').hidden); };
+  $('ed-io').onclick = function () { side('io', $('io').hidden); };
+  $('io-x').onclick = function () { side('io', false); $('ed-io').focus(); };
+  $('ios').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var code = SW_IO[+b.dataset.i][LANG];
+    if (plain) { plain.setRangeText(code, plain.selectionStart, plain.selectionEnd, 'end'); later(); return; }
+    var need = code.split('\n').filter(function (l) { return /^#include/.test(l); });   // #include 는 커서 자리가 아니라 맨 위로
+    if (need.length) {
+      code = code.split('\n').filter(function (l) { return !/^#include/.test(l); }).join('\n').replace(/^\n+/, '');
+      var doc = editor.session.getDocument(), at = doc.getAllLines().reduce(function (k, l, n) { return /^#include/.test(l) ? n + 1 : k; }, 0);
+      need = need.filter(function (l) { return doc.getAllLines().indexOf(l) < 0; });
+      if (need.length) editor.session.insert({ row: at, column: 0 }, need.join('\n') + '\n');
+    }
+    var pos = editor.getCursorPosition(), pad = editor.session.getLine(pos.row).match(/^\s*/)[0];   // 커서 줄의 들여쓰기에 맞춰요
+    if (!editor.session.getLine(pos.row).trim()) pad = pad.slice(0, pos.column);
+    if (editor.session.getLine(pos.row).trim()) { editor.navigateLineEnd(); code = '\n' + code; }   // 이미 글이 있는 줄이면 다음 줄부터
+    editor.insert(code.split('\n').join('\n' + pad)); editor.focus(); if (narrow()) side('io', false);
+  };
+  function language() {   // 언어에 따라 바뀌는 곳
+    $('fname').textContent = MODE[LANG][0];
+    document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); });
+    if ($('only')) $('only').hidden = LANG === 'cpp';
+    $('sol-name').textContent = LANG === 'cpp' ? '모범 답안' : 'C++ 모범 답안'; $('sol-tip').textContent = LANG === 'cpp' ? '내 코드와 견주어 보세요' : '풀이 순서를 참고하세요'; $('sol-copy').hidden = LANG !== 'cpp';
+    $('io-name').textContent = MODE[LANG][2] + ' 입출력 예제';
+    $('ios').innerHTML = SW_IO.map(function (x, i) {
+      return '<section><h4>' + esc(x.t) + '<button class="tool" type="button" data-i="' + i + '" aria-label="' + esc(x.t) + ' 넣기">넣기</button></h4><div class="iorow"><pre class="ioin">' + esc(x.i.replace(/\n$/, '')) + '</pre>' + (x.o ? '<span aria-label="출력">→</span><pre class="ioin">' + esc(x.o) + '</pre>' : '') + '</div><pre>' + esc(x[LANG]) + '</pre></section>';
+    }).join('');
+  }
+  $('langs').hidden = KIND === 'cpp';
+  $('langs').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b || b.dataset.lang === LANG || busy) return;
+    save(); LANG = b.dataset.lang; keep('lang', LANG); codes = BP.loadCode(); language(); load(); b.focus(); $('saved').textContent = '자동 저장';
+  };
+  language(); load(); $('saved').textContent = '자동 저장';
 
   /* ── 입력 칸 ── */
   $('stdin').value = Q.examples.length ? Q.examples[0]['in'] : '';
@@ -224,9 +270,9 @@
     lock(true, '컴파일하고 실행하는 중이에요');
     $('console').innerHTML = '<span class="meta">실행 중…</span>';
     var input = $('stdin').value;
-    SW_JUDGE.run(getCode(), input).then(function (r) {
+    SW_JUDGE.run(LANG, getCode(), input).then(function (r) {
       var ex = Q.examples.find(function (x) { return norm(x['in']) === norm(input); }), same = ex && !r.err && norm(r.out) === norm(ex.out);
-      $('console').innerHTML = (r.out ? esc(r.out) : '') + (r.err ? (r.out ? '\n' : '') + '<span class="err">' + esc(r.err) + '</span>' : '') || '<span class="meta">출력이 없어요. cout 을 빠뜨리지 않았는지 보세요.</span>';
+      $('console').innerHTML = (r.out ? esc(r.out) : '') + (r.err ? (r.out ? '\n' : '') + '<span class="err">' + esc(r.err) + '</span>' : '') || '<span class="meta">출력이 없어요. ' + { cpp: 'cout', c: 'printf', py: 'print' }[LANG] + ' 을 빠뜨리지 않았는지 보세요.</span>';
       lock(false, r.compile ? '컴파일 오류' : r.timeout ? '시간 초과: 끝나지 않는 반복문이 있는지 보세요' : ex ? (same ? '예시 출력과 같아요' : '예시 출력과 달라요') : '실행을 마쳤어요');
     }, function (e) { $('console').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; lock(false); });
   }
@@ -257,7 +303,7 @@
     $('grade').innerHTML = '<p class="hint">테스트를 불러오는 중…</p>';
     loadCases().then(function (C) {
       cells(C, [], true);
-      return SW_JUDGE.grade(getCode(), C, function (res) { cells(C, res, true); }).then(function (g) { finish(C, g); });
+      return SW_JUDGE.grade(LANG, getCode(), C, function (res) { cells(C, res, true); }).then(function (g) { finish(C, g); });
     }).catch(function (e) { $('grade').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; lock(false); });
   }
   function cells(C, res, live) {
@@ -273,7 +319,7 @@
   function finish(C, g) {
     if (g.res) C = C.slice(0, g.res.length);
     if (g.compile) {
-      $('grade').innerHTML = '<div class="verdict fail"><b class="big">컴파일 오류</b><span>main.cpp 뒤의 숫자가 줄 번호예요. 고친 뒤 다시 제출하세요.</span></div><pre class="console err">' + esc(g.compile) + '</pre>';
+      $('grade').innerHTML = '<div class="verdict fail"><b class="big">' + (LANG === 'py' ? '문법 오류' : '컴파일 오류') + '</b><span>' + (LANG === 'py' ? 'line 뒤의 숫자가' : MODE[LANG][0] + ' 뒤의 숫자가') + ' 줄 번호예요. 고친 뒤 다시 제출하세요.</span></div><pre class="console err">' + esc(g.compile) + '</pre>';
       return lock(false);
     }
     var pass = C.filter(function (c, i) { return ok(g.res[i], c); }).length, all = pass === C.length, bad = C.findIndex(function (c, i) { return g.res[i] && !ok(g.res[i], c); });
@@ -288,7 +334,7 @@
     function one(i) {
       var r = g.res[i], c = C[i], good = ok(r, c);
       document.querySelectorAll('.cells button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
-      $('one').innerHTML = (r.err ? '<p class="err">' + esc(r.err) + '</p>' : '') + '<div class="case"><div><span class="lbl">테스트 ' + (i + 1) + ' 입력</span><pre>' + esc(clip(c[0].replace(/\n$/, '')) || '(없음)') + '</pre></div><div><span class="lbl">정답</span><pre>' + esc(clip(c[1])) + '</pre></div><div><span class="lbl">내 출력' + (r.ms != null ? ' · ' + sec(r.ms) : '') + '</span><pre>' + (good ? esc(clip(norm(r.out))) : diff(norm(clip(r.out)), norm(clip(c[1])))) + '</pre></div></div>';
+      $('one').innerHTML = (r.err ? '<p class="err pre">' + esc(r.err) + '</p>' : '') + '<div class="case"><div><span class="lbl">테스트 ' + (i + 1) + ' 입력</span><pre>' + esc(clip(c[0].replace(/\n$/, '')) || '(없음)') + '</pre></div><div><span class="lbl">정답</span><pre>' + esc(clip(c[1])) + '</pre></div><div><span class="lbl">내 출력' + (r.ms != null ? ' · ' + sec(r.ms) : '') + '</span><pre>' + (good ? esc(clip(norm(r.out))) : diff(norm(clip(r.out)), norm(clip(c[1])))) + '</pre></div></div>';
     }
     if (bad >= 0) one(bad);
     lock(false, all ? '통과' : '');
