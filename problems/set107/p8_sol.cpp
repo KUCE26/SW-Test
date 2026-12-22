@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+int n;
+int cost[10][10];
+bool used[10];
+int best = 1000000;
+
+void solve(int r, int sum) {
+    if (sum >= best) return;  // 이미 더 나쁘면 그만
+    if (r == n) {
+        best = sum;
+        return;
+    }
+    for (int c = 0; c < n; c++) {
+        if (used[c] || cost[r][c] == -1) continue;  // 맡은 일, 못 하는 일 제외
+        used[c] = true;
+        solve(r + 1, sum + cost[r][c]);
+        used[c] = false;
+    }
+}
+
+int main() {
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) cin >> cost[i][j];
+    }
+    solve(0, 0);
+    if (best == 1000000) cout << -1 << "\n";
+    else cout << best << "\n";
+    return 0;
+}

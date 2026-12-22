@@ -1,0 +1,24 @@
+#include <iostream>
+using namespace std;
+
+int dr[4] = {-1, 1, 0, 0};  // 위, 아래, 왼쪽, 오른쪽
+int dc[4] = {0, 0, -1, 1};
+
+int main() {
+    int n, m, r, c;
+    int a[20][20];
+    cin >> n >> m;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            cin >> a[i][j];
+    cin >> r >> c;
+    int sum = 0;
+    for (int d = 0; d < 4; d++) {
+        int nr = r + dr[d];
+        int nc = c + dc[d];
+        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;  // 밭 밖은 건너뜀
+        sum += a[nr][nc];
+    }
+    cout << sum << "\n";
+    return 0;
+}
