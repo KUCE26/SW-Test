@@ -3,3 +3,10 @@ __pycache__/
 .DS_Store
 print/
 problems/set1[0-9][0-9]/cases.json
+tools/video/cache/
+tools/video/frames/
+tools/video/out/
+tools/video/_stage.html
+tools/video/sherpa-*/
+tools/video/asr/
+node_modules
