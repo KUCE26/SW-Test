@@ -1,15 +1,18 @@
-"""문제 원본(problems/setN/pK.md · pK_sol.cpp · pK_tests.txt) → assets/problems.js
+"""문제 원본(problems/setN/pK.md · pK_sol.cpp · pK_tests.txt) → assets/problems.js, assets/cases/*.js, assets/harness.js
 
 사용법:  python3 tools/build.py
-- 모범 답안을 모든 테스트 입력으로 실행해 기대 출력을 만든다 (tools/verify.py 와 같은 규칙).
+- 손으로 만든 테스트(pK_tests.txt) 뒤에 무작위 테스트(problems/setN/more/pK.json, tools/gen/grow.py 가 만든다)를 이어 붙인다.
+- 테스트는 문제마다 assets/cases/<문제 id>.js 한 파일이고, 실습 화면에서 제출할 때만 불러온다.
+- 모범 답안을 모든 테스트 입력으로 실행해 기대 출력을 만든다.
 - 문제 설명(md)의 출력 예시가 실제 실행 결과와 같은지 확인한다.
-- 문제 설명을 HTML로 바꿔 assets/problems.js 에 window.BP_PROBLEMS 로 넣는다.
+- 문제 설명(제약 사항 · 입력 · 출력까지)을 HTML로 바꿔 assets/problems.js 에 window.BP_PROBLEMS 로 넣는다.
 """
 import html
 import json
 import os
 import re
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -133,8 +136,8 @@ def build_problem(n, k, meta):
         if h == "시작 코드":
             m = re.search(r"```(?:python|c|cpp)\n(.*?)```", body, re.S)
             starter = m.group(1).rstrip("\n") + "\n" if m else ""
-        elif h == "지시사항":
-            instr_html = md_to_html(body)
+        elif h in ("제약 사항", "입력", "출력", "따라 쓸 코드"):
+            instr_html += f"<h3>{h}</h3>" + md_to_html(body)
         elif h.startswith("입력 예시"):
             cur_in = re.search(r"```\n?(.*?)```", body, re.S).group(1)
         elif h.startswith("출력 예시"):
@@ -151,6 +154,14 @@ def build_problem(n, k, meta):
             raise SystemExit(f"set{n} p{k} 예시 {i} 불일치\n기대: {ex['out']!r}\n실행: {got!r}")
 
     cases = [[t, run(t)] for t in tests]
+    more = f"{d}/more/p{k}.json"
+    if os.path.exists(more):   # 손으로 만든 테스트와 겹치는 입력은 뺀다
+        seen = {t for t, _ in cases}
+        for t, a in json.load(open(more, encoding="utf-8")):
+            t = t if t.endswith("\n") else t + "\n"
+            if t not in seen:
+                seen.add(t)
+                cases.append([t, norm(a)])
     if not starter:
         starter = "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}\n"
     return {
@@ -172,25 +183,35 @@ def build_problem(n, k, meta):
 def main():
     sets = []
     total_cases = 0
+    cdir = os.path.join(ROOT, "assets", "cases")
+    os.makedirs(cdir, exist_ok=True)
     dirs = sorted(int(x[3:]) for x in os.listdir(os.path.join(ROOT, "problems")) if re.fullmatch(r"set\d+", x))
     metas = {n: set_meta(n) for n in dirs}
     for n in dirs:
         meta = metas[n]
         probs = [build_problem(n, k, meta) for k in range(1, meta["count"] + 1)]
-        total_cases += sum(len(p["cases"]) for p in probs)
-        sets.append({"n": n, "label": meta["label"], "title": meta["title"], "sub": meta["sub"], "lead": meta["lead"],
+        num = 0
+        for p in probs:
+            c = p.pop("cases")
+            p["tests"] = len(c)
+            num += len(c)
+            js = json.dumps(c, ensure_ascii=False, separators=(",", ":"))
+            open(os.path.join(cdir, p["id"] + ".js"), "w", encoding="utf-8").write(f"(window.SW_CASES=window.SW_CASES||{{}}).{p['id']}={js};\n")
+        total_cases += num
+        sets.append({"n": n, "kind": "cpp" if 150 < n < 170 else "unit", "label": meta["label"], "title": meta["title"], "sub": meta["sub"], "lead": meta["lead"],
                      "scored": meta.get("scored", False),
                      "lang": meta["lang"], "level": meta["level"], "swea": meta.get("swea", []), "concept": build_concept(n),
                      "problems": probs})
-        print(f"set{n}: {meta['count']}문제, 테스트 {sum(len(p['cases']) for p in probs)}개")
-    data = {"sets": sets}
+        print(f"set{n}: {meta['count']}문제, 테스트 {num}개")
+    v = str(int(time.time()))
+    data = {"v": v, "sets": sets}
     js = "/* tools/build.py 가 problems/ 에서 만든 파일 — 직접 고치지 말고 problems/ 를 고친 뒤 다시 빌드하세요 */\nwindow.BP_PROBLEMS = " + json.dumps(data, ensure_ascii=False) + ";\n"
     out = os.path.join(ROOT, "assets", "problems.js")
     open(out, "w", encoding="utf-8").write(js)
     print(f"→ {out} ({len(js)//1024} KB, 테스트 {total_cases}개)")
+    hs = open(os.path.join(ROOT, "tools", "harness.h"), encoding="utf-8").read()
+    open(os.path.join(ROOT, "assets", "harness.js"), "w", encoding="utf-8").write("/* tools/build.py 가 tools/harness.h 에서 만든 파일 */\nwindow.SW_HARNESS = " + json.dumps(hs[hs.index("namespace __judge"):], ensure_ascii=False) + ";\n")
     # 브라우저 캐시(GitHub Pages 는 10분) 때문에 옛 파일이 쓰이지 않도록 html 의 ?v= 를 올린다
-    import time
-    v = str(int(time.time()))
     for f in ("index.html", "practice.html"):
         hp = os.path.join(ROOT, f)
         h = open(hp, encoding="utf-8").read()
