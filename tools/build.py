@@ -1,4 +1,4 @@
-"""문제 원본(problems/setN/pK.md · pK_sol.cpp · pK_tests.txt) → assets/problems.js, assets/cases/*.js, assets/harness.js
+"""문제 원본(problems/setN/pK.md · pK_sol.cpp · pK_tests.txt) → assets/problems.js, assets/langs.js, assets/cases/*.js, assets/harness.js
 
 사용법:  python3 tools/build.py
 - 손으로 만든 테스트(pK_tests.txt) 뒤에 무작위 테스트(problems/setN/more/pK.json, tools/gen/grow.py 가 만든다)를 이어 붙인다.
@@ -102,13 +102,38 @@ def split_sections(md):
 
 
 def build_concept(n):
-    """concept.md → {when, code, miss} (없으면 None)"""
+    """concept.md → {when, code, miss} (없으면 None). concept.c · concept.py 가 있으면 그 언어의 코드 틀도"""
     p = os.path.join(ROOT, "problems", f"set{n}", "concept.md")
     if not os.path.exists(p):
         return None
     secs = dict(split_sections("# 핵심 정리\n\n" + open(p, encoding="utf-8").read().strip())[2])
     code = re.search(r"```(?:cpp)?\n(.*?)```", secs["기본 코드 틀"], re.S).group(1).rstrip("\n")
-    return {"when": md_to_html(secs["언제 쓰나요"]), "code": code, "miss": md_to_html(secs["자주 하는 실수"])}
+    out = {"when": md_to_html(secs["언제 쓰나요"]), "code": code, "miss": md_to_html(secs["자주 하는 실수"])}
+    for lang in ("c", "py"):
+        t = read(p[:-2] + lang)
+        if t:
+            out[lang] = t.rstrip("\n")
+    return out
+
+
+def read(p):
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+
+
+def build_langs(metas):
+    """pK_sol.c/.py · pK_start.c/.py → {문제 id: {c: {sol, start}, py: {…}}}. 답안 확인은 check_lang.py"""
+    out = {}
+    for n, meta in metas.items():
+        for k in range(1, meta["count"] + 1):
+            d = os.path.join(ROOT, "problems", f"set{n}", f"p{k}_")
+            one = {}
+            for lang in ("c", "py"):
+                sol, start = read(d + "sol." + lang), read(d + "start." + lang)
+                if sol:
+                    one[lang] = {"sol": sol.strip(), **({"start": start.rstrip("\n") + "\n"} if start else {})}
+            if one:
+                out[f"s{n}q{k}"] = one
+    return out
 
 
 def build_problem(n, k, meta):
@@ -210,6 +235,9 @@ def main():
     open(out, "w", encoding="utf-8").write(js)
     print(f"→ {out} ({len(js)//1024} KB, 테스트 {total_cases}개)")
     part = lambda f, mark: open(os.path.join(ROOT, "tools", f), encoding="utf-8").read().split(mark + "\n", 1)[1]
+    langs = build_langs(metas)
+    open(os.path.join(ROOT, "assets", "langs.js"), "w", encoding="utf-8").write("/* tools/build.py 가 problems/ 의 pK_sol.c · pK_sol.py · pK_start.* 에서 만든 파일 */\nwindow.SW_LANG = " + json.dumps(langs, ensure_ascii=False) + ";\n")
+    print(f"C · Python 답안 {len(langs)}문제")
     hs = {"c": part("harness.h", "/* 여기부터 */"), "py": part("harness.py", "# 여기부터")}
     open(os.path.join(ROOT, "assets", "harness.js"), "w", encoding="utf-8").write("/* tools/build.py 가 tools/harness.h · harness.py 에서 만든 파일 */\nwindow.SW_HARNESS = " + json.dumps(hs, ensure_ascii=False) + ";\n")
     # 브라우저 캐시(GitHub Pages 는 10분) 때문에 옛 파일이 쓰이지 않도록 html 의 ?v= 를 올린다

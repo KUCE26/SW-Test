@@ -143,7 +143,6 @@ kbd { padding: 1px 7px; border-radius: 6px; background: var(--chip); font: 500 1
 .ios pre { margin: 0; padding: 10px 13px; overflow: auto; border-radius: 10px; background: var(--well); font: 13px/1.6 var(--mono); scrollbar-width: thin; }
 .iorow { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; color: var(--ink-3); }
 .ios .ioin { flex: none; max-width: 48%; padding: 5px 11px; background: var(--chip); line-height: 1.45; color: var(--ink-2); }
-.only { padding: 8px 13px; border-radius: 11px; background: var(--chip); font-size: 14px; }
 .pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.55 var(--mono); }
 .hint, .meta { font-family: var(--sans); font-size: 14px; color: var(--ink-3); }
 .hint { margin: 4px 2px; }

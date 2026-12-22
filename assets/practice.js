@@ -26,7 +26,8 @@
   var MODE = { cpp: ['main.cpp', 'c_cpp', 'C++'], c: ['main.c', 'c_cpp', 'C'], py: ['main.py', 'python', 'Python'] };
   var START = { c: '#include <stdio.h>\n\nint main(void) {\n    // 여기에 코드를 작성하세요.\n\n    return 0;\n}\n', py: '# 여기에 코드를 작성하세요.\n# 입력을 읽는 방법은 위의 「입출력 예제」에 있어요.\n\n' };
   var LANG = KIND !== 'cpp' && MODE[ui.lang] ? ui.lang : 'cpp';
-  function starter() { return LANG === 'cpp' ? Q.starter : START[LANG]; }
+  function lang() { return (window.SW_LANG && SW_LANG[Q.id] || {})[LANG] || {}; }   // 이 문제의 C · Python 답안과 빈칸 시작 코드
+  function starter() { return LANG === 'cpp' ? Q.starter : lang().start || START[LANG]; }
   function codeId() { return LANG === 'cpp' ? Q.id : Q.id + '@' + LANG; }
   if (ui.left) root.style.setProperty('--left', ui.left + '%');
   if (ui.rh) root.style.setProperty('--rh', ui.rh + '%');
@@ -38,7 +39,7 @@
   $('q-slot').textContent = Q.slot;
   $('q-lesson').textContent = Q.lesson;
   $('q-title').textContent = Q.title;
-  $('q-body').innerHTML = (/①/.test(Q.starter) ? '<p class="only" id="only" hidden>빈칸(①)은 C++ 시작 코드에만 있어요. 이 언어로는 처음부터 작성해요.</p>' : '') + Q.story + Q.instructions + Q.examples.map(function (ex, i) {
+  $('q-body').innerHTML = Q.story + Q.instructions + Q.examples.map(function (ex, i) {
     return '<h3>입출력 예시 ' + (Q.examples.length > 1 ? i + 1 : '') + '</h3><div class="ex"><div><span class="lbl">입력</span>' + pre(ex['in']) + '</div><div><span class="lbl">출력</span>' + pre(ex.out) + '</div></div>';
   }).join('') + (Q.tips ? '<details class="tips" open><summary>TIPS</summary><div>' + Q.tips + '</div></details>' : '');
   var NO = KIND === 'cpp' ? S.n - 150 : S.n > 100 ? S.n - 100 : 0, B = window.SW_BOOK || {}, book = B[KIND === 'cpp' ? 'cpp' : 'algo'], chap = book && book.chapters[NO];   // 이 단원의 개념서 장
@@ -54,7 +55,7 @@
   if (after && qNo === N) $('q-next').title = '다음 단원으로';
 
   if (S.concept) $('view-note').innerHTML = '<div class="pills"><span class="pill">' + esc(S.label) + '</span></div><h1>' + esc(S.title) + '</h1>' + links() + '<h3>언제 쓰나요</h3>' + S.concept.when +
-    '<h3>기본 코드 틀</h3><pre>' + esc(S.concept.code) + '</pre><h3>자주 하는 실수</h3>' + S.concept.miss;
+    '<h3>기본 코드 틀</h3><pre id="note-code"></pre><h3>자주 하는 실수</h3>' + S.concept.miss;
   else document.querySelector('[data-view="note"]').hidden = true;
 
   /* ── 목록과 상태 ── */
@@ -183,7 +184,7 @@
   }
   function bodyLine(s) {   // 채울 자리: ① 표시, 없으면 「작성하세요」, 없으면 main 안의 첫 빈 줄
     var l = s.split('\n'), i = l.findIndex(function (x) { return /①/.test(x); });
-    if (LANG === 'py') return l.length;
+    if (i < 0 && LANG === 'py') return l.length;
     if (i < 0) i = l.findIndex(function (x) { return /세요/.test(x); });
     if (i < 0) { i = l.findIndex(function (x) { return /\bmain\s*\(/.test(x); }); if (i >= 0) i = l.findIndex(function (x, k) { return k > i && !x.trim(); }); }
     return Math.max(i, 0) + 1;
@@ -208,8 +209,7 @@
     b.classList.add('armed'); b.textContent = '한 번 더 누르면 지워요'; setTimeout(off, 3000);
   };
   function off() { $('ed-reset').classList.remove('armed'); $('ed-reset').textContent = '처음 코드로'; }
-  $('sol-code').textContent = Q.solution;
-  $('sol-copy').onclick = function () { setCode(Q.solution); };
+  $('sol-copy').onclick = function () { setCode($('sol-code').textContent + '\n'); };
   function side(id, on) {   // 오른쪽 칸: 정답과 입출력 예제 가운데 하나만
     ['sol', 'io'].forEach(function (k) { $(k).hidden = !(on && k === id); $('ed-' + k).setAttribute('aria-pressed', !$(k).hidden); });
     $('ed-sol').textContent = $('sol').hidden ? '정답 보기' : '정답 닫기'; if (editor) editor.resize();
@@ -245,8 +245,9 @@
   function language() {   // 언어에 따라 바뀌는 곳
     $('fname').textContent = MODE[LANG][0];
     document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); });
-    if ($('only')) $('only').hidden = LANG === 'cpp';
-    $('sol-name').textContent = LANG === 'cpp' ? '모범 답안' : 'C++ 모범 답안'; $('sol-tip').textContent = LANG === 'cpp' ? '내 코드와 견주어 보세요' : '풀이 순서를 참고하세요'; $('sol-copy').hidden = LANG !== 'cpp';
+    var sol = LANG === 'cpp' ? Q.solution : lang().sol;
+    $('sol-code').textContent = sol || Q.solution; $('sol-name').textContent = MODE[sol ? LANG : 'cpp'][2] + ' 모범 답안'; $('sol-copy').hidden = !sol;
+    if ($('note-code')) $('note-code').textContent = S.concept[LANG] || S.concept.code;
     $('io-name').textContent = MODE[LANG][2] + ' 입출력 예제';
     $('ios').innerHTML = SW_IO.map(function (x, i) {
       return '<section><h4>' + esc(x.t) + '<button class="tool" type="button" data-i="' + i + '" aria-label="' + esc(x.t) + ' 넣기">넣기</button></h4><div class="iorow"><pre class="ioin">' + esc(x.i.replace(/\n$/, '')) + '</pre>' + (x.o ? '<span aria-label="출력">→</span><pre class="ioin">' + esc(x.o) + '</pre>' : '') + '</div><pre>' + esc(x[LANG]) + '</pre></section>';
