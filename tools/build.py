@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from langs import norm, run as run_lang, sol_path  # noqa: E402
 
-# 세트 정보는 problems/setN/meta.json 에 있다 (label·title·sub·lead·slots·scored·lang).
+# 세트 정보는 problems/setN/meta.json 에 있다 (label·title·sub·lead·slots·scored·lang·swea).
+# 유형별 단원(101번부터)에는 핵심 정리 concept.md 도 있다 (언제 쓰나요 · 기본 코드 틀 · 자주 하는 실수).
 # 기초프로그래밍과 기록 저장 이름을 함께 쓰므로 세트 번호가 겹치면 안 된다: 새 세트는 101번부터 붙인다.
 
 def set_meta(n):
@@ -97,6 +98,16 @@ def split_sections(md):
     return title, story, secs
 
 
+def build_concept(n):
+    """concept.md → {when, code, miss} (없으면 None)"""
+    p = os.path.join(ROOT, "problems", f"set{n}", "concept.md")
+    if not os.path.exists(p):
+        return None
+    secs = dict(split_sections("# 핵심 정리\n\n" + open(p, encoding="utf-8").read().strip())[2])
+    code = re.search(r"```(?:cpp)?\n(.*?)```", secs["기본 코드 틀"], re.S).group(1).rstrip("\n")
+    return {"when": md_to_html(secs["언제 쓰나요"]), "code": code, "miss": md_to_html(secs["자주 하는 실수"])}
+
+
 def build_problem(n, k, meta):
     d = os.path.join(ROOT, "problems", f"set{n}")
     md = open(f"{d}/p{k}.md", encoding="utf-8").read().strip()
@@ -169,7 +180,8 @@ def main():
         total_cases += sum(len(p["cases"]) for p in probs)
         sets.append({"n": n, "label": meta["label"], "title": meta["title"], "sub": meta["sub"], "lead": meta["lead"],
                      "scored": meta.get("scored", False),
-                     "lang": meta["lang"], "level": meta["level"], "problems": probs})
+                     "lang": meta["lang"], "level": meta["level"], "swea": meta.get("swea", []), "concept": build_concept(n),
+                     "problems": probs})
         print(f"set{n}: {meta['count']}문제, 테스트 {sum(len(p['cases']) for p in probs)}개")
     data = {"sets": sets}
     js = "/* tools/build.py 가 problems/ 에서 만든 파일 — 직접 고치지 말고 problems/ 를 고친 뒤 다시 빌드하세요 */\nwindow.BP_PROBLEMS = " + json.dumps(data, ensure_ascii=False) + ";\n"

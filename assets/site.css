@@ -34,7 +34,7 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 .tool[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 .tool.armed { background: var(--bad-wash); border-color: var(--bad); }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; }
-.toolrow { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.toolrow { margin-top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
 .toolnote { margin: 0; font-size: 11px; line-height: 1.55; color: var(--ink-4); }
 .toolnote b { font-weight: 600; color: var(--ink); }
 
@@ -61,6 +61,10 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
   .sw-index .col-g { grid-column: 1 / span 2; grid-row: 2; }
 }
 #featured, #info-h { text-wrap: balance; }
+/* 연결선: 가운데 칸이 길어서 전체 규모는 왼쪽 기둥 맨 아래에 두고, 오른쪽 세로선은 목차 첫 줄까지만 그어요 */
+.sw-index .col-l > .side { margin-bottom: 20px; }
+.sw-index .col-l > .totals { margin-top: auto; }
+.sw-index .col-r > .wire.bus { bottom: auto; height: 24px; }
 
 /* 목차 줄: 제목 · 번호(오른쪽 위) / 부제 / 개수 · 이어서 / 맨 아래 진행 막대 */
 .setrow { position: relative; width: 100%; text-align: left; cursor: pointer; padding-top: 8px; padding-bottom: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; overflow: hidden; }
@@ -90,12 +94,22 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 .roadlist .done .dl { color: var(--ok); }
 .roadlist input:checked ~ .nm { color: var(--ink-4); text-decoration: line-through; }
 
+.grp { margin: 14px 0 7px; font-size: 11.5px; font-weight: 700; color: var(--gold-soft); }
+.grp:first-child { margin-top: 0; }
+
+/* 핵심 정리: 기본 코드 틀 */
+.code-box { margin: 0; padding: 10px 12px; background: var(--well-2); border: 1px solid var(--well-2-line); border-radius: var(--r-s); font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--ink-2); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+#concept { margin-bottom: 26px; }
+
 /* 일러두기 */
-.howto { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.howto { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 .howto .sub-panel { flex: 1 1 300px; min-width: 0; }
+.howto .sub-panel.wide { flex: 1.7 1 380px; }
 .howto h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--ink); }
 .howto p, .howto li { font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
 .howto p { margin: 0; }
+.howto ul { margin: 0 0 14px; padding-left: 18px; }
+.howto div:last-child > ul { margin-bottom: 0; }
 .howto ol { margin: 0; padding-left: 20px; }
 .howto li { margin: 4px 0; }
 .howto li::marker { font-weight: 700; color: var(--gold); }

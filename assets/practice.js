@@ -27,6 +27,8 @@
   if (!(qNo >= 1 && qNo <= S.problems.length)) qNo = 1;
   var Q = S.problems[qNo - 1];
   var LANG = S.lang || 'cpp';
+  var UNIT = !!S.concept;   // 유형별 단원이면 문제마다 단계(입문~심화)가 있어요
+  var NEXT = D.sets[D.sets.indexOf(S) + 1];
   document.body.setAttribute('data-lang', LANG);
   var here = document.querySelector('.top-nav a[aria-current="page"]');   // 머리띠의 「실습」은 지금 보는 문제로
   if (here) here.href = 'practice.html?set=' + setNo + '&q=' + qNo;
@@ -35,7 +37,7 @@
   (function () {   // 세트 탭
     var box = document.getElementById('set-tabs'), h = '';
     D.sets.forEach(function (set) {
-      h += '<a class="tab' + '" href="practice.html?set=' + set.n + '" data-set="' + set.n + '">' + esc(set.label) + '</a>';
+      h += '<a class="tab" href="practice.html?set=' + set.n + '" data-set="' + set.n + '">' + esc(set.label) + '</a>';
     });
     box.innerHTML = h;
   })();
@@ -69,7 +71,7 @@
     S.problems.forEach(function (q) {
       var st = statusOf(q);
       html += '<a href="practice.html?set=' + setNo + '&q=' + q.no + '" class="row ' + st + '"' + (q.no === qNo ? ' aria-current="page"' : '') + '>' +
-        '<span class="tx"><span class="tt">' + esc(q.title) + '</span><span class="st">' + esc(q.slot) + (st === 'ok' ? ' · 통과 ✓' : st === 'retry' ? ' · 다시 풀기' : '') + '</span></span>' +
+        '<span class="tx"><span class="tt">' + esc(q.title) + '</span><span class="st">' + (UNIT ? esc(q.lesson) + ' · ' : '') + esc(q.slot) + (st === 'ok' ? ' · 통과 ✓' : st === 'retry' ? ' · 다시 풀기' : '') + '</span></span>' +
         '<span class="no">' + (q.no < 10 ? '0' : '') + q.no + '</span></a>';
     });
     document.getElementById('qnums').innerHTML = html;
@@ -112,7 +114,9 @@
   })();
   var prev = document.getElementById('q-prev'), next = document.getElementById('q-next');
   if (qNo <= 1) prev.disabled = true; else prev.onclick = function () { go(qNo - 1); };
-  if (qNo >= S.problems.length) next.disabled = true; else next.onclick = function () { go(qNo + 1); };
+  if (qNo < S.problems.length) next.onclick = function () { go(qNo + 1); };
+  else if (NEXT) { next.textContent = '다음 단원 →'; next.onclick = function () { saveCodeNow(); location.href = 'practice.html?set=' + NEXT.n + '&q=1'; }; }
+  else next.disabled = true;
   function go(n) { saveCodeNow(); location.href = 'practice.html?set=' + setNo + '&q=' + n; }
 
   /* ── 편집기 (Ace) ── */
