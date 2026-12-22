@@ -21,7 +21,8 @@ shapes = [
 ]
 
 
-# 같은 상태를 다시 만나면 저장해 둔 방법 수를 바로 써요 (파이썬은 이렇게 해야 빨라요)
+# lru_cache: 같은 값으로 다시 부르면 저장해 둔 답을 바로 돌려줘요.
+# 판(filled)이 같으면 남은 방법 수도 같으니까요. 파이썬은 이렇게 해야 시간 안에 끝나요
 @lru_cache(maxsize=None)
 def solve(pos, single, filled):
     while pos < h * w and filled >> pos & 1:
