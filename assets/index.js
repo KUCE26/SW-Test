@@ -86,7 +86,7 @@
     }
     document.getElementById('record').innerHTML = (sum['C++ 문법'] ? line('C++ 문법', sum['C++ 문법']) : '') + line('C++ 워밍업', sum['C++ 워밍업']) +
       STAGES.filter(function (k) { return sum[k]; }).map(function (k) { return line('단원 ' + k, sum[k]); }).join('') + line('SWEA 로드맵', road);
-    document.getElementById('t-units').textContent = (D.sets.length - 1) + '개';
+    document.getElementById('t-units').textContent = KINDS.cpp.length + ' · ' + (KINDS.unit.length - 1) + '개';
     document.getElementById('t-probs').textContent = all + '문제';
     document.getElementById('t-swea').textContent = road[1] + '문제';
   }

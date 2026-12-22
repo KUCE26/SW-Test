@@ -35,17 +35,19 @@
   $('q-body').innerHTML = Q.story + Q.instructions + Q.examples.map(function (ex, i) {
     return '<h3>입출력 예시 ' + (Q.examples.length > 1 ? i + 1 : '') + '</h3><div class="ex"><div><span class="lbl">입력</span>' + pre(ex['in']) + '</div><div><span class="lbl">출력</span>' + pre(ex.out) + '</div></div>';
   }).join('') + (Q.tips ? '<details class="tips" open><summary>TIPS</summary><div>' + Q.tips + '</div></details>' : '');
-  (function () {   // 이 단원의 개념서 장
-    var b = (window.SW_BOOK || {})[KIND === 'cpp' ? 'cpp' : 'algo'], no = KIND === 'cpp' ? S.n - 150 : S.n > 100 ? S.n - 100 : 0, ch = b && b.chapters[no], a = $('q-book');
-    if (ch) { a.href = b.file + '#page=' + ch.page; a.title = '개념서 ' + no + '장 (' + ch.page + '쪽부터) 새 창'; a.hidden = false; }
-  })();
+  var NO = KIND === 'cpp' ? S.n - 150 : S.n > 100 ? S.n - 100 : 0, B = window.SW_BOOK || {}, book = B[KIND === 'cpp' ? 'cpp' : 'algo'], chap = book && book.chapters[NO];   // 이 단원의 개념서 장
+  if (chap) { $('q-book').href = book.file + '#page=' + chap.page; $('q-book').title = '개념서 ' + NO + '장 (' + chap.page + '쪽부터) 새 창'; $('q-book').hidden = false; }
+  function links() {
+    var v = KIND === 'unit' && B.videos && B.videos[NO], a = function (h, t) { return '<a class="btn" href="' + h + '" target="_blank" rel="noopener">' + t + '</a> '; };
+    return '<p class="links">' + (chap ? a(book.file + '#page=' + chap.page, '개념서 ' + NO + '장 ↗') : '') + (v ? a(v.file, '설명 영상 (' + v.time + ') ▶') : '') + '</p>';
+  }
   var after = qNo < N ? link(S, qNo + 1) : D.sets[at + 1] && D.sets[at + 1].kind === S.kind ? link(D.sets[at + 1], 1) : '';
   var before = qNo > 1 ? link(S, qNo - 1) : '';
   if (before) $('q-prev').onclick = function () { location.href = before; }; else $('q-prev').disabled = true;
   if (after) $('q-next').onclick = function () { location.href = after; }; else $('q-next').disabled = true;
   if (after && qNo === N) $('q-next').title = '다음 단원으로';
 
-  if (S.concept) $('view-note').innerHTML = '<div class="pills"><span class="pill">' + esc(S.label) + '</span></div><h1>' + esc(S.title) + '</h1>' + (KIND === 'unit' && window.SW_BOOK && SW_BOOK.videos[S.n - 100] ? '<p><a class="btn" href="' + SW_BOOK.videos[S.n - 100].file + '" target="_blank" rel="noopener">설명 영상 보기 (' + SW_BOOK.videos[S.n - 100].time + ') ▶</a></p>' : '') + '<h3>언제 쓰나요</h3>' + S.concept.when +
+  if (S.concept) $('view-note').innerHTML = '<div class="pills"><span class="pill">' + esc(S.label) + '</span></div><h1>' + esc(S.title) + '</h1>' + links() + '<h3>언제 쓰나요</h3>' + S.concept.when +
     '<h3>기본 코드 틀</h3><pre>' + esc(S.concept.code) + '</pre><h3>자주 하는 실수</h3>' + S.concept.miss;
   else document.querySelector('[data-view="note"]').hidden = true;
 
@@ -90,7 +92,7 @@
       if (narrow()) pane('left');
     };
   });
-  var showTab = tabs('[data-tab]', 'data-tab', function (v) { ['in', 'run', 'grade'].forEach(function (k) { $('panel-' + k).hidden = k !== v; }); });
+  var showTab = tabs('[data-tab]', 'data-tab', function (v) { ['in', 'run', 'grade'].forEach(function (k) { $('panel-' + k).hidden = k !== v; }); $('btn-in').setAttribute('aria-pressed', v === 'in' && !$('res').hidden); });
   function narrow() { return matchMedia('(max-width: 820px)').matches; }
   function open(on) { $('res').hidden = !on; $('grip-y').hidden = !on || $('res').classList.contains('float'); $('btn-in').setAttribute('aria-pressed', on && !$('panel-in').hidden); }   // 결과 창
   function show(tab) { showTab(tab); open(true); if (narrow()) pane('res'); }
@@ -112,21 +114,22 @@
     };
     el.onkeydown = function (e) { var d = step[e.key]; if (d) { set(null, d); e.preventDefault(); } };
   }
+  $('grip-x').setAttribute('aria-valuenow', Math.round(ui.left || 38)); $('grip-y').setAttribute('aria-valuenow', Math.round(ui.rh || 46));
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   grip($('grip-x'), function (m, d) {
     var r = $('main').getBoundingClientRect(), v = m ? (m.clientX - 6 - r.left) / r.width * 100 : ($('left').offsetWidth / r.width * 100) + d;
-    v = Math.round(clamp(v, 20, 65) * 10) / 10; root.style.setProperty('--left', v + '%'); keep('left', v); if (editor) editor.resize();
+    v = Math.round(clamp(v, 20, 65) * 10) / 10; root.style.setProperty('--left', v + '%'); keep('left', v); $('grip-x').setAttribute('aria-valuenow', Math.round(v)); if (editor) editor.resize();
   }, { ArrowLeft: -2, ArrowRight: 2 });
   grip($('grip-y'), function (m, d) {
     var r = $('left').getBoundingClientRect(), v = m ? (r.bottom - m.clientY - 7) / r.height * 100 : $('res').offsetHeight / r.height * 100 + d;
-    v = Math.round(clamp(v, 15, 85) * 10) / 10; root.style.setProperty('--rh', v + '%'); keep('rh', v);
+    v = Math.round(clamp(v, 15, 85) * 10) / 10; root.style.setProperty('--rh', v + '%'); keep('rh', v); $('grip-y').setAttribute('aria-valuenow', Math.round(v));
   }, { ArrowUp: 3, ArrowDown: -3 });
 
   /* ── 결과 창 떼어 내기: 머리를 잡아끌면 떠서 아무 데나 두고, 「제자리로」를 누르면 문제 아래로 돌아가요 ── */
   (function () {
     var w = $('res'), at = ui.float;   // {x, y, w, h}
     function put(p) {
-      p.x = clamp(p.x, 8 - w.offsetWidth + 120, innerWidth - 120); p.y = clamp(p.y, 8, innerHeight - 60);
+      p.x = clamp(p.x, 8 - (p.w || 620) + 120, innerWidth - 120); p.y = clamp(p.y, 8, innerHeight - 60);
       w.style.left = p.x + 'px'; w.style.top = p.y + 'px';
     }
     function float(p) {
@@ -158,6 +161,7 @@
     ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/');
     editor = ace.edit('editor', { mode: 'ace/mode/c_cpp', fontSize: ui.fs || 15, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: false, showFoldWidgets: false, scrollPastEnd: .5, useWorker: false });
     editor.renderer.setPadding(10);
+    editor.textInput.getElement().setAttribute('aria-label', '코드 편집기. Esc 를 누르면 실행 단추로 나가요');
     editor.session.setValue(first, -1);
     editor.commands.addCommand({ name: 'leave', bindKey: 'Esc', exec: function () { $('btn-run').focus(); } });   // Tab 이 들여쓰기라서, 키보드만 쓸 때 나가는 길
     if (!narrow()) {   // 채울 자리로 커서를 보내고, 되도록 맨 위 줄부터 보이게
@@ -207,7 +211,12 @@
 
   /* ── 실행 ── */
   var busy = false;
-  function lock(on, text) { busy = on; $('btn-run').disabled = $('btn-submit').disabled = on; $('stat').textContent = text || ''; }
+  var from = null;
+  function lock(on, text) {   // 돌리는 동안 단추를 잠그고, 끝나면 키보드 위치를 돌려줘요
+    if (on) from = document.activeElement;
+    busy = on; $('btn-run').disabled = $('btn-submit').disabled = on; $('stat').textContent = text || '';
+    if (!on && from && document.activeElement === document.body) from.focus();
+  }
   function norm(s) { return s.replace(/\s+$/, '').split('\n').map(function (l) { return l.replace(/\s+$/, ''); }).join('\n'); }
   function runClick() {
     if (busy) return;
@@ -262,6 +271,7 @@
     return h;
   }
   function finish(C, g) {
+    if (g.res) C = C.slice(0, g.res.length);
     if (g.compile) {
       $('grade').innerHTML = '<div class="verdict fail"><b class="big">컴파일 오류</b><span>main.cpp 뒤의 숫자가 줄 번호예요. 고친 뒤 다시 제출하세요.</span></div><pre class="console err">' + esc(g.compile) + '</pre>';
       return lock(false);

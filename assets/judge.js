@@ -56,6 +56,7 @@ window.SW_JUDGE = (function () {
     function next(i) {
       if (step) step(res);
       if (i >= cases.length || slow > 1) return { res: res };
+      if (plain && i >= 10) return { res: res.slice(0, i) };     // 하나씩 돌릴 때는 앞의 10개만
       if (plain) return run(code, cases[i][0]).then(function (r) {
         if (r.compile) return { compile: r.err };
         res[i] = { out: r.out, ms: null, err: r.err, tle: !!r.timeout }; slow += +!!r.timeout;
@@ -78,7 +79,7 @@ window.SW_JUDGE = (function () {
           res[i + got] = { out: text, ms: +parts[p + 4], tle: dead === 1, err: dead === 1 ? '시간 초과: ' + CASE_MS / 1000 + '초 안에 끝나지 않았어요' : dead === 2 ? '출력이 너무 많아요: 끝나지 않는 반복문이 있는지 보세요' : why(+parts[p + 2], +parts[p + 3]) };
           slow += +(dead === 1); got++;
         }
-        if (!got) plain = true;                              // 묶음 실행이 안 되면 하나씩
+        if (!got) plain = true;                              // 묶음 실행이 안 되는 서버면 하나씩
         return next(i + got);
       });
     }

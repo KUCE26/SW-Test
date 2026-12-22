@@ -27,7 +27,7 @@ a { color: inherit; text-decoration: none; }
 
 .app { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) 84px; padding: 16px;
   background: radial-gradient(900px 700px at 8% 4%, var(--glow-a) 0, transparent 62%), radial-gradient(1000px 800px at 96% 12%, var(--glow-b) 0, transparent 60%), radial-gradient(900px 700px at 70% 108%, var(--glow-c) 0, transparent 60%), var(--base); }
-.main { min-height: 0; display: grid; grid-template-columns: minmax(260px, var(--left)) 14px minmax(0, 1fr); }
+.main { min-height: 0; display: grid; grid-template-columns: minmax(320px, var(--left)) 14px minmax(0, 1fr); }
 .pane { min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--pane); box-shadow: var(--shadow); }
 .col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .left { flex: 1; }
@@ -83,6 +83,8 @@ kbd { padding: 1px 7px; border-radius: 6px; background: var(--chip); font: 500 1
 .tips > div { padding: 0 16px 8px; }
 .tips pre { background: var(--pane); }
 .btn { padding: 7px 16px; border-radius: 999px; background: var(--chip); font-size: 13.5px; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.prob .links a { color: var(--ink); }
 .btn:hover { background: var(--hover); }
 .btn:disabled { opacity: .45; cursor: default; }
 .units { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -202,6 +204,11 @@ kbd { padding: 1px 7px; border-radius: 6px; background: var(--chip); font: 500 1
   .dock hr, #btn-in { display: none; }
   .dock .b { padding: 0 9px; font-size: 14px; }
   .run { margin-left: auto; margin-right: 4px; }
+}
+/* 휴대폰: 이전 · 다음은 화살표만, 개념서는 「핵심 정리」 안에서 열어요 */
+@media (max-width: 480px) {
+  .dock .w, .dock .book { display: none; }
+  .dock .b { padding: 0 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .seg button, .run, .submit, .btn, .tool, .chip, .dock .b, .cells button { transition: background .15s, color .15s, box-shadow .15s; }

@@ -19,7 +19,7 @@ __attribute__((constructor(101))) static void run() {
   char* p = in; L t = num(p), lim = num(p), cap = num(p), t0 = ms(), slow = 0;
   for (L i = 0; i < t; i++) {
     L len = num(p); p++;
-    int a[2], o[2], st = 0; sc(22, (L)a); sc(22, (L)o);
+    int a[2], o[2], st = 0; if (sc(22, (L)a) < 0 || sc(22, (L)o) < 0) sc(231, 0);
     L w = sc(57);
     if (!w) { sc(3, a[0]); sc(3, o[0]); sc(3, o[1]); for (L j = 0; j < len;) { r = sc(1, a[1], (L)(p + j), len - j); if (r <= 0) break; j += r; } sc(231, 0); }
     L c = sc(57);
@@ -28,6 +28,7 @@ __attribute__((constructor(101))) static void run() {
       L rl[2] = {2, 3}; sc(160, 0, (L)rl);
       return;                                   // 자식: 이제 원래 main 이 이 입력으로 시작한다
     }
+    if (w < 0 || c < 0) sc(231, 0);             // 프로세스를 못 만드는 서버: 답 없이 끝내면 judge.js 가 하나씩 돌린다
     sc(3, a[0]); sc(3, a[1]); sc(3, o[1]);
     L s0 = ms(), got = 0, dead = 0; struct { int fd; short ev, re; } q = {o[0], 1, 0};
     while (1) {

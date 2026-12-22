@@ -10,14 +10,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="assets/ide.css?v=1797942507">
+  <link rel="stylesheet" href="assets/ide.css?v=1797942982">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/ace.js" crossorigin="anonymous"></script>
-  <script defer src="assets/problems.js?v=1797942507"></script>
-  <script defer src="assets/book.js?v=1797942507"></script>
-  <script defer src="assets/common.js?v=1797942507"></script>
-  <script defer src="assets/harness.js?v=1797942507"></script>
-  <script defer src="assets/judge.js?v=1797942507"></script>
-  <script defer src="assets/practice.js?v=1797942507"></script>
+  <script defer src="assets/problems.js?v=1797942982"></script>
+  <script defer src="assets/book.js?v=1797942982"></script>
+  <script defer src="assets/common.js?v=1797942982"></script>
+  <script defer src="assets/harness.js?v=1797942982"></script>
+  <script defer src="assets/judge.js?v=1797942982"></script>
+  <script defer src="assets/practice.js?v=1797942982"></script>
 </head>
 <body>
   <div class="app" id="ide" data-pane="left">
@@ -41,16 +41,16 @@
       <section class="pane res" id="res" aria-label="입력과 결과" hidden>
         <div class="res-h" id="res-h" title="잡아끌면 떼어 낼 수 있어요">
           <div class="seg" role="tablist" aria-label="결과">
-            <button type="button" role="tab" id="tab-in" data-tab="in" aria-selected="true">입력</button>
-            <button type="button" role="tab" id="tab-run" data-tab="run" aria-selected="false">실행 결과</button>
-            <button type="button" role="tab" id="tab-grade" data-tab="grade" aria-selected="false">채점<span id="grade-cnt"></span></button>
+            <button type="button" role="tab" id="tab-in" data-tab="in" aria-controls="panel-in" aria-selected="true">입력</button>
+            <button type="button" role="tab" id="tab-run" data-tab="run" aria-controls="panel-run" aria-selected="false">실행 결과</button>
+            <button type="button" role="tab" id="tab-grade" data-tab="grade" aria-controls="panel-grade" aria-selected="false">채점<span id="grade-cnt"></span></button>
           </div>
           <span class="stat" id="stat" role="status"></span>
           <button class="tool" type="button" id="res-dock" hidden>제자리로</button><button class="tool x" type="button" id="res-x" aria-label="결과 창 닫기">✕</button>
         </div>
-        <div class="opanel" id="panel-in"><div class="in-presets" id="in-presets"></div><textarea id="stdin" spellcheck="false" aria-label="실행할 때 넣을 입력"></textarea></div>
-        <div class="opanel" id="panel-run" hidden><pre class="console" id="console"><span class="meta">실행을 누르면 입력 칸의 내용으로 돌려요.</span></pre></div>
-        <div class="opanel" id="panel-grade" hidden><div id="grade"><p class="hint">제출하면 테스트 전부로 채점해요. 모두 맞아야 통과예요.</p></div></div>
+        <div class="opanel" id="panel-in" role="tabpanel" aria-labelledby="tab-in"><div class="in-presets" id="in-presets"></div><textarea id="stdin" spellcheck="false" aria-label="실행할 때 넣을 입력"></textarea></div>
+        <div class="opanel" id="panel-run" role="tabpanel" aria-labelledby="tab-run" hidden><pre class="console" id="console"><span class="meta">실행을 누르면 입력 칸의 내용으로 돌려요.</span></pre></div>
+        <div class="opanel" id="panel-grade" role="tabpanel" aria-labelledby="tab-grade" hidden><div id="grade"><p class="hint">제출하면 테스트 전부로 채점해요. 모두 맞아야 통과예요.</p></div></div>
       </section>
       </div>
       <div class="grip" id="grip-x" role="separator" aria-orientation="vertical" aria-label="문제 칸 폭" tabindex="0"></div>
@@ -62,7 +62,7 @@
           <button class="tool" type="button" id="ed-reset">처음 코드로</button>
           <button class="tool" type="button" id="ed-sol" aria-pressed="false">정답 보기</button>
         </div>
-        <div class="ed-wrap"><div class="editor" id="editor" role="textbox" aria-label="코드 편집기" aria-multiline="true"></div>
+        <div class="ed-wrap"><div class="editor" id="editor"></div>
           <div class="sol" id="sol" hidden><div class="sol-h"><b>모범 답안</b><span>내 코드와 견주어 보세요</span><button class="tool" type="button" id="sol-copy">편집기에 넣기</button></div><pre id="sol-code"></pre></div></div>
       </section>
     </main>
@@ -71,16 +71,16 @@
       <a class="back" id="back" href="index.html"><img src="assets/img/ku-emblem.png" width="180" height="240" alt=""><span>SW 테스트 준비</span></a>
       <div class="seg tabs-m" role="group" aria-label="보기"><button type="button" data-pane="left" aria-pressed="true">문제</button><button type="button" data-pane="code" aria-pressed="false">코드</button><button type="button" data-pane="res" aria-pressed="false">결과</button></div>
       <nav class="dock" aria-label="실습 도구">
-        <button class="b" type="button" id="q-prev">‹ 이전</button>
+        <button class="b" type="button" id="q-prev" aria-label="이전 문제">‹<span class="w"> 이전</span></button>
         <button class="b" type="button" data-view="list" aria-pressed="false">목록</button>
         <button class="b" type="button" data-view="note" aria-pressed="false">핵심 정리</button>
-        <a class="b" id="q-book" href="files/ds-algo-concept.pdf" target="_blank" rel="noopener" hidden>개념서</a>
+        <a class="b book" id="q-book" href="files/ds-algo-concept.pdf" target="_blank" rel="noopener" hidden>개념서</a>
         <button class="b" type="button" id="btn-in" aria-pressed="false">입력</button>
         <hr>
         <button class="run" type="button" id="btn-run" title="Ctrl + Enter">▶ 실행</button>
         <button class="submit" type="button" id="btn-submit" title="Ctrl + Shift + Enter">제출</button>
         <hr>
-        <button class="b" type="button" id="q-next">다음 ›</button>
+        <button class="b" type="button" id="q-next" aria-label="다음 문제"><span class="w">다음 </span>›</button>
       </nav>
       <span class="keys"><kbd>Ctrl</kbd> <kbd>Enter</kbd> 실행 · <kbd>Shift</kbd> 더하면 제출</span>
     </footer>
