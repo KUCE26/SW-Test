@@ -24,6 +24,6 @@ int main() {
             j--;  // 누구와도 못 타는 흰 팀은 혼자
         }
     }
-    cout << a + b - pairs << "\n";  // 짝 하나마다 배 한 척 절약
+    cout << a + b - pairs << "\n";  // 짝 하나마다 한 번 덜 건너요
     return 0;
 }
