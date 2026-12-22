@@ -2,7 +2,7 @@
    한 줄 = 문제 세트 하나(문법 1~10장, 0번 워밍업, 유형별 단원 1~12). 주소는 ?cpp=1~10 · ?unit=0~12 · ?step=1~4(SWEA 단계) */
 (function () {
   var D = window.BP_PROBLEMS;
-  var steps = document.getElementById('steps');
+  var steps = document.getElementById('steps'), card = document.getElementById('unit-card');
   if (!D || !steps || !window.BP) return;
   var esc = BP.escapeHtml;
   var KINDS = { cpp: [], unit: [] };
@@ -111,10 +111,14 @@
     }
     document.getElementById('view').innerHTML = h;
     document.getElementById('lead').innerHTML = esc(set.lead);
+    var no = kind === 'cpp' ? cur + 1 : cur, v = window.SW_BOOK && SW_BOOK[kind === 'cpp' ? 'cppVideos' : 'videos'][no];   // 단원 쪽(영상 · 핵심 정리 · 개념서)으로 가는 카드
+    card.hidden = !v;
+    if (v) { card.href = 'unit.html?' + kind + '=' + no; document.getElementById('uc-img').src = 'assets/img/poster-' + v.file.slice(6, -4) + '.jpg'; document.getElementById('uc-time').textContent = v.time; }
     document.getElementById('foot-note').textContent = '테스트 ' + set.problems.reduce(function (n, q) { return n + q.tests; }, 0) + '개로 채점';
     link(next > 1 ? next + '번부터 이어서 →' : '실습 열기 →', 'practice.html?set=' + set.n + '&q=' + (next || 1));
   }
   function renderRoad() {
+    card.hidden = true;
     var done = BP.loadRoad();
     document.getElementById('view').innerHTML = '<ul class="roadlist">' + ROADMAP[cur][1].map(function (it) { return checkRow(it, done); }).join('') + '</ul>';
     document.getElementById('lead').innerHTML = ROAD_LEAD;
@@ -127,44 +131,9 @@
     if (out) { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
   }
 
-  /* 고른 장의 개념서와 설명 영상 */
-  function media(no) {
-    var B = window.SW_BOOK || {}, cpp = kind === 'cpp';
-    return { book: B[cpp ? 'cpp' : 'algo'], video: (B[cpp ? 'cppVideos' : 'videos'] || {})[no] };
-  }
-
-  /* ── 아래: 고른 단원의 핵심 정리 ── */
-  function renderConcept() {
-    var c = kind !== 'step' && theSet().concept, box = document.getElementById('concept');
-    box.hidden = !c;
-    if (!c) return;
-    document.getElementById('concept-name').textContent = theSet().title;
-    document.getElementById('c-when').innerHTML = c.when;
-    document.getElementById('c-miss').innerHTML = c.miss;
-    var tabs = document.getElementById('c-lang'), l = c.c ? codeLang : 'cpp';   // 코드 틀의 언어
-    tabs.hidden = !c.c;
-    tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l); });
-    document.getElementById('c-code').textContent = c[l] || c.code;
-    var no = kind === 'cpp' ? cur + 1 : cur, book = media(no).book, ch = book && book.chapters[no], link = document.getElementById('concept-book');
-    link.hidden = !ch;
-    var v = media(no).video, vid = document.getElementById('concept-video');
-    vid.hidden = !v; if (v) { vid.href = v.file; vid.textContent = '설명 영상 보기 (' + v.time + ') ▶'; }
-    if (ch) { link.href = book.file + '#page=' + ch.page; link.textContent = '개념서 ' + no + '장으로 자세히 읽기 (' + ch.page + '쪽) ↗'; }
-  }
-
-  /* 코드 틀의 언어는 실습 화면에서 고른 언어와 같은 자리에 기억해요 */
-  function ui() { try { return JSON.parse(localStorage.getItem('sw.ui.v1')) || {}; } catch (e) { return {}; } }
-  var codeLang = /^(c|py)$/.test(ui().lang) ? ui().lang : 'cpp';
-  document.getElementById('c-lang').onclick = function (e) {
-    var b = e.target.closest('button'), u = ui(); if (!b) return;
-    u.lang = codeLang = b.getAttribute('data-lang');
-    try { localStorage.setItem('sw.ui.v1', JSON.stringify(u)); } catch (x) {}
-    renderConcept();
-  };
-
   function render() {
     document.getElementById('h1').textContent = LIST[kind].info(cur).title;
-    renderSteps(); renderRecord(); renderConcept();
+    renderSteps(); renderRecord();
     if (kind === 'step') renderRoad(); else renderUnit();
   }
 

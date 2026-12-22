@@ -24,4 +24,4 @@ python3 hear.py v04                  # 발음 점검 (sherpa-onnx SenseVoice 를
 
 음성은 Supertonic 3(`k2-fsa/sherpa-onnx` 릴리스 `tts-models` 의 `sherpa-onnx-supertonic-3-tts-int8-2026-05-11`)를 이 폴더에 풀어 두고 써요. 화면에 합성 음성이라고 표시해요. 정점이나 칸의 번호는 「2의 부모」가 아니라 「2번의 부모」처럼 적어야 귀로 들어도 헷갈리지 않아요.
 
-내용 검수는 `read` 와 `sheet` 단계에서 끝내고 영상을 만들어요. 영상을 `files/` 에 넣은 뒤 `python3 tools/book/algo/pages.py videos` 로 사이트의 목록(`assets/book.js`)을 새로 만들고, 두 쪽의 `?v=` 를 올려요.
+내용 검수는 `read` 와 `sheet` 단계에서 끝내고 영상을 만들어요. 영상을 `files/` 에 넣은 뒤 `python3 tools/book/algo/pages.py videos` 로 사이트의 목록(`assets/book.js`)과 없는 표지 그림(`assets/img/poster-video-….jpg`)을 새로 만들고, 세 쪽(`index` · `unit` · `practice`)의 `?v=` 를 올려요. 첫 장면이 바뀐 영상은 옛 표지 그림을 지우고 돌려요.

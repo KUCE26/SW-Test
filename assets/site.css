@@ -1,5 +1,5 @@
 /* SW 테스트 준비 전용 스타일 — 공통 양식은 dash.css(정본 사본이라 여기서 고치지 않아요).
-   대시보드(index.html)만 이 파일을 써요. 실습 화면(practice.html)은 ide.css 하나만 써요.
+   대시보드(index.html)와 단원 쪽(unit.html)이 이 파일을 써요. 실습 화면(practice.html)은 ide.css 하나만 써요.
    이 사이트에만 쓰는 색도 아래 :root 토큰으로만 써요. */
 :root {
   /* 채점 상태 — 어두운 판 위 */
@@ -14,6 +14,9 @@
   --cream-ok: #8fd9a8;
   --cream-retry: #f0c674;
   --cream-track: rgba(255, 255, 255, .12);
+  /* 단원 쪽의 채운 단추 · 판 윗줄 — 첫 화면 사이트의 --p-red 와 같은 값 */
+  --u-red: #9e1b2c;
+  --u-red-2: #b8243a;
 }
 
 /* ── 두 쪽 공통 ── */
@@ -66,8 +69,6 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 .sw-index .col-l > .totals { margin-top: auto; }
 .sw-index .col-r > .wire.bus { bottom: auto; height: 24px; }
 
-.links { display: flex; flex-wrap: wrap; gap: 6px; }
-
 /* 학습 계획표 */
 .sw-index .col-g .howto + .sec { margin-top: 26px; }
 .plan { overflow-x: auto; }
@@ -114,13 +115,51 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 
 /* 개념서 PDF 링크 */
 .books { margin-top: 2px; display: flex; flex-wrap: wrap; gap: 6px; }
-#concept .sec-row { margin-top: 0; }
 
 /* 핵심 정리: 기본 코드 틀 */
 .code-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
 .howto .code-h h3 { margin: 0; }
 .code-box { margin: 0; padding: 10px 12px; background: var(--well-2); border: 1px solid var(--well-2-line); border-radius: var(--r-s); font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--ink-2); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
-#concept { margin-bottom: 26px; }
+
+/* 가운데 칸의 영상 카드: 누르면 단원 쪽(unit.html)으로 */
+.u-card { display: flex; align-items: center; gap: 14px; padding: 8px; background: var(--well-2); border: 1px solid var(--well-2-line); border-radius: var(--r-m); color: var(--ink); }
+.u-card:hover { border-color: var(--gold-line); color: var(--ink); }
+.u-card img { flex: none; width: 132px; height: auto; border-radius: var(--r-s); }
+.uc-t { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; line-height: 1.5; color: var(--ink-4); }
+.uc-t b { font-size: 13px; font-weight: 700; color: var(--ink); }
+.uc-t b span { margin-left: 4px; font-weight: 600; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.uc-go { margin: 0 8px 0 auto; font-weight: 700; color: var(--gold); }
+
+/* ── 단원 쪽 (unit.html) ──
+   첫 화면 사이트의 과목 화면(받기 줄 · 자료 판 · 강의 영상)과 같은 치수예요 */
+.u-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 4px; padding: 14px 18px; background: var(--card-b); border: 1px solid var(--line); border-radius: var(--r-m); }
+.u-bar .pills { margin: 0; }
+.u-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.u-go { display: flex; align-items: center; min-height: 34px; padding: 0 16px; border-radius: 12px; background: var(--u-red); color: var(--ink); font-size: 13px; font-weight: 700; }
+.u-go:hover { background: var(--u-red-2); color: var(--ink); }
+.u-panel { margin-top: 22px; padding: 18px 20px 16px; background: var(--card-b); border: 1px solid var(--line); border-top: 3px solid var(--u-red); border-radius: 18px; display: flex; flex-direction: column; gap: 14px; }
+.u-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.u-head .sec { margin: 0; }
+.u-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.u-main { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.u-side-h { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.u-panel .roadlist { grid-template-columns: minmax(0, 1fr); }
+.u-panel .grp { margin: 12px 0 6px; }
+.vid { justify-content: flex-start; gap: 10px; }
+.vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--well-2); border: 1px solid var(--well-line); border-radius: var(--r-s); }
+.vid-ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.vid .cap { font-size: 11px; color: var(--ink-4); }
+.u-main .btn-link svg { stroke: currentColor; vertical-align: -2px; margin-right: 4px; }
+.u-main .howto.text { flex-direction: column; flex-wrap: nowrap; gap: 18px; }
+.u-next { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.u-next #next { margin-left: auto; }
+@media (max-width: 900px) { .u-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {   /* 휴대폰: 영상을 되도록 넓게, 카드는 그림을 줄이고 제목만 */
+  .u-panel { padding: 16px 12px 12px; }
+  .u-panel .vid { padding: 8px; }
+  .u-card img { width: 104px; }
+  .uc-t > span { display: none; }
+}
 
 /* 일러두기 */
 .howto { display: flex; flex-wrap: wrap; gap: 12px 16px; }
@@ -137,6 +176,7 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 .howto b { color: var(--ink); }
 
 @media (pointer: coarse) {
+  .u-go { min-height: 44px; }
   .tool, .btn, .chip { padding: 8px 13px; }
   .roadlist label, .roadlist a { padding-top: 11px; padding-bottom: 11px; }
 }

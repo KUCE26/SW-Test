@@ -241,7 +241,7 @@ def main():
     hs = {"c": part("harness.h", "/* 여기부터 */"), "py": part("harness.py", "# 여기부터")}
     open(os.path.join(ROOT, "assets", "harness.js"), "w", encoding="utf-8").write("/* tools/build.py 가 tools/harness.h · harness.py 에서 만든 파일 */\nwindow.SW_HARNESS = " + json.dumps(hs, ensure_ascii=False) + ";\n")
     # 브라우저 캐시(GitHub Pages 는 10분) 때문에 옛 파일이 쓰이지 않도록 html 의 ?v= 를 올린다
-    for f in ("index.html", "practice.html"):
+    for f in ("index.html", "unit.html", "practice.html"):
         hp = os.path.join(ROOT, f)
         h = open(hp, encoding="utf-8").read()
         h = re.sub(r"(assets/[a-z]+\.(?:css|js))\?v=\d+", lambda m: m.group(1) + "?v=" + v, h)

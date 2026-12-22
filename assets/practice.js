@@ -16,7 +16,8 @@
   var progress = BP.loadProgress();
   function link(set, q) { return 'practice.html?set=' + set.n + '&q=' + q; }
   document.title = qNo + '. ' + Q.title + ' · ' + S.title + ' · SW 테스트 준비';
-  $('back').href = 'index.html?' + (KIND === 'cpp' ? 'cpp=' + (S.n - 150) : 'unit=' + (S.n > 100 ? S.n - 100 : 0));
+  $('back').title = S.title + ' 단원으로 (영상 · 핵심 정리 · 개념서)'; $('back').setAttribute('aria-label', S.title + ' 단원으로');
+  $('back').href = 'unit.html?' + (KIND === 'cpp' ? 'cpp=' + (S.n - 150) : 'unit=' + (S.n > 100 ? S.n - 100 : 0));
 
   /* ── 화면 취향: 칸 크기·글자 (이 브라우저에만 저장) ── */
   var UKEY = 'sw.ui.v1', ui = {};
@@ -42,23 +43,11 @@
   $('q-body').innerHTML = Q.story + Q.instructions + Q.examples.map(function (ex, i) {
     return '<h3>입출력 예시 ' + (Q.examples.length > 1 ? i + 1 : '') + '</h3><div class="ex"><div><span class="lbl">입력</span>' + pre(ex['in']) + '</div><div><span class="lbl">출력</span>' + pre(ex.out) + '</div></div>';
   }).join('') + (Q.tips ? '<details class="tips" open><summary>TIPS</summary><div>' + Q.tips + '</div></details>' : '');
-  var NO = KIND === 'cpp' ? S.n - 150 : S.n > 100 ? S.n - 100 : 0, B = window.SW_BOOK || {}, book = B[KIND === 'cpp' ? 'cpp' : 'algo'], chap = book && book.chapters[NO];   // 이 단원의 개념서 장
-  if (chap) { $('q-book').href = book.file + '#page=' + chap.page; $('q-book').title = '개념서 ' + NO + '장 (' + chap.page + '쪽부터) 새 창'; $('q-book').hidden = false; }
-  var vid = (B[KIND === 'cpp' ? 'cppVideos' : 'videos'] || {})[NO];   // 이 단원의 설명 영상
-  if (vid) { $('q-video').href = vid.file; $('q-video').title = '설명 영상 (' + vid.time + ') 새 창'; $('q-video').hidden = false; }
-  function links() {
-    var v = vid, a = function (h, t) { return '<a class="btn" href="' + h + '" target="_blank" rel="noopener">' + t + '</a> '; };
-    return '<p class="links">' + (chap ? a(book.file + '#page=' + chap.page, '개념서 ' + NO + '장 ↗') : '') + (v ? a(v.file, '설명 영상 (' + v.time + ') ▶') : '') + '</p>';
-  }
   var after = qNo < N ? link(S, qNo + 1) : D.sets[at + 1] && D.sets[at + 1].kind === S.kind ? link(D.sets[at + 1], 1) : '';
   var before = qNo > 1 ? link(S, qNo - 1) : '';
   if (before) $('q-prev').onclick = function () { location.href = before; }; else $('q-prev').disabled = true;
   if (after) $('q-next').onclick = function () { location.href = after; }; else $('q-next').disabled = true;
   if (after && qNo === N) $('q-next').title = '다음 단원으로';
-
-  if (S.concept) $('view-note').innerHTML = '<div class="pills"><span class="pill">' + esc(S.label) + '</span></div><h1>' + esc(S.title) + '</h1>' + links() + '<h3>언제 쓰나요</h3>' + S.concept.when +
-    '<h3>기본 코드 틀</h3><pre id="note-code"></pre><h3>자주 하는 실수</h3>' + S.concept.miss;
-  else document.querySelector('[data-view="note"]').hidden = true;
 
   /* ── 목록과 상태 ── */
   function state(q) { var r = progress[q.id]; return !r ? '' : r.passed === r.total ? 'ok' : 'retry'; }
@@ -93,11 +82,11 @@
     pick(bs[0].getAttribute(attr));
     return pick;
   }
-  document.querySelectorAll('[data-view]').forEach(function (b, _, all) {   // 목록 · 핵심 정리: 한 번 더 누르면 문제로
+  document.querySelectorAll('[data-view]').forEach(function (b, _, all) {   // 목록: 한 번 더 누르면 문제로
     b.onclick = function () {
       var v = b.getAttribute('aria-pressed') === 'true' ? 'prob' : b.getAttribute('data-view');
       all.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-view') === v); });
-      ['prob', 'note', 'list'].forEach(function (k) { $('view-' + k).hidden = k !== v; });
+      ['prob', 'list'].forEach(function (k) { $('view-' + k).hidden = k !== v; });
       if (narrow()) pane('left');
     };
   });
@@ -249,7 +238,6 @@
     document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); });
     var sol = LANG === 'cpp' ? Q.solution : lang().sol;
     $('sol-code').textContent = sol || Q.solution; $('sol-name').textContent = MODE[sol ? LANG : 'cpp'][2] + ' 모범 답안'; $('sol-copy').hidden = !sol;
-    if ($('note-code')) $('note-code').textContent = S.concept[LANG] || S.concept.code;
     $('io-name').textContent = MODE[LANG][2] + ' 입출력 예제';
     $('ios').innerHTML = SW_IO.map(function (x, i) {
       return '<section><h4>' + esc(x.t) + '<button class="tool" type="button" data-i="' + i + '" aria-label="' + esc(x.t) + ' 넣기">넣기</button></h4><div class="iorow"><pre class="ioin">' + esc(x.i.replace(/\n$/, '')) + '</pre>' + (x.o ? '<span aria-label="출력">→</span><pre class="ioin">' + esc(x.o) + '</pre>' : '') + '</div><pre>' + esc(x[LANG]) + '</pre></section>';

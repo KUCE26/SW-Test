@@ -224,7 +224,7 @@ kbd { padding: 1px 7px; border-radius: 6px; background: var(--chip); font: 500 1
 }
 /* 휴대폰: 이전 · 다음은 화살표만, 개념서는 「핵심 정리」 안에서 열어요 */
 @media (max-width: 480px) {
-  .dock .w, .dock .book { display: none; }
+  .dock .w { display: none; }
   .dock .b { padding: 0 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
