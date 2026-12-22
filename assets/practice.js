@@ -1,353 +1,292 @@
-/* 실습 페이지: practice.html?set=12&q=K
-   - 문제 데이터: assets/problems.js (tools/build.py 가 problems/ 에서 생성)
-   - C++ 실행: 브라우저에서 컴파일할 수 없어서 Compiler Explorer(godbolt.org) 공개 API 로 g++ 컴파일·실행 결과를 받아요. 실행마다 2~4초.
-   - 채점 규칙: 줄 끝 공백과 맨 끝 빈 줄은 무시, 그 외는 글자 하나까지 같아야 통과. */
+/* 실습 화면: practice.html?set=101&q=1
+   문제는 assets/problems.js, 채점용 테스트는 문제마다 assets/cases/ 아래 파일(둘 다 tools/build.py 가 problems/ 에서 만들어요)
+   채점 규칙: 줄 끝 공백과 맨 끝 빈 줄은 무시하고, 나머지는 글자 하나까지 같아야 통과예요. */
 (function () {
   var D = window.BP_PROBLEMS;
-  if (!D || !window.BP || !document.getElementById('ide')) return;
+  if (!D || !window.BP) return;
+  var $ = function (id) { return document.getElementById(id); }, esc = BP.escapeHtml, app = $('ide'), root = document.documentElement;
 
-  var GODBOLT = 'https://godbolt.org/api/compiler/';
-  /* Compiler Explorer 컴파일러 id (앞의 것부터 시도, 없으면 다음) · 옵션은 tools/langs.py 와 같게 */
-  var CE = {
-    cpp: { ids: ['g151', 'g142', 'g141'],    args: '-std=c++17 -O2',   lang: 'c++', file: 'main.cpp', mode: 'ace/mode/c_cpp', name: 'C++ (g++)' }
-  };
-  var esc = BP.escapeHtml;
-
-  /* ── 주소 → 세트·문제 ── */
-  var qs = new URLSearchParams(location.search);
-  /* 세트는 목록 순서가 아니라 세트 번호(n)로 찾아요 */
-  function setByN(n) {
-    for (var i = 0; i < D.sets.length; i++) if (D.sets[i].n === n) return D.sets[i];
-    return null;
-  }
-  var setNo = parseInt(qs.get('set'), 10);
-  var qNo = parseInt(qs.get('q'), 10);
-  var S = setByN(setNo);
-  if (!S) { S = D.sets[0]; setNo = S.n; }
-  if (!(qNo >= 1 && qNo <= S.problems.length)) qNo = 1;
-  var Q = S.problems[qNo - 1];
-  var LANG = S.lang || 'cpp';
-  var UNIT = !!S.concept;   // 유형별 단원이면 문제마다 단계(입문~심화)가 있어요
-  var NEXT = D.sets[D.sets.indexOf(S) + 1];
-  document.body.setAttribute('data-lang', LANG);
-  var here = document.querySelector('.top-nav a[aria-current="page"]');   // 머리띠의 「실습」은 지금 보는 문제로
-  if (here) here.href = 'practice.html?set=' + setNo + '&q=' + qNo;
-  document.getElementById('set-title').textContent = S.title;
-  document.getElementById('set-name').textContent = S.title;
-  (function () {   // 세트 탭
-    var box = document.getElementById('set-tabs'), h = '';
-    D.sets.forEach(function (set) {
-      h += '<a class="tab" href="practice.html?set=' + set.n + '" data-set="' + set.n + '">' + esc(set.label) + '</a>';
-    });
-    box.innerHTML = h;
-  })();
-
+  /* ── 주소 → 단원·문제 ── */
+  var qs = new URLSearchParams(location.search), setNo = parseInt(qs.get('set'), 10), qNo = parseInt(qs.get('q'), 10);
+  var at = D.sets.findIndex(function (s) { return s.n === setNo; });
+  if (at < 0) at = 0;
+  var S = D.sets[at], N = S.problems.length;
+  if (!(qNo >= 1 && qNo <= N)) qNo = 1;
+  var Q = S.problems[qNo - 1], KIND = S.kind || 'unit';
   var progress = BP.loadProgress();
-  var codes = BP.loadCode();
-
+  function link(set, q) { return 'practice.html?set=' + set.n + '&q=' + q; }
   document.title = qNo + '. ' + Q.title + ' · ' + S.title + ' · SW 테스트 준비';
+  $('back').href = 'index.html?' + (KIND === 'cpp' ? 'cpp=' + (S.n - 150) : 'unit=' + (S.n > 100 ? S.n - 100 : 0));
 
-  /* ── 세트 탭 · 문제 번호 · 진행률 ── */
-  function renderTabs() {
-    var tabs = document.querySelectorAll('#set-tabs a[data-set]');
-    for (var i = 0; i < tabs.length; i++) {
-      var n = parseInt(tabs[i].getAttribute('data-set'), 10);
-      var set = setByN(n);
-      if (!set) { tabs[i].hidden = true; continue; }
-      tabs[i].setAttribute('data-level', set.level || 0);
-      var st = BP.setStats(set, progress);
-      tabs[i].title = set.title + ' — ' + set.sub + ' (통과 ' + st.pass + '/' + st.total + ')';
-      tabs[i].classList.toggle('done', st.pass === st.total);
-      if (n === setNo) tabs[i].setAttribute('aria-current', 'page'); else tabs[i].removeAttribute('aria-current');
+  /* ── 화면 취향: 칸 크기·글자 (이 브라우저에만 저장) ── */
+  var UKEY = 'sw.ui.v1', ui = {};
+  try { ui = JSON.parse(localStorage.getItem(UKEY)) || {}; } catch (e) {}
+  function keep(k, v) { ui[k] = v; try { localStorage.setItem(UKEY, JSON.stringify(ui)); } catch (e) {} }
+  if (ui.left) root.style.setProperty('--left', ui.left + '%');
+  if (ui.rh) root.style.setProperty('--rh', ui.rh + '%');
+  if (ui.fs) root.style.setProperty('--fs', ui.fs + 'px');
+
+  /* ── 문제 ── */
+  function pre(s) { return '<pre>' + esc(s.replace(/\n$/, '')) + '</pre>'; }
+  $('q-unit').textContent = (KIND === 'cpp' ? '문법 ' : '단원 ') + S.label + ' · ' + qNo + '/' + N;
+  $('q-slot').textContent = Q.slot;
+  $('q-lesson').textContent = Q.lesson;
+  $('q-title').textContent = Q.title;
+  $('q-body').innerHTML = Q.story + Q.instructions + Q.examples.map(function (ex, i) {
+    return '<h3>입출력 예시 ' + (Q.examples.length > 1 ? i + 1 : '') + '</h3><div class="ex"><div><span class="lbl">입력</span>' + pre(ex['in']) + '</div><div><span class="lbl">출력</span>' + pre(ex.out) + '</div></div>';
+  }).join('') + (Q.tips ? '<details class="tips" open><summary>TIPS</summary><div>' + Q.tips + '</div></details>' : '');
+  (function () {   // 이 단원의 개념서 장
+    var b = (window.SW_BOOK || {})[KIND === 'cpp' ? 'cpp' : 'algo'], no = KIND === 'cpp' ? S.n - 150 : S.n > 100 ? S.n - 100 : 0, ch = b && b.chapters[no], a = $('q-book');
+    if (ch) { a.href = b.file + '#page=' + ch.page; a.title = '개념서 ' + no + '장 (' + ch.page + '쪽부터) 새 창'; a.hidden = false; }
+  })();
+  var after = qNo < N ? link(S, qNo + 1) : D.sets[at + 1] && D.sets[at + 1].kind === S.kind ? link(D.sets[at + 1], 1) : '';
+  var before = qNo > 1 ? link(S, qNo - 1) : '';
+  if (before) $('q-prev').onclick = function () { location.href = before; }; else $('q-prev').disabled = true;
+  if (after) $('q-next').onclick = function () { location.href = after; }; else $('q-next').disabled = true;
+  if (after && qNo === N) $('q-next').title = '다음 단원으로';
+
+  if (S.concept) $('view-note').innerHTML = '<div class="pills"><span class="pill">' + esc(S.label) + '</span></div><h1>' + esc(S.title) + '</h1>' + (KIND === 'unit' && window.SW_BOOK && SW_BOOK.videos[S.n - 100] ? '<p><a class="btn" href="' + SW_BOOK.videos[S.n - 100].file + '" target="_blank" rel="noopener">설명 영상 보기 (' + SW_BOOK.videos[S.n - 100].time + ') ▶</a></p>' : '') + '<h3>언제 쓰나요</h3>' + S.concept.when +
+    '<h3>기본 코드 틀</h3><pre>' + esc(S.concept.code) + '</pre><h3>자주 하는 실수</h3>' + S.concept.miss;
+  else document.querySelector('[data-view="note"]').hidden = true;
+
+  /* ── 목록과 상태 ── */
+  function state(q) { var r = progress[q.id]; return !r ? '' : r.passed === r.total ? 'ok' : 'retry'; }
+  function renderList() {
+    $('set-tabs').innerHTML = D.sets.filter(function (s) { return (s.kind || 'unit') === KIND; }).map(function (s) {
+      var st = BP.setStats(s, progress);
+      return '<a href="' + link(s, 1) + '" title="' + esc(s.title) + ' (통과 ' + st.pass + '/' + st.total + ')"' + (st.pass === st.total ? ' class="done"' : '') + (s === S ? ' aria-current="page"' : '') + '>' + esc(s.label) + '</a>';
+    }).join('');
+    $('qnums').innerHTML = S.problems.map(function (q) {
+      var st = state(q);
+      return '<a href="' + link(S, q.no) + '" class="' + st + '"' + (q.no === qNo ? ' aria-current="page"' : '') + '><span class="no">' + q.no + '</span><span>' + esc(q.title) + '</span><span class="st">' + esc(q.lesson) + (st === 'ok' ? ' · 통과' : st ? ' · 다시' : '') + '</span></a>';
+    }).join('');
+    $('p-ok').textContent = BP.setStats(S, progress).pass;
+    $('p-total').textContent = N;
+    var r = progress[Q.id], el = $('q-state');
+    el.className = 'pill state ' + state(Q);
+    el.textContent = !r ? '아직 제출 전' : state(Q) === 'ok' ? '통과' : '다시 풀기';
+  }
+  renderList();
+
+  /* ── 탭 ── */
+  function tabs(sel, attr, show) {
+    var bs = [].slice.call(document.querySelectorAll(sel));
+    function pick(name) { bs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute(attr) === name); b.tabIndex = b.getAttribute(attr) === name ? 0 : -1; }); show(name); }
+    bs.forEach(function (b) {
+      b.onclick = function () { pick(b.getAttribute(attr)); };
+      b.onkeydown = function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        var on = bs.filter(function (x) { return !x.hidden; }), t = on[(on.indexOf(b) + d + on.length) % on.length]; t.focus(); t.click(); e.preventDefault();
+      };
+    });
+    pick(bs[0].getAttribute(attr));
+    return pick;
+  }
+  document.querySelectorAll('[data-view]').forEach(function (b, _, all) {   // 목록 · 핵심 정리: 한 번 더 누르면 문제로
+    b.onclick = function () {
+      var v = b.getAttribute('aria-pressed') === 'true' ? 'prob' : b.getAttribute('data-view');
+      all.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-view') === v); });
+      ['prob', 'note', 'list'].forEach(function (k) { $('view-' + k).hidden = k !== v; });
+      if (narrow()) pane('left');
+    };
+  });
+  var showTab = tabs('[data-tab]', 'data-tab', function (v) { ['in', 'run', 'grade'].forEach(function (k) { $('panel-' + k).hidden = k !== v; }); });
+  function narrow() { return matchMedia('(max-width: 820px)').matches; }
+  function open(on) { $('res').hidden = !on; $('grip-y').hidden = !on || $('res').classList.contains('float'); $('btn-in').setAttribute('aria-pressed', on && !$('panel-in').hidden); }   // 결과 창
+  function show(tab) { showTab(tab); open(true); if (narrow()) pane('res'); }
+  $('btn-in').onclick = function () { if (this.getAttribute('aria-pressed') === 'true') open(false); else { show('in'); $('stdin').focus(); } };
+  $('res-x').onclick = function () { open(false); if (editor) editor.focus(); };
+  function pane(p) {
+    app.setAttribute('data-pane', p);
+    document.querySelectorAll('.tabs-m button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pane') === p); });
+    if (editor) editor.resize();
+  }
+  document.querySelectorAll('.tabs-m button').forEach(function (b) { b.onclick = function () { pane(b.getAttribute('data-pane')); }; });
+
+  /* ── 칸 크기 조절: 끌기 또는 화살표 키 ── */
+  function grip(el, set, step) {
+    el.onpointerdown = function (e) {
+      el.setPointerCapture(e.pointerId); e.preventDefault();
+      el.onpointermove = function (m) { set(m, 0); };
+      el.onpointerup = el.onpointercancel = function () { el.onpointermove = null; };
+    };
+    el.onkeydown = function (e) { var d = step[e.key]; if (d) { set(null, d); e.preventDefault(); } };
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  grip($('grip-x'), function (m, d) {
+    var r = $('main').getBoundingClientRect(), v = m ? (m.clientX - 6 - r.left) / r.width * 100 : ($('left').offsetWidth / r.width * 100) + d;
+    v = Math.round(clamp(v, 20, 65) * 10) / 10; root.style.setProperty('--left', v + '%'); keep('left', v); if (editor) editor.resize();
+  }, { ArrowLeft: -2, ArrowRight: 2 });
+  grip($('grip-y'), function (m, d) {
+    var r = $('left').getBoundingClientRect(), v = m ? (r.bottom - m.clientY - 7) / r.height * 100 : $('res').offsetHeight / r.height * 100 + d;
+    v = Math.round(clamp(v, 15, 85) * 10) / 10; root.style.setProperty('--rh', v + '%'); keep('rh', v);
+  }, { ArrowUp: 3, ArrowDown: -3 });
+
+  /* ── 결과 창 떼어 내기: 머리를 잡아끌면 떠서 아무 데나 두고, 「제자리로」를 누르면 문제 아래로 돌아가요 ── */
+  (function () {
+    var w = $('res'), at = ui.float;   // {x, y, w, h}
+    function put(p) {
+      p.x = clamp(p.x, 8 - w.offsetWidth + 120, innerWidth - 120); p.y = clamp(p.y, 8, innerHeight - 60);
+      w.style.left = p.x + 'px'; w.style.top = p.y + 'px';
     }
-  }
-  function statusOf(q) {
-    var r = progress[q.id];
-    if (!r) return '';
-    return r.passed === r.total ? 'ok' : 'retry';
-  }
-  function renderNums() {
-    var html = '';
-    S.problems.forEach(function (q) {
-      var st = statusOf(q);
-      html += '<a href="practice.html?set=' + setNo + '&q=' + q.no + '" class="row ' + st + '"' + (q.no === qNo ? ' aria-current="page"' : '') + '>' +
-        '<span class="tx"><span class="tt">' + esc(q.title) + '</span><span class="st">' + (UNIT ? esc(q.lesson) + ' · ' : '') + esc(q.slot) + (st === 'ok' ? ' · 통과 ✓' : st === 'retry' ? ' · 다시 풀기' : '') + '</span></span>' +
-        '<span class="no">' + (q.no < 10 ? '0' : '') + q.no + '</span></a>';
-    });
-    document.getElementById('qnums').innerHTML = html;
-    var st = BP.setStats(S, progress);
-    document.getElementById('p-ok').textContent = st.pass;
-    document.getElementById('p-total').textContent = st.total;
-    document.getElementById('p-score').textContent = st.pass * 10;
-    document.getElementById('p-score-wrap').hidden = !S.scored;   // 과제·연습 세트는 점수 대신 통과 수만
-    document.getElementById('bar-ok').style.width = (st.pass / st.total * 100) + '%';
-    document.getElementById('bar-retry').style.width = ((st.tried - st.pass) / st.total * 100) + '%';
-  }
-  function renderState() {
-    var el = document.getElementById('q-state');
-    var r = progress[Q.id];
-    el.className = 'state';
-    if (!r) { el.textContent = '아직 제출 전'; return; }
-    if (r.passed === r.total) { el.className = 'state ok'; el.textContent = '통과 ✓ ' + r.passed + '/' + r.total; }
-    else { el.className = 'state retry'; el.textContent = '다시 풀기 ' + r.passed + '/' + r.total; }
-  }
-  renderTabs(); renderNums(); renderState();
-  (function () {
-    var list = document.getElementById('qnums'), cur = list.querySelector('[aria-current="page"]');
-    if (cur) list.scrollTop = cur.offsetTop - (list.clientHeight - cur.offsetHeight) / 2;
+    function float(p) {
+      w.classList.toggle('float', !!p); $('res-dock').hidden = !p; $('grip-y').hidden = !!p || w.hidden;
+      w.style.cssText = p ? 'width:' + (p.w || 620) + 'px;height:' + (p.h || 360) + 'px' : '';
+      if (p) put(p);
+      at = p; keep('float', p);
+    }
+    if (at) float(at);
+    $('res-dock').onclick = function () { float(null); };
+    $('res-h').onpointerdown = function (e) {
+      if (narrow() || e.button || e.target.closest('button')) return;
+      var r = w.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, h = this, on = false;
+      h.setPointerCapture(e.pointerId);
+      h.onpointermove = function (m) {
+        if (!on && Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) < 6) return;
+        if (!on) { on = true; w.classList.add('moving'); if (!at) { float({ x: r.left, y: r.top, w: Math.max(r.width, 420), h: Math.max(r.height, 260) }); } }
+        at.x = m.clientX - dx; at.y = m.clientY - dy; put(at);
+      };
+      h.onpointerup = h.onpointercancel = function () { h.onpointermove = null; w.classList.remove('moving'); if (on) keep('float', at); };
+    };
+    new ResizeObserver(function () { if (at && !w.hidden && !narrow()) { at.w = w.offsetWidth; at.h = w.offsetHeight; keep('float', at); } }).observe(w);
+    addEventListener('resize', function () { if (at) put(at); });
   })();
 
-  /* ── 문제 본문 ── */
-  document.getElementById('q-no').textContent = qNo;
-  document.getElementById('q-title').textContent = Q.title;
-  document.getElementById('q-slot').textContent = Q.slot;
-  document.getElementById('q-lesson').textContent = Q.lesson;
-  if (S.level) { var lv = document.createElement('span'); lv.className = 'pill tag lv'; lv.textContent = 'Lv' + S.level; document.getElementById('q-slot').before(lv); }
-  (function () {
-    var h = Q.story + '<h3>지시사항</h3>' + Q.instructions;
-    Q.examples.forEach(function (ex, i) {
-      h += '<h3>입출력 예시 ' + (i + 1) + '</h3><div class="ex"><div><span class="lbl">입력</span><pre>' + esc(ex['in'].replace(/\n$/, '')) + '</pre></div>' +
-        '<div><span class="lbl">출력</span><pre>' + esc(ex.out) + '</pre></div></div>';
-    });
-    if (Q.tips) h += '<div class="tips"><span class="lbl">TIPS</span>' + Q.tips + '</div>';
-    document.getElementById('q-body').innerHTML = h;
-  })();
-  var prev = document.getElementById('q-prev'), next = document.getElementById('q-next');
-  if (qNo <= 1) prev.disabled = true; else prev.onclick = function () { go(qNo - 1); };
-  if (qNo < S.problems.length) next.onclick = function () { go(qNo + 1); };
-  else if (NEXT) { next.textContent = '다음 단원 →'; next.onclick = function () { saveCodeNow(); location.href = 'practice.html?set=' + NEXT.n + '&q=1'; }; }
-  else next.disabled = true;
-  function go(n) { saveCodeNow(); location.href = 'practice.html?set=' + setNo + '&q=' + n; }
-
-  /* ── 편집기 (Ace) ── */
-  var editor = null, plain = null;
-  var startCode = codes[Q.id] != null ? codes[Q.id] : Q.starter;
+  /* ── 편집기 ── */
+  var editor = null, plain = null, codes = BP.loadCode(), first = codes[Q.id] != null ? codes[Q.id] : Q.starter;
   if (window.ace) {
     ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/');
-    editor = ace.edit('editor', {
-      mode: CE[LANG].mode, theme: 'ace/theme/tomorrow_night',
-      fontSize: 13, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: true,
-      highlightActiveLine: true, displayIndentGuides: true
-    });
-    editor.session.setValue(startCode, -1);
-    editor.commands.addCommand({ name: 'run', bindKey: { win: 'Ctrl-Enter', mac: 'Cmd-Enter' }, exec: function () { runClick(); } });
-    editor.commands.addCommand({ name: 'submit', bindKey: { win: 'Ctrl-Shift-Enter', mac: 'Cmd-Shift-Enter' }, exec: function () { submitClick(); } });
-    editor.focus();
-  } else {
-    // Ace 를 못 불러오면 평범한 textarea 로
-    var box = document.getElementById('editor');
-    plain = document.createElement('textarea');
-    plain.className = 'stdin'; plain.style.height = '100%'; plain.spellcheck = false; plain.value = startCode;
-    box.appendChild(plain);
+    editor = ace.edit('editor', { mode: 'ace/mode/c_cpp', fontSize: ui.fs || 15, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: false, showFoldWidgets: false, scrollPastEnd: .5, useWorker: false });
+    editor.renderer.setPadding(10);
+    editor.session.setValue(first, -1);
+    editor.commands.addCommand({ name: 'leave', bindKey: 'Esc', exec: function () { $('btn-run').focus(); } });   // Tab 이 들여쓰기라서, 키보드만 쓸 때 나가는 길
+    if (!narrow()) {   // 채울 자리로 커서를 보내고, 되도록 맨 위 줄부터 보이게
+      var row = bodyLine(first); editor.focus(); editor.gotoLine(row, 99);
+      requestAnimationFrame(function () { editor.renderer.scrollToRow(Math.max(0, row - Math.floor($('editor').clientHeight / editor.renderer.lineHeight) + 4)); });
+    }
+  } else {   // 편집기를 못 불러오면 평범한 글 상자
+    plain = document.createElement('textarea'); plain.className = 'plain'; plain.spellcheck = false; plain.value = first; plain.setAttribute('aria-label', '코드 편집기'); $('editor').appendChild(plain);
+  }
+  function bodyLine(s) {   // 채울 자리: ① 표시, 없으면 「작성하세요」, 없으면 main 안의 첫 빈 줄
+    var l = s.split('\n'), i = l.findIndex(function (x) { return /①/.test(x); });
+    if (i < 0) i = l.findIndex(function (x) { return /세요/.test(x); });
+    if (i < 0) { i = l.findIndex(function (x) { return /\bmain\s*\(/.test(x); }); if (i >= 0) i = l.findIndex(function (x, k) { return k > i && !x.trim(); }); }
+    return Math.max(i, 0) + 1;
   }
   function getCode() { return editor ? editor.getValue() : plain.value; }
-  function setCode(s) { if (editor) editor.session.setValue(s, -1); else plain.value = s; }
-  var saveTimer = null;
-  function saveCodeNow() {
-    codes = BP.loadCode();
-    var c = getCode();
-    if (c === Q.starter) delete codes[Q.id]; else codes[Q.id] = c;
-    BP.saveCode(codes);
+  function setCode(s) { if (editor) { editor.session.setValue(s, -1); editor.focus(); } else plain.value = s; save(); }
+  var timer = null;
+  function save() {
+    clearTimeout(timer); codes = BP.loadCode();
+    var c = getCode(); if (c === Q.starter) delete codes[Q.id]; else codes[Q.id] = c;
+    BP.saveCode(codes); $('saved').textContent = '저장됨';
   }
-  function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveCodeNow, 400); }
-  if (editor) editor.session.on('change', scheduleSave); else plain.addEventListener('input', scheduleSave);
-  window.addEventListener('pagehide', saveCodeNow);
-
-  document.getElementById('ed-reset').onclick = function () {
-    if (this.classList.contains('armed')) { setCode(Q.starter); saveCodeNow(); this.classList.remove('armed'); this.textContent = '시작 코드로 되돌리기'; }
-    else { this.classList.add('armed'); this.textContent = '정말 되돌릴까요? 한 번 더 누르세요'; var b = this; setTimeout(function () { b.classList.remove('armed'); b.textContent = '시작 코드로 되돌리기'; }, 3000); }
+  function later() { $('saved').textContent = '저장 중'; clearTimeout(timer); timer = setTimeout(save, 400); }
+  if (editor) editor.session.on('change', later); else plain.oninput = later;
+  addEventListener('pagehide', save);
+  function font(d) { var v = clamp((ui.fs || 15) + d, 12, 24); root.style.setProperty('--fs', v + 'px'); keep('fs', v); if (editor) editor.setFontSize(v); }
+  $('font-down').onclick = function () { font(-1); };
+  $('font-up').onclick = function () { font(1); };
+  $('ed-reset').onclick = function () {
+    var b = this;
+    if (b.classList.contains('armed')) { off(); setCode(Q.starter); return; }
+    b.classList.add('armed'); b.textContent = '한 번 더 누르면 지워요'; setTimeout(off, 3000);
+    function off() { b.classList.remove('armed'); b.textContent = '처음 코드로'; }
   };
-  var solBox = document.getElementById('sol'), solBtn = document.getElementById('ed-sol');
-  document.getElementById('sol-code').textContent = Q.solution;
-  solBtn.onclick = function () {
-    var open = solBox.hidden;
-    solBox.hidden = !open;
-    solBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
-    solBtn.textContent = open ? '정답 닫기' : '정답 보기';
+  $('sol-code').textContent = Q.solution;
+  $('ed-sol').onclick = function () {
+    var open = $('sol').hidden;
+    $('sol').hidden = !open; this.setAttribute('aria-pressed', open); this.textContent = open ? '정답 닫기' : '정답 보기'; if (editor) editor.resize();
   };
-  document.getElementById('sol-copy').onclick = function () { setCode(Q.solution); saveCodeNow(); if (editor) editor.focus(); };
+  $('sol-copy').onclick = function () { setCode(Q.solution); };
 
-  /* ── 입력 탭 ── */
-  var stdin = document.getElementById('stdin');
-  stdin.value = Q.examples.length ? Q.examples[0]['in'] : '';
-  (function () {
-    var h = '';
-    Q.examples.forEach(function (ex, i) { h += '<button class="chip" type="button" data-i="' + i + '">입력 예시 ' + (i + 1) + '</button>'; });
-    h += '<button class="chip" type="button" data-i="clear">비우기</button>';
-    var box = document.getElementById('in-presets');
-    box.innerHTML = h;
-    box.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      var i = b.getAttribute('data-i');
-      stdin.value = i === 'clear' ? '' : Q.examples[+i]['in'];
-    };
-  })();
-
-  /* ── 출력 탭 ── */
-  var tabs = document.querySelectorAll('.otab');
-  function showTab(name) {
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-tab') === name;
-      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-      document.getElementById('panel-' + tabs[i].getAttribute('data-tab')).hidden = !on;
-    }
-  }
-  for (var t = 0; t < tabs.length; t++) tabs[t].onclick = function () { showTab(this.getAttribute('data-tab')); };
-
-  /* ── 실행 상태 ── */
-  var busy = false;
-  var pystat = document.getElementById('pystat');
-  var btnRun = document.getElementById('btn-run'), btnSubmit = document.getElementById('btn-submit');
-  function setStat(cls, text) { pystat.className = 'pystat ' + cls; pystat.innerHTML = '<span class="dot"></span>' + esc(text); }
-  function setButtons() { btnRun.disabled = busy; btnSubmit.disabled = busy; }
-
-  /* ── C++: Compiler Explorer ── */
-  var CE_TIMEOUT_MS = 25000;
-  function ceLines(a) { return (a || []).map(function (l) { return l.text == null ? String(l) : l.text; }).join('\n'); }
-  function ceOnce(id, code, input) {
-    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, CE_TIMEOUT_MS);
-    var body = { source: code, options: { userArguments: CE[LANG].args, compilerOptions: { executorRequest: true }, filters: { execute: true },
-      executeParameters: { args: [], stdin: input } }, lang: CE[LANG].lang, allowStoreCodeDebug: false };
-    return fetch(GODBOLT + id + '/compile', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { clearTimeout(t); if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; } return r.json(); })
-      .then(function (j) {
-        var br = j.buildResult || {};
-        if (br.code != null && br.code !== 0) {
-          var ce = ceLines(br.stderr) || ceLines(j.stderr) || '컴파일 오류';
-          return { out: '', err: ce.replace(/<source>:/g, CE[LANG].file + ':').replace(/\x1b\[[0-9;]*[A-Za-z]/g, ''), compileError: true };
-        }
-        var out = ceLines(j.stdout), err = ceLines(j.stderr).replace(/\x1b\[[0-9;]*[A-Za-z]/g, '');
-        if (j.timedOut) err += (err ? '\n' : '') + '시간 초과 — 끝나지 않는 반복문이 있는지, 입력을 기다리며 멈추지는 않는지 확인하세요';
-        else if (j.code != null && j.code !== 0 && !j.timedOut) err += (err ? '\n' : '') + '(프로그램이 종료 코드 ' + j.code + ' 로 끝났어요' + (j.code < 0 || j.code > 128 ? ' — 잘못된 메모리 접근이나 0 으로 나누기를 확인하세요' : ' — main 이 return 0; 으로 끝나는지 확인하세요') + ')';
-        return { out: out, err: err.trim(), timedOut: !!j.timedOut };
-      });
-  }
-  function ceRun(code, input, k) {
-    k = k || 0;
-    return ceOnce(CE[LANG].ids[k], code, input).catch(function (e) {
-      if (e.status === 404 && k + 1 < CE[LANG].ids.length) return ceRun(code, input, k + 1);
-      throw e;
-    });
-  }
-  function execute(code, inputs, handlers) {
-    if (busy) return;
-    busy = true; setButtons(); setStat('busy', '컴파일·실행 중… (' + CE[LANG].name + ', 2~4초)');
-    var results = new Array(inputs.length), done = 0, failed = null, next = 0, running = 0, LIMIT = 3;
-    function finish() {
-      busy = false; setStat('ready', CE[LANG].name + ' · godbolt.org 에서 실행'); setButtons();
-      if (failed) handlers.done([], failed);
-      else {
-        // 컴파일 오류면 테스트마다 같은 오류가 반복되니 하나만 보여 준다
-        var allTimeout = results.length && results.every(function (r) { return r.timedOut; });
-        if (allTimeout && handlers.timeout) handlers.timeout(); else handlers.done(results);
-      }
-    }
-    function pump() {
-      while (running < LIMIT && next < inputs.length && !failed) {
-        (function (i) {
-          running++;
-          ceRun(code, inputs[i]).then(function (r) { results[i] = r; }, function (e) {
-            failed = e.name === 'AbortError' ? '컴파일 서버 응답이 ' + (CE_TIMEOUT_MS / 1000) + '초 안에 오지 않았어요 — 잠시 뒤 다시 시도하세요' :
-              '컴파일 서버(godbolt.org)에 연결하지 못했어요 (' + (e.message || e) + '). 인터넷 연결을 확인하고 잠시 뒤 다시 시도하세요';
-          }).then(function () { running--; done++; if (handlers.progress) handlers.progress(done); if (done === inputs.length || failed) { if (running === 0) finish(); } else pump(); });
-        })(next++);
-      }
-    }
-    pump();
-  }
-
-  setButtons(); setStat('ready', CE[LANG].name + ' · 실행하면 godbolt.org 로 보내 컴파일해요');
+  /* ── 입력 칸 ── */
+  $('stdin').value = Q.examples.length ? Q.examples[0]['in'] : '';
+  $('in-presets').innerHTML = Q.examples.map(function (ex, i) { return '<button class="chip" type="button" data-i="' + i + '">예시 ' + (i + 1) + '</button>'; }).join('') + '<button class="chip" type="button" data-i="-1">비우기</button>';
+  $('in-presets').onclick = function (e) { var b = e.target.closest('button'); if (b) $('stdin').value = +b.dataset.i < 0 ? '' : Q.examples[+b.dataset.i]['in']; };
 
   /* ── 실행 ── */
-  var con = document.getElementById('console');
+  var busy = false;
+  function lock(on, text) { busy = on; $('btn-run').disabled = $('btn-submit').disabled = on; $('stat').textContent = text || ''; }
+  function norm(s) { return s.replace(/\s+$/, '').split('\n').map(function (l) { return l.replace(/\s+$/, ''); }).join('\n'); }
   function runClick() {
-    if (btnRun.disabled) return;
-    saveCodeNow();
-    showTab('run');
-    con.className = 'console';
-    con.innerHTML = '<span class="meta">실행 중…</span>';
-    var input = stdin.value;
-    execute(getCode(), [input], {
-      done: function (results, error) {
-        if (error) { con.innerHTML = '<span class="err">' + esc(error) + '</span>'; return; }
-        var r = results[0];
-        var h = r.out ? esc(r.out) : '';
-        if (r.err) h += (h ? '\n' : '') + '<span class="err">' + esc(r.err) + '</span>';
-        if (!h) h = '<span class="meta">(출력이 없어요 — ' + 'cout' + ' 를 빠뜨리지 않았는지 확인하세요)</span>';
-        con.innerHTML = h;
-      },
-      timeout: function () {
-        con.className = 'console timeout';
-        con.innerHTML = '<span class="err">시간 초과</span>\n<span class="meta">끝나지 않는 반복문이 있는지 확인하세요. while 조건이 바뀌는지, break 가 실행되는지, 입력 횟수가 입력 줄 수보다 많지 않은지 보세요.</span>';
-      }
+    if (busy) return;
+    save(); show('run');
+    lock(true, '컴파일하고 실행하는 중이에요');
+    $('console').innerHTML = '<span class="meta">실행 중…</span>';
+    var input = $('stdin').value;
+    SW_JUDGE.run(getCode(), input).then(function (r) {
+      var ex = Q.examples.find(function (x) { return norm(x['in']) === norm(input); }), same = ex && !r.err && norm(r.out) === norm(ex.out);
+      $('console').innerHTML = (r.out ? esc(r.out) : '') + (r.err ? (r.out ? '\n' : '') + '<span class="err">' + esc(r.err) + '</span>' : '') || '<span class="meta">출력이 없어요. cout 을 빠뜨리지 않았는지 보세요.</span>';
+      lock(false, r.compile ? '컴파일 오류' : r.timeout ? '시간 초과: 끝나지 않는 반복문이 있는지 보세요' : ex ? (same ? '예시 출력과 같아요' : '예시 출력과 달라요') : '실행을 마쳤어요');
+    }, function (e) { $('console').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; lock(false); });
+  }
+
+  /* ── 제출 ── */
+  function loadCases() {
+    if (window.SW_CASES && SW_CASES[Q.id]) return Promise.resolve(SW_CASES[Q.id]);
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'assets/cases/' + Q.id + '.js?v=' + D.v;
+      s.onload = function () { ok(SW_CASES[Q.id]); }; s.onerror = function () { no(new Error('채점용 테스트를 불러오지 못했어요. 새로고침한 뒤 다시 제출해 보세요')); };
+      document.head.appendChild(s);
     });
   }
-  btnRun.onclick = runClick;
-
-  /* ── 제출(채점) ── */
-  function norm(s) { return s.replace(/\n+$/, '').split('\n').map(function (l) { return l.replace(/\s+$/, ''); }).join('\n'); }
-  function diffPre(mine, expected) {
-    // 내 출력을 줄 단위로, 기대 출력과 다른 줄은 표시
-    var a = mine.split('\n'), b = expected.split('\n'), h = '';
-    var n = Math.max(a.length, b.length);
-    for (var i = 0; i < n; i++) {
-      if (i >= a.length) h += '<span class="dl miss">(줄 없음 — 기대: ' + esc(b[i]) + ')</span>';
-      else if (i >= b.length || a[i] !== b[i]) h += '<span class="dl diff">' + esc(a[i] === '' ? ' ' : a[i]) + '</span>';
-      else h += '<span class="dl">' + esc(a[i] === '' ? ' ' : a[i]) + '</span>';
-    }
+  function diff(mine, want) {   // 정답과 다른 줄 표시
+    if (!mine) return '<span class="dl miss">(출력 없음)</span>';
+    var a = mine.split('\n'), b = want.split('\n'), h = '', cut = 200;
+    for (var i = 0; i < Math.max(a.length, b.length) && i < cut; i++)
+      h += i >= a.length ? '<span class="dl miss">(줄이 모자라요)</span>' : '<span class="dl' + (a[i] === b[i] ? '' : ' diff') + '">' + (esc(a[i]) || ' ') + '</span>';
     return h;
   }
-  var gradeBox = document.getElementById('grade'), gradeCnt = document.getElementById('grade-cnt');
+  function clip(s) { return s.length > 4000 ? s.slice(0, 4000) + '\n… (뒤 ' + (s.length - 4000) + '자 줄임)' : s; }
+  function sec(ms) { return ms < 10 ? '0.01초 미만' : ms / 1000 + '초'; }
+  function ok(r, c) { return !!r && !r.err && norm(r.out) === norm(c[1]); }
   function submitClick() {
-    if (btnSubmit.disabled) return;
-    saveCodeNow();
-    showTab('grade');
-    gradeBox.innerHTML = '<p class="g-tip">채점 중… (0/' + Q.cases.length + ')</p>';
-    var inputs = Q.cases.map(function (c) { return c[0]; });
-    execute(getCode(), inputs, {
-      progress: function (k) { gradeBox.innerHTML = '<p class="g-tip">채점 중… (' + k + '/' + Q.cases.length + ')</p>'; },
-      done: function (results, error) {
-        if (error) { gradeBox.innerHTML = '<p class="g-tip">' + esc(error) + '</p>'; return; }
-        if (results.length && results[0].compileError) {
-          gradeBox.innerHTML = '<div class="g-sum fail"><span class="big">컴파일 오류</span><span>코드가 컴파일되지 않아 채점할 수 없어요.</span><small>아래 메시지의 줄 번호를 보고 고친 뒤 다시 제출하세요.</small></div><div class="err" style="white-space:pre-wrap">' + esc(results[0].err) + '</div>';
-          gradeCnt.textContent = '0/' + Q.cases.length; gradeCnt.className = 'cnt bad';
-          return;
-        }
-        var passed = 0, h = '';
-        results.forEach(function (r, i) {
-          var exp = Q.cases[i][1], got = norm(r.out), ok = !r.err && got === exp;
-          if (ok) passed++;
-          h += '<details class="gcase ' + (ok ? 'ok' : 'bad') + '"' + (ok ? '' : ' open') + '><summary>테스트 ' + (i + 1) +
-            '<span class="res">' + (ok ? '통과' : '틀림') + '</span></summary><div class="gbody">' +
-            '<div><span class="lbl">입력</span><pre>' + esc(Q.cases[i][0].replace(/\n$/, '') || '(없음)') + '</pre></div>' +
-            '<div><span class="lbl">기대 출력</span><pre>' + esc(exp) + '</pre></div>' +
-            '<div><span class="lbl">내 출력</span><pre>' + (ok ? esc(got) : (got ? diffPre(got, exp) : '<span class="dl miss">(출력 없음)</span>')) + '</pre></div>' +
-            (r.err ? '<div class="err">' + esc(r.err) + '</div>' : '') + '</div></details>';
-        });
-        finishGrade(passed, results.length, h, false);
-      },
-      timeout: function () {
-        finishGrade(0, Q.cases.length, '<p class="g-tip">시간 초과 — 끝나지 않는 반복문이 있는지 확인하세요. 실행 탭에서 입력 예시로 먼저 돌려 보세요.</p>', true);
-      }
-    });
+    if (busy) return;
+    save(); show('grade');
+    lock(true, '컴파일하는 중이에요'); $('grade-cnt').textContent = '';
+    $('grade').innerHTML = '<p class="hint">테스트를 불러오는 중…</p>';
+    loadCases().then(function (C) {
+      cells(C, [], true);
+      return SW_JUDGE.grade(getCode(), C, function (res) { cells(C, res, true); }).then(function (g) { finish(C, g); });
+    }).catch(function (e) { $('grade').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; lock(false); });
   }
-  function finishGrade(passed, total, body, timedOut) {
-    var all = passed === total;
-    progress = BP.loadProgress();
-    progress[Q.id] = { passed: passed, total: total, at: Date.now() };
-    BP.saveProgress(progress);
-    renderTabs(); renderNums(); renderState();
-    var sum = '<div class="g-sum ' + (all ? 'pass' : 'fail') + '"><span class="big">' + passed + ' / ' + total + '</span>' +
-      (all ? '<span>모든 테스트 통과!' + (S.scored ? ' 이 문제는 10점이에요.' : '') + '</span>' : '<span>' + (timedOut ? '시간 초과' : '틀린 테스트가 있어요') + ' — 시험에선 모두 맞아야 점수를 받아요.</span>') +
-      '<small>' + (all ? '다음 문제로 넘어가세요.' : '빨간 줄이 기대 출력과 다른 줄이에요. 띄어쓰기·콜론·소수점 자리까지 보세요.') + '</small>' +
-      (all && qNo < S.problems.length ? '<button class="tool" type="button" id="g-next">다음 문제 →</button>' : '') + '</div>';
-    gradeBox.innerHTML = sum + body;
-    gradeCnt.textContent = passed + '/' + total;
-    gradeCnt.className = 'cnt ' + (all ? 'ok' : 'bad');
-    var gn = document.getElementById('g-next');
-    if (gn) gn.onclick = function () { go(qNo + 1); };
+  function cells(C, res, live) {
+    var done = res.filter(Boolean).length;
+    if (live) $('stat').textContent = done ? done + '개까지 돌렸어요' : '컴파일하는 중이에요';
+    var h = '<div class="cells" role="group" aria-label="테스트 결과">' + C.map(function (c, i) {
+      var r = res[i], s = !r ? '' : ok(r, c) ? 'ok' : 'bad';
+      return '<button type="button" class="' + s + '" data-i="' + i + '" aria-pressed="false" aria-label="테스트 ' + (i + 1) + (s === 'ok' ? ' 통과' : s ? ' 틀림' : ' 아직') + '"' + (live || !r ? ' disabled' : '') + '>' + (i + 1) + '</button>';
+    }).join('') + '</div>';
+    if (live) $('grade').innerHTML = h;
+    return h;
   }
-  btnSubmit.onclick = submitClick;
+  function finish(C, g) {
+    if (g.compile) {
+      $('grade').innerHTML = '<div class="verdict fail"><b class="big">컴파일 오류</b><span>main.cpp 뒤의 숫자가 줄 번호예요. 고친 뒤 다시 제출하세요.</span></div><pre class="console err">' + esc(g.compile) + '</pre>';
+      return lock(false);
+    }
+    var pass = C.filter(function (c, i) { return ok(g.res[i], c); }).length, all = pass === C.length, bad = C.findIndex(function (c, i) { return g.res[i] && !ok(g.res[i], c); });
+    var ms = Math.max.apply(null, g.res.map(function (r) { return r && r.ms || 0; })), left = g.res.filter(function (r) { return !r; }).length;
+    progress = BP.loadProgress(); progress[Q.id] = { passed: pass, total: C.length, at: Date.now() }; BP.saveProgress(progress); renderList();
+    $('grade-cnt').textContent = pass + '/' + C.length;
+    $('grade').innerHTML = '<div class="verdict ' + (all ? 'pass' : 'fail') + '"><b class="big">' + (all ? '통과' : pass + ' / ' + C.length) + '</b><span>' +
+      (all ? '테스트 ' + C.length + '개를 모두 맞혔어요. 가장 오래 걸린 테스트: ' + sec(ms) : left ? '시간 초과가 두 번 나와서 멈췄어요. 남은 ' + left + '개는 돌리지 않았어요.' : '모두 맞아야 통과예요. 빨간 칸을 누르면 입력과 정답을 볼 수 있어요.') + '</span>' +
+      (all && after ? '<button class="btn" type="button" id="g-next">다음 문제 ›</button>' : '') + '</div>' + cells(C, g.res) + '<div id="one"></div>';
+    if ($('g-next')) $('g-next').onclick = function () { location.href = after; };
+    $('grade').querySelector('.cells').onclick = function (e) { var b = e.target.closest('button'); if (b) one(+b.dataset.i); };
+    function one(i) {
+      var r = g.res[i], c = C[i], good = ok(r, c);
+      document.querySelectorAll('.cells button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
+      $('one').innerHTML = (r.err ? '<p class="err">' + esc(r.err) + '</p>' : '') + '<div class="case"><div><span class="lbl">테스트 ' + (i + 1) + ' 입력</span><pre>' + esc(clip(c[0].replace(/\n$/, '')) || '(없음)') + '</pre></div><div><span class="lbl">정답</span><pre>' + esc(clip(c[1])) + '</pre></div><div><span class="lbl">내 출력' + (r.ms != null ? ' · ' + sec(r.ms) : '') + '</span><pre>' + (good ? esc(clip(norm(r.out))) : diff(norm(clip(r.out)), norm(clip(c[1])))) + '</pre></div></div>';
+    }
+    if (bad >= 0) one(bad);
+    lock(false, all ? '통과' : '');
+  }
+  $('btn-run').onclick = runClick;
+  $('btn-submit').onclick = submitClick;
+  addEventListener('keydown', function (e) {   // Ctrl+Enter 실행, Ctrl+Shift+Enter 제출 (어느 칸에 있어도)
+    if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault(); e.stopPropagation(); if (e.shiftKey) submitClick(); else runClick();
+  }, true);
 })();
