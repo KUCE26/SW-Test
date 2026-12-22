@@ -32,7 +32,7 @@ window.SW_IO = [
   { t: '입력이 끝날 때까지', i: '1 2\n3 4\n', o: '3\n7',
     cpp: 'int a, b;\nwhile (cin >> a >> b) {\n    cout << a + b << "\\n";\n}',
     c: 'int a, b;\nwhile (scanf("%d %d", &a, &b) == 2) {\n    printf("%d\\n", a + b);\n}',
-    py: 'import sys\n\nfor line in sys.stdin:\n    a, b = map(int, line.split())\n    print(a + b)' },
+    py: 'import sys\n\nfor line in sys.stdin:\n    if line.strip():\n        a, b = map(int, line.split())\n        print(a + b)' },
   { t: '큰 정수와 소수, 소수점 둘째 자리까지', i: '10000000000\n3.14159\n', o: '10000000000\n3.14',
     cpp: '#include <iomanip>\n\nlong long big;\ndouble x;\ncin >> big >> x;\ncout << big << "\\n";\ncout << fixed << setprecision(2) << x << "\\n";',
     c: 'long long big;\ndouble x;\nscanf("%lld %lf", &big, &x);\nprintf("%lld\\n", big);\nprintf("%.2f\\n", x);',

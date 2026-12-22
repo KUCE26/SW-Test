@@ -189,7 +189,7 @@
     return Math.max(i, 0) + 1;
   }
   function getCode() { return editor ? editor.getValue() : plain.value; }
-  function setCode(s) { if (editor) { editor.session.setValue(s, -1); editor.focus(); } else plain.value = s; save(); }
+  function setCode(s) { if (editor) { editor.session.setValue(s, -1); editor.focus(); editor.gotoLine(bodyLine(s), 99); } else plain.value = s; save(); }
   var timer = null;
   function save() {
     clearTimeout(timer); codes = BP.loadCode();
@@ -206,8 +206,8 @@
     var b = this;
     if (b.classList.contains('armed')) { off(); setCode(starter()); return; }
     b.classList.add('armed'); b.textContent = '한 번 더 누르면 지워요'; setTimeout(off, 3000);
-    function off() { b.classList.remove('armed'); b.textContent = '처음 코드로'; }
   };
+  function off() { $('ed-reset').classList.remove('armed'); $('ed-reset').textContent = '처음 코드로'; }
   $('sol-code').textContent = Q.solution;
   $('sol-copy').onclick = function () { setCode(Q.solution); };
   function side(id, on) {   // 오른쪽 칸: 정답과 입출력 예제 가운데 하나만
@@ -228,11 +228,20 @@
       need = need.filter(function (l) { return doc.getAllLines().indexOf(l) < 0; });
       if (need.length) editor.session.insert({ row: at, column: 0 }, need.join('\n') + '\n');
     }
-    var pos = editor.getCursorPosition(), pad = editor.session.getLine(pos.row).match(/^\s*/)[0];   // 커서 줄의 들여쓰기에 맞춰요
-    if (!editor.session.getLine(pos.row).trim()) pad = pad.slice(0, pos.column);
-    if (editor.session.getLine(pos.row).trim()) { editor.navigateLineEnd(); code = '\n' + code; }   // 이미 글이 있는 줄이면 다음 줄부터
+    var pos = editor.getCursorPosition(), lines = editor.session.getDocument().getAllLines(), here = lines[pos.row], unit = '    ';
+    if (LANG !== 'py' && !depth(lines, pos)) {   // 커서가 함수 밖이면 채울 자리로 옮겨요
+      editor.gotoLine(bodyLine(lines.join('\n')), 0); pos = editor.getCursorPosition(); here = lines[pos.row];
+    }
+    var pad = here.match(/^\s*/)[0];   // 커서 줄의 들여쓰기에 맞춰요
+    editor.navigateLineEnd();
+    if (here.trim()) { if (/[{:]\s*$/.test(here)) pad += unit; code = '\n' + code; }   // 글이 있는 줄이면 다음 줄부터
+    else if (!pad && LANG !== 'py') { pad = unit.repeat(depth(lines, pos)); code = pad + code; }
     editor.insert(code.split('\n').join('\n' + pad)); editor.focus(); if (narrow()) side('io', false);
   };
+  function depth(lines, pos) {   // 커서 앞에 열려 있는 { 의 수
+    var t = lines.slice(0, pos.row).join('\n') + '\n' + lines[pos.row].slice(0, pos.column);
+    return Math.max(0, t.split('{').length - t.split('}').length);
+  }
   function language() {   // 언어에 따라 바뀌는 곳
     $('fname').textContent = MODE[LANG][0];
     document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === LANG); });
@@ -243,10 +252,12 @@
       return '<section><h4>' + esc(x.t) + '<button class="tool" type="button" data-i="' + i + '" aria-label="' + esc(x.t) + ' 넣기">넣기</button></h4><div class="iorow"><pre class="ioin">' + esc(x.i.replace(/\n$/, '')) + '</pre>' + (x.o ? '<span aria-label="출력">→</span><pre class="ioin">' + esc(x.o) + '</pre>' : '') + '</div><pre>' + esc(x[LANG]) + '</pre></section>';
     }).join('');
   }
+  var RUN0 = $('console').innerHTML, GRADE0 = $('grade').innerHTML;
   $('langs').hidden = KIND === 'cpp';
   $('langs').onclick = function (e) {
     var b = e.target.closest('button'); if (!b || b.dataset.lang === LANG || busy) return;
-    save(); LANG = b.dataset.lang; keep('lang', LANG); codes = BP.loadCode(); language(); load(); b.focus(); $('saved').textContent = '자동 저장';
+    save(); off(); LANG = b.dataset.lang; keep('lang', LANG); codes = BP.loadCode(); language(); load(); b.focus(); $('saved').textContent = '자동 저장';
+    $('console').innerHTML = RUN0; $('grade').innerHTML = GRADE0; $('grade-cnt').textContent = $('stat').textContent = '';   // 앞 언어의 결과는 비워요
   };
   language(); load(); $('saved').textContent = '자동 저장';
 
@@ -272,7 +283,7 @@
     var input = $('stdin').value;
     SW_JUDGE.run(LANG, getCode(), input).then(function (r) {
       var ex = Q.examples.find(function (x) { return norm(x['in']) === norm(input); }), same = ex && !r.err && norm(r.out) === norm(ex.out);
-      $('console').innerHTML = (r.out ? esc(r.out) : '') + (r.err ? (r.out ? '\n' : '') + '<span class="err">' + esc(r.err) + '</span>' : '') || '<span class="meta">출력이 없어요. ' + { cpp: 'cout', c: 'printf', py: 'print' }[LANG] + ' 을 빠뜨리지 않았는지 보세요.</span>';
+      $('console').innerHTML = (r.out ? esc(r.out) : '') + (r.err ? (r.out ? '\n' : '') + '<span class="err">' + esc(r.err) + '</span>' : '') || '<span class="meta">출력이 없어요. ' + { cpp: 'cout 을', c: 'printf 를', py: 'print 를' }[LANG] + ' 빠뜨리지 않았는지 보세요.</span>';
       lock(false, r.compile ? '컴파일 오류' : r.timeout ? '시간 초과: 끝나지 않는 반복문이 있는지 보세요' : ex ? (same ? '예시 출력과 같아요' : '예시 출력과 달라요') : '실행을 마쳤어요');
     }, function (e) { $('console').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; lock(false); });
   }

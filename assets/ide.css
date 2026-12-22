@@ -102,8 +102,8 @@ kbd { padding: 1px 7px; border-radius: 6px; background: var(--chip); font: 500 1
 .qs .retry .st { color: var(--bad); }
 
 /* 오른쪽: 편집기 */
-.right { position: relative; display: grid; grid-template-rows: 50px minmax(0, 1fr); }
-.ed-head { display: flex; align-items: center; gap: 6px; padding: 0 14px 0 20px; font-size: 13.5px; }
+.right { position: relative; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+.ed-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-height: 50px; padding: 6px 14px 6px 20px; font-size: 13.5px; }
 .dots { display: inline-flex; gap: 8px; margin-right: 12px; }
 .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--dot-r); }
 .dots i:nth-child(2) { background: var(--dot-y); }
@@ -184,7 +184,11 @@ kbd { padding: 1px 7px; border-radius: 6px; background: var(--chip); font: 500 1
 
 .tabs-m.tabs-m { display: none; }
 @media (max-width: 1360px) { .keys { display: none; } .foot { grid-template-columns: auto minmax(0, 1fr); } .dock { justify-self: center; } }
-@media (max-width: 1080px) {
+@media (max-width: 1270px) { .dots { display: none; } .tool { padding: 5px 8px; } }
+@media (max-width: 1110px) {
+  .ed-head { padding-left: 12px; }
+  .ed-head #fname { display: none; }
+  .langs { margin-left: 0; }
   .saved, .sol-h span, .back span { display: none; }
   .dock { gap: 4px; }
   .dock .b, .run, .submit { padding: 0 11px; }
@@ -200,9 +204,8 @@ kbd { padding: 1px 7px; border-radius: 6px; background: var(--chip); font: 500 1
   .app[data-pane="res"] .res { display: flex !important; flex: 1; }
   .res-h { cursor: default; }
   .view { padding: 20px 18px 24px; }
-  .right { grid-template-rows: auto minmax(0, 1fr); }
-  .ed-head { flex-wrap: wrap; gap: 4px; padding: 9px 10px 6px 12px; }
-  .ed-head #fname, .ed-head .sp { display: none; }
+  .ed-head { gap: 4px; padding: 9px 10px 6px 12px; }
+  .ed-head .sp { display: none; }
   .langs { margin: 0 auto 0 0; }
   #io-x { display: inline-flex; margin-left: auto; }
   .tool { padding: 5px 8px; }

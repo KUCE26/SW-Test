@@ -33,7 +33,9 @@ def main():
             sys.stdin = open(0, encoding='utf-8'); sys.stdout = open(1, 'w', encoding='utf-8'); rc = 0; msg = ''
             sys.argv = ['main.py']
             try: exec(code, {'__name__': '__main__', '__builtins__': __builtins__})
-            except SystemExit as e: rc = e.code if isinstance(e.code, int) else int(e.code is not None)
+            except SystemExit as e:
+                rc = e.code if isinstance(e.code, int) else int(e.code is not None)
+                if isinstance(e.code, str): msg = e.code
             except BaseException as e: rc = 1; msg = note(e)
             try: sys.stdout.flush()
             except Exception: pass
