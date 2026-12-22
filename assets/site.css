@@ -1,0 +1,107 @@
+/* SW 테스트 준비 전용 스타일 — 공통 양식은 dash.css(정본 사본이라 여기서 고치지 않아요).
+   두 쪽이 함께 쓰는 부품과 대시보드(index.html)는 이 파일, 실습 화면(practice.html)은 app.css 에 둬요.
+   이 사이트에만 쓰는 색도 아래 :root 토큰으로만 써요. */
+:root {
+  /* 채점 상태 — 어두운 판 위 */
+  --ok: #8fd9a8;
+  --ok-wash: rgba(143, 217, 168, .12);
+  --retry: #f0c674;
+  --retry-wash: rgba(240, 198, 116, .12);
+  --bad: #ffa598;
+  --bad-wash: rgba(255, 165, 152, .14);
+  --busy: #8fbbe8;
+  /* 채점 상태 — 목차 줄 위(정본 v4부터 어두운 줄) */
+  --cream-ok: #8fd9a8;
+  --cream-retry: #f0c674;
+  --cream-track: rgba(255, 255, 255, .12);
+}
+
+/* ── 두 쪽 공통 ── */
+.top-btn { white-space: nowrap; }
+.rows > .rows { margin-top: 0; }   /* 스크립트가 줄을 그려 넣는 안쪽 상자 */
+a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shadow: 0 0 0 1px var(--gold); }
+.row[aria-current="page"] { border-left-color: var(--cream-on); box-shadow: 0 0 0 2px var(--gold), 0 6px 16px var(--shadow-2); }
+.tab[aria-current="page"], a.tab[aria-current="page"]:hover { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+.kv-line .k b { font-weight: 700; color: var(--ink); }
+
+/* 작은 단추: 되돌리기 · 정답 보기 · 기록 초기화(.tool), 이전 · 다음 문제(.btn), 입력 예시(.chip) */
+.tool, .btn, .chip { padding: 5px 11px; background: var(--btn); border: 1px solid var(--line-2); border-radius: 6px; font-size: 11px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.tool:hover, .btn:hover, .chip:hover { border-color: var(--gold-line); }
+.btn { padding: 6px 13px; font-size: 12px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:disabled:hover { border-color: var(--line-2); }
+.chip { background: var(--tab); border-color: var(--line-3); border-radius: 999px; color: var(--tab-ink); }
+.tool[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.tool.armed { background: var(--bad-wash); border-color: var(--bad); }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.toolrow { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.toolnote { margin: 0; font-size: 11px; line-height: 1.55; color: var(--ink-4); }
+.toolnote b { font-weight: 600; color: var(--ink); }
+
+.howto code, .q-body code, .sol-h code, .in-note code { padding: 1px 5px; background: var(--well); border: 1px solid var(--well-line); border-radius: 4px; font-family: var(--mono); font-size: .92em; color: var(--gold-soft); }
+
+.foot { margin: 30px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); text-align: center; font-size: 11px; line-height: 1.7; color: var(--ink-4); }
+.foot a { color: var(--gold-soft); text-decoration: underline; }
+.foot-nav { margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; }
+.foot-nav a { color: var(--gold-soft); }
+
+/* ── 대시보드 (index.html) ── */
+/* 목차 줄에 진행 막대와 개수가 함께 들어가서, 이 쪽만 세 기둥을 격자로 놓아요:
+   오른쪽 기둥(목차)을 정본 비율보다 넓히고, 일러두기(.col-g)를 왼쪽 · 가운데 기둥 아래에 둬요.
+   좁아지면 왼쪽+가운데 두 기둥 → 한 기둥 순서로 쌓이고, 일러두기는 늘 목차 다음에 와요. */
+.sw-index .cols { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.sw-index .col-g .sec { margin-top: 0; }
+@media (min-width: 761px) {
+  .sw-index .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .sw-index .col-r, .sw-index .col-g { grid-column: 1 / -1; }
+}
+@media (min-width: 1181px) {
+  .sw-index .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr; }
+  .sw-index .col-r { grid-column: 3; grid-row: 1 / span 2; align-self: start; }
+  .sw-index .col-g { grid-column: 1 / span 2; grid-row: 2; }
+}
+#featured, #info-h { text-wrap: balance; }
+
+/* 목차 줄: 제목 · 번호(오른쪽 위) / 부제 / 개수 · 이어서 / 맨 아래 진행 막대 */
+.setrow { position: relative; width: 100%; text-align: left; cursor: pointer; padding-top: 8px; padding-bottom: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; overflow: hidden; }
+.setrow .tx { display: contents; }
+.setrow .tt { grid-area: 1 / 1; line-height: 1.4; }
+.setrow .no { grid-area: 1 / 2; line-height: 1.2; }
+.setrow .st, .setrow .sc-foot { grid-column: 1 / -1; }
+.setrow .st { line-height: 1.45; }
+.setrow .sc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; display: flex; background: var(--cream-track); }
+.setrow .sc-bar i { display: block; height: 100%; }
+.setrow .sc-bar .ok { background: var(--cream-ok); }
+.setrow .sc-bar .retry { background: var(--cream-retry); }
+.setrow .sc-foot { margin-top: 2px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: 11px; color: var(--cream-sub); font-variant-numeric: tabular-nums; }
+.setrow .sc-foot b { font-weight: 700; color: var(--cream-ink); }
+.setrow .sc-foot span + span { font-weight: 700; color: var(--cream-on); white-space: nowrap; }
+
+/* 가운데: 고른 단계의 문제 줄 (워밍업 = 실습 링크, SWEA = 체크 목록) */
+.view { padding-top: 10px; border-top: 1px solid var(--well-line); }
+.roadlist { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 4px 12px; }
+.roadlist label, .roadlist a { padding: 8px 10px; background: var(--well-2); border: 1px solid var(--well-2-line); border-radius: var(--r-s); display: flex; align-items: center; gap: 9px; font-size: 12.5px; cursor: pointer; }
+.roadlist label:hover, .roadlist a:hover { border-color: var(--gold-line); }
+.roadlist input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: var(--gold); color-scheme: dark; }
+.roadlist .num { min-width: 34px; font-family: var(--mono); font-size: 11.5px; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.roadlist a .num { min-width: 14px; }
+.roadlist .nm { min-width: 0; color: var(--ink); }
+.roadlist .dl { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--ink-4); white-space: nowrap; }
+.roadlist .done .dl { color: var(--ok); }
+.roadlist input:checked ~ .nm { color: var(--ink-4); text-decoration: line-through; }
+
+/* 일러두기 */
+.howto { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.howto .sub-panel { flex: 1 1 300px; min-width: 0; }
+.howto h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.howto p, .howto li { font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+.howto p { margin: 0; }
+.howto ol { margin: 0; padding-left: 20px; }
+.howto li { margin: 4px 0; }
+.howto li::marker { font-weight: 700; color: var(--gold); }
+.howto b { color: var(--ink); }
+
+@media (pointer: coarse) {
+  .tool, .btn, .chip { padding: 8px 13px; }
+  .roadlist label, .roadlist a { padding-top: 11px; padding-bottom: 11px; }
+}
