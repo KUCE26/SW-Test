@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int n, m;
+int path[10];
+int found = 0;
+
+void solve(int depth) {
+    if (depth == m) {
+        for (int i = 0; i < m; i++) {
+            if (i > 0) printf(" ");
+            printf("%d", path[i]);
+        }
+        printf("\n");
+        found++;
+        return;
+    }
+    for (int p = 1; p <= n; p++) {
+        if (depth > 0 && path[depth - 1] == p) continue;  // 바로 앞 시간대와 같은 제품은 건너뜀
+        path[depth] = p;  // 다음 제품을 넣으면 덮어써져요
+        solve(depth + 1);
+    }
+}
+
+int main(void) {
+    scanf("%d %d", &n, &m);
+    solve(0);
+    if (found == 0) printf("-1\n");
+    return 0;
+}

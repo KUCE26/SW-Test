@@ -1,0 +1,6 @@
+n = int(input())
+v = list(map(int, input().split()))
+v.sort()
+print(*v)
+v.sort(reverse=True)
+print(*v)

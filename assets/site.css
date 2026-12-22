@@ -117,6 +117,8 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 #concept .sec-row { margin-top: 0; }
 
 /* 핵심 정리: 기본 코드 틀 */
+.code-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
+.howto .code-h h3 { margin: 0; }
 .code-box { margin: 0; padding: 10px 12px; background: var(--well-2); border: 1px solid var(--well-2-line); border-radius: var(--r-s); font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--ink-2); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 #concept { margin-bottom: 26px; }
 

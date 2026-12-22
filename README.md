@@ -7,7 +7,7 @@ https://kuce26.github.io/SW-Test/
 | 묶음 | 내용 |
 | --- | --- |
 | C++ 문법 1~10장 | 자료구조 · 알고리즘에 쓰는 문법만. 장마다 6문제(따라 치기 2 → 빈칸 1 → 직접 쓰기 2 → 도전 1), 모두 60문제 |
-| 0. C++ 전환 워밍업 | cin/cout · string · vector · sort · map · stack · queue · 격자 BFS 8문제. 브라우저에서 바로 실행 · 자동 채점 |
+| 0. 언어 워밍업 | 입출력 · 문자열 · 정렬 · 맵 · 스택 · 격자 BFS · 2차원 시뮬레이션 8문제. 브라우저에서 바로 실행 · 자동 채점 |
 | 1~12. 유형별 단원 | 배열·격자 · 완전탐색 · 시뮬레이션 · 스택·큐 · DFS · BFS · 백트래킹 · DP · 그리디·정렬 · 이분 탐색·투 포인터 · 트리·서로소 집합 · 우선순위 큐·최단 경로. 단원마다 핵심 정리와 10문제(입문 2 → 기본 3 → 응용 3 → 심화 2), 모두 120문제 |
 | SWEA 1~4단계 | 방학특강 solving club 35문제를 C++ 로 다시 풀기. 문제 본문은 SWEA 에서 풀고, 여기에는 체크만 남겨요 |
 
@@ -56,19 +56,21 @@ python3 pages.py                           # 두 책의 PDF 를 files/ 로 옮�
 
 ## 문제 고치기 · 더하기
 
-원본은 `problems/setN/` 에 있어요. `assets/problems.js` · `assets/cases/` · `assets/harness.js` 는 생성 파일이라 직접 고치지 않아요. 지문의 형식과 문체는 `tools/GUIDE.md` 에 있어요. 상황극 없이 SWEA 처럼 조건을 바로 적어요.
+원본은 `problems/setN/` 에 있어요. `assets/problems.js` · `assets/langs.js` · `assets/cases/` · `assets/harness.js` 는 생성 파일이라 직접 고치지 않아요. 지문의 형식과 문체는 `tools/GUIDE.md` 에 있어요. 상황극 없이 SWEA 처럼 조건을 바로 적고, 워밍업과 유형별 단원의 지문에는 한 언어에만 맞는 말을 쓰지 않아요.
 
 | 파일 | 내용 |
 | --- | --- |
 | `meta.json` | `label · title · sub · lead`, 문제마다 `slots`(`["핵심 기술", "입문·기본·응용·심화"]`), 이어서 풀 SWEA 번호 `swea` |
-| `concept.md` | 핵심 정리. `## 언제 쓰나요` · `## 기본 코드 틀` · `## 자주 하는 실수` 세 절 |
+| `concept.md` | 핵심 정리. `## 언제 쓰나요` · `## 기본 코드 틀` · `## 자주 하는 실수` 세 절. 코드 틀의 C · Python 판은 `concept.c` · `concept.py` |
 | `pK.md` | 제목, 설명, `## 제약 사항`, `## 입력`, `## 출력`, (따라 치기만 `## 따라 쓸 코드`), `## 시작 코드`, `## 입력 예시 n` / `## 출력 예시 n`, `## Tips` |
 | `pK_sol.cpp` | 모범 답안. 입문 · 빈칸 문제는 시작 코드의 `// ①` 줄만 채운 것 |
+| `pK_sol.c` · `pK_sol.py` | C · Python 모범 답안 (워밍업과 유형별 단원). 빈칸 문제는 시작 코드 `pK_start.c` · `pK_start.py` 도 |
 | `pK_tests.txt` | 손으로 만든 채점 입력 5~8개, `=====` 한 줄로 구분. 앞 두 개는 입력 예시와 같게 |
 | `more/pK.json` | 무작위로 늘린 채점 입력과 정답. 문제마다 모두 30~50개, 큰 입력이 있는 문제는 하나 더 |
 
 ```bash
 python3 tools/check.py 106       # 유형별 단원 검사: 형식 · 답안 · 예시 · 빈칸 규칙 (문법은 check_cpp.py 156)
+python3 tools/check_lang.py 106  # C · Python 답안을 모든 테스트로 실행 · 빈칸 시작 코드 검사
 python3 tools/grow.py 106        # more/ 다시 만들기 (문법은 tools/gen/grow_cpp_a.py 151~155, grow_cpp_b.py 156~160)
 python3 tools/build.py           # 사이트 파일 다시 만들기 + html 의 ?v= 올리기 (3분쯤)
 ```
@@ -77,7 +79,7 @@ python3 tools/build.py           # 사이트 파일 다시 만들기 + html 의 
 
 언어는 C++ · C · Python 가운데 고를 수 있어요(C++ 문법 문제는 C++ 만). 코드는 godbolt.org 의 공개 API 로 보내 컴파일하고 실행해요(`assets/judge.js`, C++17 · C11 은 g++/gcc `-O2`, Python 은 PyPy 3.11). 제출할 때는 코드 앞에 `tools/harness.h`(C · C++) 또는 `tools/harness.py`(Python)를 붙여 한 번만 보내고, 그 프로그램 하나가 테스트를 차례로 모두 돌려요. 테스트마다 2초(Python 은 3초)를 넘으면 시간 초과이고, 시간 초과가 두 번 나오면 멈춰요. 줄 끝 공백과 맨 끝 빈 줄은 무시해요.
 
-실습 화면의 「입출력 예제」는 `assets/ioref.js` 에 있어요. 고친 뒤 `python3 tools/check_io.py` 로 세 언어를 모두 실행해 확인해요. 모범 답안은 C++ 만 있어요.
+실습 화면의 「입출력 예제」는 `assets/ioref.js` 에 있어요. 고친 뒤 `python3 tools/check_io.py` 로 세 언어를 모두 실행해 확인해요.
 
 SWEA 로드맵 목록은 `assets/index.js` 의 `ROADMAP` 에 있어요.
 

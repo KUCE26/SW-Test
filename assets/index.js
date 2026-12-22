@@ -72,7 +72,7 @@
     var progress = BP.loadProgress(), sum = {}, all = 0;
     D.sets.forEach(function (set) {
       set.problems.forEach(function (q) {
-        var k = set.kind === 'cpp' ? 'C++ 문법' : set.concept ? q.lesson : 'C++ 워밍업', r = progress[q.id];
+        var k = set.kind === 'cpp' ? 'C++ 문법' : set.n > 100 ? q.lesson : '워밍업', r = progress[q.id];
         if (!sum[k]) sum[k] = [0, 0];
         sum[k][1]++; all++;
         if (r && r.passed === r.total) sum[k][0]++;
@@ -84,7 +84,7 @@
       return '<div class="kv"><div class="kv-line"><span class="k">' + esc(name) + '</span><span class="v">' + v[0] + ' / ' + v[1] + '</span></div>' +
         '<div class="kv-bar"><i style="width:' + (v[0] / v[1] * 100) + '%"></i></div></div>';
     }
-    document.getElementById('record').innerHTML = (sum['C++ 문법'] ? line('C++ 문법', sum['C++ 문법']) : '') + line('C++ 워밍업', sum['C++ 워밍업']) +
+    document.getElementById('record').innerHTML = (sum['C++ 문법'] ? line('C++ 문법', sum['C++ 문법']) : '') + line('워밍업', sum['워밍업']) +
       STAGES.filter(function (k) { return sum[k]; }).map(function (k) { return line('단원 ' + k, sum[k]); }).join('') + line('SWEA 로드맵', road);
     document.getElementById('t-units').textContent = KINDS.cpp.length + ' · ' + (KINDS.unit.length - 1) + '개';
     document.getElementById('t-probs').textContent = all + '문제';
@@ -100,11 +100,11 @@
     set.problems.forEach(function (q) {
       var r = progress[q.id], ok = r && r.passed === r.total;
       if (!ok && !next) next = q.no;
-      if (set.concept && q.lesson !== group) { h += (group ? '</ul>' : '') + '<h3 class="grp">' + esc(q.lesson) + '</h3><ul class="roadlist">'; group = q.lesson; }
+      if (set.n > 100 && q.lesson !== group) { h += (group ? '</ul>' : '') + '<h3 class="grp">' + esc(q.lesson) + '</h3><ul class="roadlist">'; group = q.lesson; }
       h += '<li><a href="practice.html?set=' + set.n + '&amp;q=' + q.no + '"' + (ok ? ' class="done"' : '') + '><span class="num">' + q.no + '</span><span class="nm">' + esc(q.title) + '</span>' +
         '<span class="dl">' + (ok ? '통과 ✓' : r ? '다시 풀기' : esc(q.slot)) + '</span></a></li>';
     });
-    h = (set.concept ? '' : '<ul class="roadlist">') + h + '</ul>';
+    h = (set.n > 100 ? '' : '<ul class="roadlist">') + h + '</ul>';
     if (set.swea.length) {
       var done = BP.loadRoad();
       h += '<h3 class="grp">이어서 풀 SWEA</h3><ul class="roadlist">' + set.swea.map(function (id) { return checkRow(ITEM[id], done); }).join('') + '</ul>';
@@ -135,13 +135,26 @@
     document.getElementById('concept-name').textContent = theSet().title;
     document.getElementById('c-when').innerHTML = c.when;
     document.getElementById('c-miss').innerHTML = c.miss;
-    document.getElementById('c-code').textContent = c.code;
+    var tabs = document.getElementById('c-lang'), l = c.c ? codeLang : 'cpp';   // 코드 틀의 언어
+    tabs.hidden = !c.c;
+    tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l); });
+    document.getElementById('c-code').textContent = c[l] || c.code;
     var book = (window.SW_BOOK || {})[kind === 'cpp' ? 'cpp' : 'algo'], no = kind === 'cpp' ? cur + 1 : cur, ch = book && book.chapters[no], link = document.getElementById('concept-book');
     link.hidden = !ch;
     var v = kind === 'unit' && window.SW_BOOK && SW_BOOK.videos[no], vid = document.getElementById('concept-video');
     vid.hidden = !v; if (v) { vid.href = v.file; vid.textContent = '설명 영상 보기 (' + v.time + ') ▶'; }
     if (ch) { link.href = book.file + '#page=' + ch.page; link.textContent = '개념서 ' + no + '장으로 자세히 읽기 (' + ch.page + '쪽) ↗'; }
   }
+
+  /* 코드 틀의 언어는 실습 화면에서 고른 언어와 같은 자리에 기억해요 */
+  function ui() { try { return JSON.parse(localStorage.getItem('sw.ui.v1')) || {}; } catch (e) { return {}; } }
+  var codeLang = /^(c|py)$/.test(ui().lang) ? ui().lang : 'cpp';
+  document.getElementById('c-lang').onclick = function (e) {
+    var b = e.target.closest('button'), u = ui(); if (!b) return;
+    u.lang = codeLang = b.getAttribute('data-lang');
+    try { localStorage.setItem('sw.ui.v1', JSON.stringify(u)); } catch (x) {}
+    renderConcept();
+  };
 
   function render() {
     document.getElementById('h1').textContent = LIST[kind].info(cur).title;

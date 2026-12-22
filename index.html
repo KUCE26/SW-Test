@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SW 테스트 준비 · KUCE26</title>
-  <meta name="description" content="삼성 SW역량테스트 A형 준비 — 완전탐색 · 시뮬레이션 · DFS · BFS · 백트래킹 · DP 등 유형별 12단원 C++ 문제를 브라우저에서 바로 풀고 채점하고, SWEA 방학특강 35문제를 C++로 다시 푸는 로드맵">
+  <meta name="description" content="삼성 SW역량테스트 A형 준비 — 완전탐색 · 시뮬레이션 · DFS · BFS · 백트래킹 · DP 등 유형별 12단원 문제를 브라우저에서 C++ · C · Python 으로 풀고 채점하고, SWEA 방학특강 35문제를 C++로 다시 푸는 로드맵">
   <meta name="theme-color" content="#72081f">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
@@ -13,13 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/dash.css?v=1797944248">
-  <link rel="stylesheet" href="assets/site.css?v=1797944248">
-  <script defer src="assets/problems.js?v=1797944248"></script>
-  <script defer src="assets/book.js?v=1797944248"></script>
-  <script defer src="assets/plan.js?v=1797944248"></script>
-  <script defer src="assets/common.js?v=1797944248"></script>
-  <script defer src="assets/index.js?v=1797944248"></script>
+  <link rel="stylesheet" href="assets/dash.css?v=1797946737">
+  <link rel="stylesheet" href="assets/site.css?v=1797946737">
+  <script defer src="assets/problems.js?v=1797946737"></script>
+  <script defer src="assets/book.js?v=1797946737"></script>
+  <script defer src="assets/plan.js?v=1797946737"></script>
+  <script defer src="assets/common.js?v=1797946737"></script>
+  <script defer src="assets/index.js?v=1797946737"></script>
 </head>
 <body class="sw-index">
   <header class="dash-top">
@@ -128,7 +128,7 @@
           <div class="sec-row"><h2 class="sec" id="concept-h">KEY POINTS (핵심 정리: <span id="concept-name"></span>)</h2><span class="links"><a class="btn-link" id="concept-video" href="files/video-06-bfs.mp4" target="_blank" rel="noopener" hidden>설명 영상 보기 ▶</a><a class="btn-link" id="concept-book" href="files/ds-algo-concept.pdf" target="_blank" rel="noopener">개념서로 자세히 읽기 ↗</a></span></div>
           <section class="howto" aria-labelledby="concept-h">
             <div class="sub-panel"><h3>언제 쓰나요</h3><div id="c-when"></div><h3>자주 하는 실수</h3><div id="c-miss"></div></div>
-            <div class="sub-panel wide"><h3>기본 코드 틀</h3><pre class="code-box" id="c-code" tabindex="0" aria-label="기본 코드 틀"></pre></div>
+            <div class="sub-panel wide"><div class="code-h"><h3>기본 코드 틀</h3><div class="tabs" id="c-lang" role="group" aria-label="코드 틀의 언어"><button class="tab" type="button" data-lang="cpp" aria-pressed="true">C++</button><button class="tab" type="button" data-lang="c" aria-pressed="false">C</button><button class="tab" type="button" data-lang="py" aria-pressed="false">Python</button></div></div><pre class="code-box" id="c-code" tabindex="0" aria-label="기본 코드 틀"></pre></div>
           </section>
         </div>
         <h2 class="sec" id="plan-h">STUDY PLAN (학습 계획)</h2>
@@ -138,7 +138,7 @@
         </section>
         <h2 class="sec" id="howto-h">GUIDE (일러두기)</h2>
         <section class="howto" aria-labelledby="howto-h">
-          <div class="sub-panel"><h3>이렇게 쓰세요</h3><ol><li><b>C++ 문법</b>은 개념서 한 장을 읽고 같은 번호의 문제 6개를 바로 쳐 봐요. 처음 두 문제는 보고 따라 치기예요.</li><li><b>워밍업 8문제</b>로 C++ 입출력과 STL을 한 번에 정리해요.</li><li>유형별 단원은 <b>개념서의 같은 번호 장을 먼저 읽고</b> 입문(빈칸 한 줄) → 기본 → 응용 → 심화 순서로 올라가요. 단원이 끝나면 그 유형의 SWEA 문제로 이어 가요.</li><li>SWEA 문제는 <b>코드를 치기 전에 입출력 예시를 손으로 따라가</b> 보세요. 삼성 유형은 조건 하나 놓치면 끝이에요.</li><li>30분 넘게 막히면 풀이를 보고, <b>다음 세션 첫 15분에 다시</b> 풀어요.</li><li>하루가 밀리면 다음 날로 미루지 말고 <b>심화 문제를 건너뛰고</b> 계획을 따라가요. 건너뛴 문제는 주말에 풀어요.</li></ol></div>
+          <div class="sub-panel"><h3>이렇게 쓰세요</h3><ol><li><b>C++ 문법</b>은 개념서 한 장을 읽고 같은 번호의 문제 6개를 바로 쳐 봐요. 처음 두 문제는 보고 따라 치기예요.</li><li><b>워밍업 8문제</b>로 고른 언어의 입출력 · 정렬 · 맵 · 스택을 한 번에 정리해요. 실습 화면에서 C++ · C · Python 을 고를 수 있어요.</li><li>유형별 단원은 <b>개념서의 같은 번호 장을 먼저 읽고</b> 입문(빈칸 한 줄) → 기본 → 응용 → 심화 순서로 올라가요. 단원이 끝나면 그 유형의 SWEA 문제로 이어 가요.</li><li>SWEA 문제는 <b>코드를 치기 전에 입출력 예시를 손으로 따라가</b> 보세요. 삼성 유형은 조건 하나 놓치면 끝이에요.</li><li>30분 넘게 막히면 풀이를 보고, <b>다음 세션 첫 15분에 다시</b> 풀어요.</li><li>하루가 밀리면 다음 날로 미루지 말고 <b>심화 문제를 건너뛰고</b> 계획을 따라가요. 건너뛴 문제는 주말에 풀어요.</li></ol></div>
         </section>
       </div>
     </div>
