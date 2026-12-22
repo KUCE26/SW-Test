@@ -209,8 +209,9 @@ def main():
     out = os.path.join(ROOT, "assets", "problems.js")
     open(out, "w", encoding="utf-8").write(js)
     print(f"→ {out} ({len(js)//1024} KB, 테스트 {total_cases}개)")
-    hs = open(os.path.join(ROOT, "tools", "harness.h"), encoding="utf-8").read()
-    open(os.path.join(ROOT, "assets", "harness.js"), "w", encoding="utf-8").write("/* tools/build.py 가 tools/harness.h 에서 만든 파일 */\nwindow.SW_HARNESS = " + json.dumps(hs[hs.index("namespace __judge"):], ensure_ascii=False) + ";\n")
+    part = lambda f, mark: open(os.path.join(ROOT, "tools", f), encoding="utf-8").read().split(mark + "\n", 1)[1]
+    hs = {"c": part("harness.h", "/* 여기부터 */"), "py": part("harness.py", "# 여기부터")}
+    open(os.path.join(ROOT, "assets", "harness.js"), "w", encoding="utf-8").write("/* tools/build.py 가 tools/harness.h · harness.py 에서 만든 파일 */\nwindow.SW_HARNESS = " + json.dumps(hs, ensure_ascii=False) + ";\n")
     # 브라우저 캐시(GitHub Pages 는 10분) 때문에 옛 파일이 쓰이지 않도록 html 의 ?v= 를 올린다
     for f in ("index.html", "practice.html"):
         hp = os.path.join(ROOT, f)
