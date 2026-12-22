@@ -13,11 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/dash.css?v=1797937446">
-  <link rel="stylesheet" href="assets/site.css?v=1797937446">
-  <script defer src="assets/problems.js?v=1797937446"></script>
-  <script defer src="assets/common.js?v=1797937446"></script>
-  <script defer src="assets/index.js?v=1797937446"></script>
+  <link rel="stylesheet" href="assets/dash.css?v=1797942507">
+  <link rel="stylesheet" href="assets/site.css?v=1797942507">
+  <script defer src="assets/problems.js?v=1797942507"></script>
+  <script defer src="assets/book.js?v=1797942507"></script>
+  <script defer src="assets/plan.js?v=1797942507"></script>
+  <script defer src="assets/common.js?v=1797942507"></script>
+  <script defer src="assets/index.js?v=1797942507"></script>
 </head>
 <body class="sw-index">
   <header class="dash-top">
@@ -43,7 +45,7 @@
   <main class="dash-main">
     <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; <a href="/personal.html">개인 작업</a> &nbsp;›&nbsp; SW 테스트 준비</nav>
     <h1 class="hero-title">SW 테스트 준비&ensp;SW TEST</h1>
-    <p class="hero-lead">삼성 SW역량테스트 A형을 준비해요. 유형별 단원을 입문부터 심화까지 올라가고, SWEA 문제를 C++로 다시 풀어요.</p>
+    <p class="hero-lead">삼성 SW역량테스트 A형을 준비해요. C++ 문법을 먼저 익히고, 유형별 단원을 입문부터 심화까지 올라간 다음 SWEA 문제를 풀어요.</p>
     <div class="hero-rule" aria-hidden="true">
       <svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg>
     </div>
@@ -57,8 +59,9 @@
             <span class="gc-title">SW 테스트 준비</span>
             <span class="gc-sub">개인 작업 · 실습 사이트</span>
           </div>
-          <p>유형마다 입문 → 기본 → 응용 → 심화<br>브라우저에서 바로 풀고 채점해요</p>
+          <p>C++ 문법 → 유형별 단원 → SWEA<br>브라우저에서 바로 풀고 채점해요</p>
           <div class="pills"><span class="pill">C++</span><span class="pill">STL</span><span class="pill">SWEA</span><span class="pill">자동 채점</span></div>
+          <div class="books"><a class="btn-link" href="files/cpp-basics.pdf" target="_blank" rel="noopener">C++ 기초 문법 ↗</a><a class="btn-link" id="book" href="files/ds-algo-concept.pdf" target="_blank" rel="noopener">자료구조 · 알고리즘 ↗</a></div>
         </section>
         <h2 class="sec" id="rec-h">MY RECORD (내 기록)</h2>
         <section class="panel log" aria-labelledby="rec-h">
@@ -76,7 +79,7 @@
             <div class="kv"><div class="kv-line"><span class="k">A형 = <b>완전탐색 · 시뮬레이션 · BFS/DFS · 백트래킹</b></span></div><div class="kv-hair"></div></div>
             <div class="kv"><div class="kv-line"><span class="k">STL 사용 가능 (B형과 다름)</span></div><div class="kv-hair"></div></div>
             <div class="kv"><div class="kv-line"><span class="k">g++ <b>-std=c++17 -O2</b> 로 실행</span></div><div class="kv-hair"></div></div>
-            <div class="kv"><div class="kv-line"><span class="k">기말 끝난 뒤 시작, 월·수 2시간</span></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">1월 1일부터 평일 2시간씩</span></div><div class="kv-hair"></div></div>
           </div>
         </section>
         <section class="totals" aria-label="전체 규모">
@@ -103,12 +106,13 @@
         </section>
       </div>
 
-      <!-- 오른쪽: 목차(유형별 단원 · SWEA 로드맵) -->
+      <!-- 오른쪽: 목차(C++ 문법 · 유형별 단원 · SWEA 로드맵) -->
       <div class="col col-r">
         <i class="wire bus" aria-hidden="true"></i>
         <h2 class="sec first tight" id="toc-h">CONTENTS (목차)</h2>
         <div class="tabs note" id="kinds" role="group" aria-label="목차 종류">
           <span class="lbl">보기</span>
+          <button class="tab" type="button" data-kind="cpp" aria-pressed="false">C++ 문법</button>
           <button class="tab" type="button" data-kind="unit" aria-pressed="true">유형별 단원</button>
           <button class="tab" type="button" data-kind="step" aria-pressed="false">SWEA 로드맵</button>
         </div>
@@ -121,20 +125,25 @@
       <!-- 아래: 고른 단원의 핵심 정리 · 일러두기 -->
       <div class="col col-g">
         <div id="concept" hidden>
-          <h2 class="sec" id="concept-h">KEY POINTS (핵심 정리: <span id="concept-name"></span>)</h2>
+          <div class="sec-row"><h2 class="sec" id="concept-h">KEY POINTS (핵심 정리: <span id="concept-name"></span>)</h2><span class="links"><a class="btn-link" id="concept-video" href="files/video-06-bfs.mp4" target="_blank" rel="noopener" hidden>설명 영상 보기 ▶</a><a class="btn-link" id="concept-book" href="files/ds-algo-concept.pdf" target="_blank" rel="noopener">개념서로 자세히 읽기 ↗</a></span></div>
           <section class="howto" aria-labelledby="concept-h">
             <div class="sub-panel"><h3>언제 쓰나요</h3><div id="c-when"></div><h3>자주 하는 실수</h3><div id="c-miss"></div></div>
             <div class="sub-panel wide"><h3>기본 코드 틀</h3><pre class="code-box" id="c-code" tabindex="0" aria-label="기본 코드 틀"></pre></div>
           </section>
         </div>
+        <h2 class="sec" id="plan-h">STUDY PLAN (학습 계획)</h2>
+        <section class="howto" aria-labelledby="plan-h">
+          <div class="sub-panel"><h3 id="plan-now">이번 주에 할 것</h3><div class="plan" id="plan-week"></div>
+            <details class="plan-all"><summary>전체 계획 보기 (1월 1일 ~ 3월 1일)</summary><div class="plan" id="plan-full"></div></details></div>
+        </section>
         <h2 class="sec" id="howto-h">GUIDE (일러두기)</h2>
         <section class="howto" aria-labelledby="howto-h">
-          <div class="sub-panel"><h3>이렇게 쓰세요</h3><ol><li>C 기말이 끝난 주부터 <b>워밍업 8문제</b>를 두 세션 안에 끝내요. C 에서 바뀌는 건 입출력과 STL 뿐이에요.</li><li>유형별 단원은 <b>핵심 정리의 코드 틀을 먼저 읽고</b> 입문(빈칸 한 줄) → 기본 → 응용 → 심화 순서로 올라가요. 단원이 끝나면 그 유형의 SWEA 문제로 이어 가요.</li><li>SWEA 문제는 <b>코드를 치기 전에 입출력 예시를 손으로 따라가</b> 보세요. 삼성 유형은 조건 하나 놓치면 끝이에요.</li><li>30분 넘게 막히면 풀이를 보고, <b>다음 세션 첫 15분에 다시</b> 풀어요.</li><li>모의 SW 역량테스트 단계(4단계)부터는 SWEA 에서 시간을 재고 푸세요. A형은 보통 3시간에 1~2문제예요.</li></ol></div>
+          <div class="sub-panel"><h3>이렇게 쓰세요</h3><ol><li><b>C++ 문법</b>은 개념서 한 장을 읽고 같은 번호의 문제 6개를 바로 쳐 봐요. 처음 두 문제는 보고 따라 치기예요.</li><li><b>워밍업 8문제</b>로 C++ 입출력과 STL을 한 번에 정리해요.</li><li>유형별 단원은 <b>개념서의 같은 번호 장을 먼저 읽고</b> 입문(빈칸 한 줄) → 기본 → 응용 → 심화 순서로 올라가요. 단원이 끝나면 그 유형의 SWEA 문제로 이어 가요.</li><li>SWEA 문제는 <b>코드를 치기 전에 입출력 예시를 손으로 따라가</b> 보세요. 삼성 유형은 조건 하나 놓치면 끝이에요.</li><li>30분 넘게 막히면 풀이를 보고, <b>다음 세션 첫 15분에 다시</b> 풀어요.</li><li>하루가 밀리면 다음 날로 미루지 말고 <b>심화 문제를 건너뛰고</b> 계획을 따라가요. 건너뛴 문제는 주말에 풀어요.</li></ol></div>
         </section>
       </div>
     </div>
 
-    <footer class="foot">C++ 워밍업과 유형별 단원은 새로 만든 문제예요. SWEA 문제 목록은 solving club 「26년 차세대통신 SW 방학특강」 기준이고, 문제 본문은 SWEA 에서 풀어요. C++ 코드는 실행할 때만 godbolt.org 로 보내 컴파일해요 (g++, -std=c++17).<br>기록은 이 브라우저에만 저장돼요.</footer>
+    <footer class="foot">C++ 문법 · 워밍업 · 유형별 단원은 새로 만든 문제예요. SWEA 문제 목록은 solving club 「26년 차세대통신 SW 방학특강」 기준이고, 문제 본문은 SWEA 에서 풀어요. C++ 코드는 실행할 때만 godbolt.org 로 보내 컴파일해요 (g++, -std=c++17).<br>기록은 이 브라우저에만 저장돼요.</footer>
     <nav class="foot-nav" aria-label="쪽 이동"><a href="/personal.html">← 개인 작업</a><a href="#toc-h">목차로 ↑</a></nav>
   </main>
 </body>
