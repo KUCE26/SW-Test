@@ -1,0 +1,8 @@
+n = int(input())
+a = [list(map(int, input().split())) for i in range(n)]
+b = [[0] * n for i in range(n)]
+for i in range(n):
+    for j in range(n):
+        b[i][j] = a[n - 1 - j][i]
+for i in range(n):
+    print(*b[i])
