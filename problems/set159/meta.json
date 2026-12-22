@@ -1,0 +1,36 @@
+{
+ "label": "C9",
+ "title": "STL 그릇",
+ "sub": "stack · queue · set · map",
+ "lead": "표준에 준비된 그릇을 쳐 보면서 익혀요. 넣고 꺼내는 순서가 다른 stack 과 queue 에서 시작해 우선순위 큐, set 과 map 까지 가요.",
+ "scored": false,
+ "lang": "cpp",
+ "level": 0,
+ "swea": [],
+ "slots": [
+  [
+   "stack 과 queue",
+   "따라 치기"
+  ],
+  [
+   "map 으로 세기",
+   "따라 치기"
+  ],
+  [
+   "작은 것 먼저 큐",
+   "빈칸"
+  ],
+  [
+   "deque 양쪽 끝",
+   "직접 쓰기"
+  ],
+  [
+   "set 으로 명단",
+   "직접 쓰기"
+  ],
+  [
+   "map 과 set 함께",
+   "도전"
+  ]
+ ]
+}

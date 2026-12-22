@@ -1,0 +1,364 @@
+4 6
+on 1
+on 3
+ask 1
+flip 1
+ask 1
+count
+=====
+3 4
+off 0
+count
+flip 2
+flip 2
+=====
+1 2
+on 0
+ask 0
+=====
+5 5
+on 2
+on 2
+count
+off 2
+count
+=====
+30 4
+on 29
+flip 0
+count
+ask 29
+=====
+10 150
+ask 8
+count
+flip 8
+ask 7
+off 8
+ask 1
+ask 0
+on 7
+count
+on 0
+flip 1
+off 1
+count
+ask 7
+off 7
+ask 8
+ask 5
+flip 7
+ask 5
+count
+count
+off 3
+flip 9
+on 3
+count
+count
+ask 0
+on 4
+ask 3
+flip 1
+on 9
+count
+on 4
+off 7
+off 5
+count
+ask 3
+flip 2
+on 9
+off 6
+off 1
+flip 7
+count
+ask 7
+count
+off 4
+count
+flip 1
+on 3
+ask 9
+ask 6
+off 1
+ask 1
+on 5
+flip 5
+ask 6
+off 4
+ask 4
+count
+ask 8
+flip 6
+ask 5
+flip 4
+ask 7
+ask 9
+ask 1
+count
+flip 6
+off 9
+ask 9
+on 9
+flip 0
+count
+flip 5
+on 6
+count
+flip 4
+count
+off 3
+off 4
+on 8
+on 3
+count
+on 6
+off 9
+count
+ask 9
+on 6
+off 5
+count
+off 8
+count
+flip 0
+count
+on 0
+count
+flip 6
+flip 9
+off 2
+on 9
+flip 2
+on 8
+count
+flip 1
+ask 7
+count
+flip 0
+off 7
+ask 9
+ask 7
+count
+off 5
+ask 5
+count
+count
+ask 6
+off 1
+ask 2
+on 2
+off 9
+ask 5
+count
+ask 0
+count
+on 2
+flip 3
+on 9
+off 1
+count
+flip 2
+flip 0
+ask 9
+ask 1
+flip 3
+ask 2
+off 6
+ask 5
+on 2
+off 9
+ask 2
+count
+ask 1
+ask 1
+off 1
+ask 4
+flip 8
+on 5
+count
+count
+ask 9
+=====
+30 180
+off 17
+flip 0
+off 21
+ask 22
+off 3
+count
+ask 3
+count
+ask 18
+off 9
+flip 2
+off 19
+count
+count
+on 2
+ask 25
+on 0
+ask 10
+off 23
+on 11
+flip 20
+ask 25
+off 0
+off 4
+flip 26
+off 7
+off 12
+count
+count
+count
+count
+ask 27
+count
+on 4
+on 3
+on 26
+on 21
+off 3
+ask 2
+on 21
+ask 23
+off 19
+ask 28
+on 17
+off 1
+ask 18
+ask 14
+flip 5
+on 12
+ask 15
+flip 21
+on 4
+flip 8
+off 2
+ask 0
+off 8
+on 29
+count
+flip 4
+on 17
+on 9
+count
+flip 25
+on 18
+flip 20
+count
+ask 28
+count
+off 22
+on 20
+on 19
+on 20
+off 17
+on 6
+off 9
+ask 4
+on 11
+count
+on 15
+flip 14
+ask 5
+off 0
+ask 19
+off 14
+off 10
+count
+ask 4
+on 15
+count
+ask 5
+ask 22
+flip 6
+ask 16
+flip 20
+count
+count
+ask 4
+flip 23
+flip 4
+on 14
+on 21
+flip 16
+count
+on 12
+count
+on 29
+on 4
+on 0
+flip 13
+off 21
+ask 26
+count
+on 3
+on 11
+ask 13
+flip 5
+off 24
+ask 17
+count
+off 21
+off 23
+off 26
+ask 6
+count
+count
+ask 21
+ask 25
+off 2
+count
+off 27
+count
+count
+count
+off 2
+ask 14
+on 27
+off 0
+ask 5
+off 11
+ask 20
+off 7
+flip 9
+count
+flip 4
+on 15
+ask 11
+flip 0
+flip 21
+flip 16
+count
+on 13
+flip 14
+off 27
+on 28
+ask 13
+on 3
+ask 5
+on 26
+ask 17
+on 0
+count
+count
+flip 18
+ask 28
+on 13
+on 24
+ask 27
+ask 26
+off 12
+on 14
+ask 20
+count
+ask 22
+ask 9
+count
+off 14
+off 7
+ask 15
+count
+ask 12

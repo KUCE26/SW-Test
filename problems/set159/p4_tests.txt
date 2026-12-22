@@ -1,0 +1,382 @@
+5
+R 1
+R 2
+L 3
+PL
+PR
+=====
+3
+PL
+R 7
+PR
+=====
+1
+PR
+=====
+4
+L 1
+L 2
+L 3
+R 4
+=====
+6
+R 5
+PL
+PL
+L 6
+PR
+PR
+=====
+200
+L 33
+PL
+PL
+R 2
+R 86
+PR
+PL
+PL
+PL
+PL
+R 71
+L 18
+R 12
+L 27
+L 34
+PR
+PL
+PL
+L 13
+PR
+PR
+R 8
+R 74
+R 66
+PR
+PL
+R 82
+PL
+PR
+L 21
+PL
+PL
+PR
+PL
+PL
+PR
+PR
+L 8
+PL
+R 53
+PL
+PL
+PR
+PL
+L 53
+R 9
+L 92
+PL
+PR
+PR
+L 40
+PR
+L 50
+PL
+R 75
+PR
+R 78
+L 31
+PL
+L 67
+L 76
+L 26
+PR
+L 49
+PL
+R 10
+PL
+R 96
+PR
+R 26
+PL
+PR
+PL
+PR
+PL
+PR
+L 76
+PR
+L 11
+PR
+PL
+L 62
+R 76
+R 83
+PR
+PR
+PR
+L 74
+L 91
+PL
+PR
+L 73
+PL
+R 36
+L 43
+PR
+PL
+PL
+R 21
+PL
+PL
+PL
+PR
+L 42
+PL
+L 73
+PL
+PL
+L 78
+PR
+PR
+L 40
+PR
+R 58
+PL
+PR
+PR
+L 27
+R 88
+L 74
+L 11
+L 99
+PL
+L 62
+PL
+L 58
+R 21
+L 35
+L 16
+R 33
+PL
+PL
+R 26
+R 64
+R 53
+PL
+PR
+R 52
+L 33
+PL
+R 94
+R 97
+L 78
+PR
+R 59
+PR
+L 77
+L 79
+PR
+PR
+PL
+R 29
+PL
+R 46
+L 14
+L 1
+PL
+PR
+PL
+R 87
+PR
+L 81
+PR
+PL
+PL
+R 48
+L 38
+R 35
+R 52
+L 4
+R 73
+R 3
+R 79
+L 81
+PR
+R 54
+PL
+PR
+L 54
+R 36
+L 83
+R 19
+PR
+PL
+L 48
+L 73
+PL
+L 1
+R 62
+R 67
+PL
+PL
+R 22
+PL
+L 96
+R 11
+R 2
+PR
+L 93
+PR
+=====
+150
+L 92
+L 96
+R 39
+R 70
+L 56
+R 87
+R 12
+L 11
+R 41
+L 59
+R 92
+R 76
+R 13
+R 99
+R 19
+L 6
+R 89
+L 19
+R 90
+L 34
+R 23
+L 75
+L 55
+L 91
+R 90
+L 17
+R 19
+PL
+PL
+R 94
+PL
+PL
+R 26
+PL
+R 57
+L 61
+R 19
+PL
+R 61
+L 55
+R 96
+R 43
+PL
+L 86
+L 18
+L 48
+L 33
+R 16
+R 57
+PL
+R 51
+R 38
+PL
+R 46
+R 26
+L 6
+L 43
+L 59
+PL
+R 92
+L 96
+R 24
+PL
+R 8
+L 100
+R 59
+R 4
+R 51
+L 27
+PL
+L 42
+L 84
+PL
+L 54
+L 67
+R 45
+R 3
+PL
+R 53
+R 7
+R 55
+PL
+R 38
+L 81
+PL
+R 84
+PL
+L 41
+R 31
+L 49
+R 92
+PL
+L 45
+PL
+PL
+R 48
+PL
+R 73
+R 15
+R 9
+PL
+R 40
+PL
+R 50
+R 65
+R 56
+R 70
+R 24
+L 10
+L 58
+R 26
+L 80
+R 75
+R 45
+R 74
+R 8
+R 38
+L 65
+R 2
+L 27
+R 98
+PL
+R 8
+R 13
+PL
+L 93
+R 100
+R 65
+PL
+R 24
+R 48
+R 97
+L 1
+R 40
+L 84
+L 15
+L 22
+R 29
+L 100
+PL
+R 59
+L 50
+R 19
+R 87
+L 70
+L 93
+L 81
+L 80
+L 14
+R 11

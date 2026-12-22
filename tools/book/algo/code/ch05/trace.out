@@ -1,0 +1,8 @@
+in 3
+  in 2
+    in 1
+      in 0
+      out 0 = 0
+    out 1 = 1
+  out 2 = 3
+out 3 = 6

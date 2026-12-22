@@ -1,0 +1,33 @@
+2 3
+Kim Minji
+90 80 70
+Lee Jun
+100 90 80
+=====
+3 2
+Park Ara
+50 60
+Choi Seo Yun
+60 50
+Jung Ho
+10 20
+=====
+1 1
+Han
+0
+=====
+2 3
+Song Da In
+0 0 0
+Yun Da In
+0 0 1
+=====
+4 4
+Oh Se
+100 100 100 99
+Seo Jin
+100 100 100 100
+Moon Bin
+100 100 100 100
+Go
+1 2 3 4

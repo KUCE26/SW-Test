@@ -1,4 +1,4 @@
-"""문제 세트의 언어별 모범 답안 실행 (build.py · verify.py 공용)
+"""문제 세트의 언어별 모범 답안 실행 (build.py 가 써요)
 
 세트 언어는 problems/setN/meta.json 의 "lang" (python · c · cpp). meta.json 이 없으면 python.
 - python : pK_sol.py 를 python3 -I 로 실행

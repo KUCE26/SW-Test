@@ -1,8 +1,8 @@
-hello alice rabbit
+hello coding world
 =====
-I am a rabbit in wonderland
+I am a student in Seoul
 =====
-wonderland
+algorithm
 =====
 a
 =====

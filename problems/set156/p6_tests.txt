@@ -1,0 +1,55 @@
+3 4
+abcx
+aaaa
+cabc
+abc
+=====
+3 3
+aaa
+aaa
+aaa
+aa
+=====
+1 1
+z
+z
+=====
+2 3
+abc
+def
+abcd
+=====
+4 5
+lanla
+anlan
+nlanl
+lanla
+lan
+=====
+20 20
+aaabbaabbbaababbabba
+abbaaaaaababaabbbaaa
+bbaaaababbbbaaabaaab
+abbbabaabaaaaaababab
+baababbbaabbabaabaaa
+aaaaaabaaabaababaaab
+babaababaaabaabababb
+aaaaaaabbbabababbbab
+bbabbabbaabbbabbabaa
+baabababbbbaaaaabaab
+bbabaaaaabbbaababbab
+aaaaabbbbaaabbabbabb
+abababbbabababbbbaab
+baaaabbbaabaaabaabbb
+abbaaabaabaababaabba
+aaaabaaaabaabaabaaba
+bababbaaabbabbabbaba
+bababaabbbbbaaabbbba
+bbbababbbaaaabaababb
+bababbbababaaabaaaaa
+aba
+=====
+2 5
+ababa
+babab
+aba

@@ -1,0 +1,17 @@
+3 3 6
+R R R D L U
+=====
+2 2 5
+U L D X R
+=====
+1 1 4
+U D L R
+=====
+4 5 3
+X D D
+=====
+3 4 12
+D D D D R R R R R U U U
+=====
+50 50 400
+R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D R D R D L U R R D D

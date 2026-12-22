@@ -5,154 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>실습 · SW 테스트 준비</title>
   <meta name="description" content="삼성 SW역량테스트 A형 준비 — 브라우저에서 바로 C++ 코드를 작성하고 실행·제출하면 테스트케이스로 채점돼요">
-  <meta name="theme-color" content="#72081f">
+  <meta name="theme-color" content="#2a1520">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/dash.css?v=1797934475">
-  <link rel="stylesheet" href="assets/site.css?v=1797934475">
-  <link rel="stylesheet" href="assets/app.css?v=1797934475">
+  <link rel="stylesheet" href="assets/ide.css?v=1797942982">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/ace.js" crossorigin="anonymous"></script>
-  <script defer src="assets/problems.js?v=1797934475"></script>
-  <script defer src="assets/common.js?v=1797934475"></script>
-  <script defer src="assets/practice.js?v=1797934475"></script>
+  <script defer src="assets/problems.js?v=1797942982"></script>
+  <script defer src="assets/book.js?v=1797942982"></script>
+  <script defer src="assets/common.js?v=1797942982"></script>
+  <script defer src="assets/harness.js?v=1797942982"></script>
+  <script defer src="assets/judge.js?v=1797942982"></script>
+  <script defer src="assets/practice.js?v=1797942982"></script>
 </head>
-<body class="ide">
-  <header class="dash-top">
-    <div class="dash-top-in">
-      <div class="brand-wrap">
-        <a class="brand" href="/">
-          <img src="assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
-          <span class="brand-text">
-            <span class="brand-name">KUCE26</span>
-            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
-          </span>
-        </a>
-        <span class="top-badge">개인 학습 기록</span>
-      </div>
-      <nav class="top-nav" aria-label="메뉴">
-        <a href="index.html">대시보드</a>
-        <a href="practice.html?set=12&amp;q=1" aria-current="page">실습</a>
-      </nav>
-      <a class="top-btn" href="/">← KUCE26 홈</a>
-    </div>
-  </header>
-
-  <main class="dash-main" id="ide">
-    <noscript><p>실습 환경을 쓰려면 JavaScript를 켜 주세요.</p></noscript>
-    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; <a href="/personal.html">개인 작업</a> &nbsp;›&nbsp; <a href="index.html">SW 테스트 준비</a> &nbsp;›&nbsp; 실습</nav>
-    <h1 class="hero-title"><span id="set-title">실습</span>&ensp;PRACTICE</h1>
-    <p class="hero-lead">브라우저에서 바로 코드를 작성하고 실행·제출하면 테스트케이스로 채점돼요.</p>
-    <div class="hero-rule" aria-hidden="true">
-      <svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg>
-    </div>
-
-    <div class="cols">
-      <!-- 왼쪽: 지금 문제 -->
-      <div class="col col-l">
-        <section class="gold-card q-head" aria-labelledby="q-title">
-          <i class="wire pr" aria-hidden="true"></i>
-          <div class="gc-head">
-            <span class="kicker"><span id="set-name"></span> · <span id="q-no">1</span>번</span>
-            <h2 class="gc-title small" id="q-title">문제</h2>
-            <span class="gc-sub"><span class="state" id="q-state"></span></span>
-          </div>
-          <div class="pills"><span class="pill tag slot" id="q-slot"></span><span class="pill tag" id="q-lesson"></span></div>
-        </section>
-        <h2 class="sec" id="prob-h">PROBLEM (문제)</h2>
-        <section class="panel pane-q grow" aria-labelledby="prob-h">
-          <i class="wire pr" aria-hidden="true"></i>
-          <article class="q-body" id="q-body"></article>
-          <nav class="q-nav" aria-label="문제 이동">
-            <button class="btn" type="button" id="q-prev">← 이전 문제</button>
-            <span class="grow"></span>
-            <button class="btn" type="button" id="q-next">다음 문제 →</button>
-          </nav>
-        </section>
-      </div>
-
-      <!-- 가운데: 편집기 · 실행/제출 · 결과 -->
-      <div class="col col-c">
-        <i class="wire bus" aria-hidden="true"></i>
-        <h2 class="sec first" id="ed-h">EDITOR (코드 작성)</h2>
-        <section class="panel pane-ed grow" aria-labelledby="ed-h">
-          <i class="wire pl" aria-hidden="true"></i>
-          <i class="wire pr" aria-hidden="true"></i>
-          <div class="ed-box">
-            <div class="ed-head">
-              <span class="file"><i aria-hidden="true"></i>main.cpp</span>
-              <span class="grow"></span>
-              <button class="tool" type="button" id="ed-reset">시작 코드로 되돌리기</button>
-              <button class="tool" type="button" id="ed-sol" aria-pressed="false">정답 보기</button>
-            </div>
-            <div class="editor" id="editor" role="textbox" aria-label="코드 편집기" aria-multiline="true"></div>
-            <div class="ed-stat"><span class="pystat" id="pystat"><span class="dot"></span>준비 중…</span></div>
-          </div>
-          <div class="sol" id="sol" hidden>
-            <div class="sol-h"><b>모범 답안</b><span>한 번 베끼지 말고, 어디가 달랐는지 비교해 본 뒤 내 코드로 다시 고쳐서 제출해 보세요.</span><button class="tool" type="button" id="sol-copy">편집기에 붙여넣기</button></div>
-            <pre id="sol-code"></pre>
-          </div>
-
-          <div class="run-row">
-            <button class="run" type="button" id="btn-run" disabled><span class="ic">▶</span>실행</button>
-            <button class="submit" type="button" id="btn-submit" disabled><span class="ic">✓</span>제출</button>
-            <span class="run-note" id="run-note">실행은 아래 <b>입력</b> 탭의 내용으로, 제출은 숨겨진 테스트 전부로 채점돼요.</span>
-          </div>
-
-          <div class="out">
-            <div class="out-tabs" role="tablist">
-              <button class="otab" type="button" role="tab" id="tab-run" aria-selected="true" data-tab="run">실행 결과</button>
-              <button class="otab" type="button" role="tab" id="tab-in" aria-selected="false" data-tab="in">입력</button>
-              <button class="otab" type="button" role="tab" id="tab-grade" aria-selected="false" data-tab="grade">채점 결과 <span class="cnt" id="grade-cnt"></span></button>
-            </div>
-            <div class="opanel" id="panel-run" role="tabpanel"><pre class="console" id="console">아직 실행하지 않았어요. 코드를 작성한 뒤 <b>실행</b>을 누르세요.</pre></div>
-            <div class="opanel" id="panel-in" role="tabpanel" hidden>
-              <p class="in-note">프로그램이 <code>cin</code> · <code>getline()</code>으로 읽을 내용이에요. 한 줄에 하나씩, 입력 예시처럼 적으세요.</p>
-              <textarea class="stdin" id="stdin" spellcheck="false" rows="6"></textarea>
-              <div class="in-presets" id="in-presets"></div>
-            </div>
-            <div class="opanel" id="panel-grade" role="tabpanel" hidden><div id="grade"></div></div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 오른쪽: 세트 · 문제 목록 · 내 기록 -->
-      <div class="col col-r">
-        <i class="wire bus" aria-hidden="true"></i>
-        <h2 class="sec first tight" id="list-h">CONTENTS (문제 목록)</h2>
-        <div class="tabs note set-pick">
-          <span class="lbl">세트</span>
-          <nav class="tabs" id="set-tabs" aria-label="문제 세트"></nav>
+<body>
+  <div class="app" id="ide" data-pane="left">
+    <main class="main" id="main">
+      <noscript><p class="pane">실습 환경을 쓰려면 JavaScript를 켜 주세요.</p></noscript>
+      <div class="col" id="left">
+      <section class="pane left" aria-label="문제">
+        <div class="view prob" id="view-prob">
+          <div class="pills"><span class="pill" id="q-unit"></span><span class="pill" id="q-slot"></span><span class="pill" id="q-lesson"></span><span class="pill state" id="q-state"></span></div>
+          <h1 id="q-title">문제</h1>
+          <article id="q-body"></article>
         </div>
-        <div class="rows qlist">
-          <i class="wire pl" aria-hidden="true"></i>
-          <nav class="rows" id="qnums" aria-label="문제 번호"></nav>
+        <div class="view prob" id="view-note" hidden></div>
+        <div class="view" id="view-list" hidden>
+          <nav class="units" id="set-tabs" aria-label="단원"></nav>
+          <p class="sum"><b id="p-ok">0</b> / <span id="p-total">10</span> 통과</p>
+          <nav class="qs" id="qnums" aria-label="문제 번호"></nav>
         </div>
-        <h2 class="sec" id="rec-h">MY RECORD (내 기록)</h2>
-        <section class="side" aria-labelledby="rec-h">
-          <i class="wire pl b" aria-hidden="true"></i>
-          <div class="kv-list progress" aria-live="polite">
-            <div class="kv">
-              <div class="kv-line"><span class="k">통과</span><span class="v"><b id="p-ok">0</b> / <span id="p-total">10</span></span></div>
-              <div class="kv-bar bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="retry" id="bar-retry"></i></div>
-            </div>
-            <div class="kv" id="p-score-wrap">
-              <div class="kv-line"><span class="k">점수</span><span class="v"><b id="p-score">0</b>점</span></div>
-              <div class="kv-hair"></div>
-            </div>
+      </section>
+      <div class="grip-y" id="grip-y" role="separator" aria-orientation="horizontal" aria-label="결과 칸 높이" tabindex="0" hidden></div>
+      <section class="pane res" id="res" aria-label="입력과 결과" hidden>
+        <div class="res-h" id="res-h" title="잡아끌면 떼어 낼 수 있어요">
+          <div class="seg" role="tablist" aria-label="결과">
+            <button type="button" role="tab" id="tab-in" data-tab="in" aria-controls="panel-in" aria-selected="true">입력</button>
+            <button type="button" role="tab" id="tab-run" data-tab="run" aria-controls="panel-run" aria-selected="false">실행 결과</button>
+            <button type="button" role="tab" id="tab-grade" data-tab="grade" aria-controls="panel-grade" aria-selected="false">채점<span id="grade-cnt"></span></button>
           </div>
-          <p class="side-foot"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><path d="M6.5.6l1.8 3.8 4.1.5-3 2.9.8 4.1-3.7-2-3.7 2 .8-4.1-3-2.9 4.1-.5z"></path></svg><span>코드와 채점 기록은 이 브라우저에만 저장돼요</span></p>
-        </section>
+          <span class="stat" id="stat" role="status"></span>
+          <button class="tool" type="button" id="res-dock" hidden>제자리로</button><button class="tool x" type="button" id="res-x" aria-label="결과 창 닫기">✕</button>
+        </div>
+        <div class="opanel" id="panel-in" role="tabpanel" aria-labelledby="tab-in"><div class="in-presets" id="in-presets"></div><textarea id="stdin" spellcheck="false" aria-label="실행할 때 넣을 입력"></textarea></div>
+        <div class="opanel" id="panel-run" role="tabpanel" aria-labelledby="tab-run" hidden><pre class="console" id="console"><span class="meta">실행을 누르면 입력 칸의 내용으로 돌려요.</span></pre></div>
+        <div class="opanel" id="panel-grade" role="tabpanel" aria-labelledby="tab-grade" hidden><div id="grade"><p class="hint">제출하면 테스트 전부로 채점해요. 모두 맞아야 통과예요.</p></div></div>
+      </section>
       </div>
-    </div>
+      <div class="grip" id="grip-x" role="separator" aria-orientation="vertical" aria-label="문제 칸 폭" tabindex="0"></div>
+      <section class="pane right" id="right" aria-label="코드">
+        <div class="ed-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>main.cpp</b><span class="saved" id="saved">자동 저장</span>
+          <span class="sp"></span>
+          <button class="tool" type="button" id="font-down" aria-label="글자 작게">가−</button><button class="tool" type="button" id="font-up" aria-label="글자 크게">가+</button>
+          <button class="tool" type="button" id="ed-reset">처음 코드로</button>
+          <button class="tool" type="button" id="ed-sol" aria-pressed="false">정답 보기</button>
+        </div>
+        <div class="ed-wrap"><div class="editor" id="editor"></div>
+          <div class="sol" id="sol" hidden><div class="sol-h"><b>모범 답안</b><span>내 코드와 견주어 보세요</span><button class="tool" type="button" id="sol-copy">편집기에 넣기</button></div><pre id="sol-code"></pre></div></div>
+      </section>
+    </main>
 
     <footer class="foot">
-      C++ 코드는 실행 버튼을 누를 때 코드와 입력을 <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a>(godbolt.org)로 보내 g++로 컴파일한 결과를 받아요. 코드와 채점 기록은 이 브라우저에만 저장돼요. · <a href="index.html">대시보드</a>
+      <a class="back" id="back" href="index.html"><img src="assets/img/ku-emblem.png" width="180" height="240" alt=""><span>SW 테스트 준비</span></a>
+      <div class="seg tabs-m" role="group" aria-label="보기"><button type="button" data-pane="left" aria-pressed="true">문제</button><button type="button" data-pane="code" aria-pressed="false">코드</button><button type="button" data-pane="res" aria-pressed="false">결과</button></div>
+      <nav class="dock" aria-label="실습 도구">
+        <button class="b" type="button" id="q-prev" aria-label="이전 문제">‹<span class="w"> 이전</span></button>
+        <button class="b" type="button" data-view="list" aria-pressed="false">목록</button>
+        <button class="b" type="button" data-view="note" aria-pressed="false">핵심 정리</button>
+        <a class="b book" id="q-book" href="files/ds-algo-concept.pdf" target="_blank" rel="noopener" hidden>개념서</a>
+        <button class="b" type="button" id="btn-in" aria-pressed="false">입력</button>
+        <hr>
+        <button class="run" type="button" id="btn-run" title="Ctrl + Enter">▶ 실행</button>
+        <button class="submit" type="button" id="btn-submit" title="Ctrl + Shift + Enter">제출</button>
+        <hr>
+        <button class="b" type="button" id="q-next" aria-label="다음 문제"><span class="w">다음 </span>›</button>
+      </nav>
+      <span class="keys"><kbd>Ctrl</kbd> <kbd>Enter</kbd> 실행 · <kbd>Shift</kbd> 더하면 제출</span>
     </footer>
-  </main>
+  </div>
 </body>
 </html>

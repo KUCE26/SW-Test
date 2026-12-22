@@ -1,0 +1,404 @@
+6
+add 5
+add 2
+add 5
+ends
+has 5
+has 3
+=====
+4
+ends
+del 1
+add 1
+del 1
+=====
+1
+has 100
+=====
+5
+add 7
+ends
+del 7
+ends
+has 7
+=====
+5
+add 9
+add 9
+add 9
+del 9
+has 9
+=====
+190
+del 2
+add 2
+add 18
+add 13
+ends
+add 19
+ends
+del 18
+add 8
+add 6
+add 7
+has 3
+ends
+add 7
+ends
+has 11
+has 3
+add 10
+add 1
+add 3
+del 11
+ends
+has 8
+has 3
+add 20
+ends
+add 13
+add 4
+add 19
+add 3
+add 20
+add 2
+del 3
+add 16
+ends
+add 7
+ends
+del 10
+del 16
+has 12
+add 12
+add 11
+del 6
+del 19
+add 15
+add 16
+has 17
+del 19
+add 5
+add 9
+has 1
+add 18
+add 13
+add 14
+add 20
+add 7
+ends
+add 3
+add 15
+has 2
+add 19
+del 11
+ends
+add 3
+add 3
+has 16
+has 18
+ends
+del 16
+ends
+del 10
+ends
+add 17
+has 15
+add 5
+ends
+has 2
+add 6
+add 1
+has 8
+add 5
+del 18
+ends
+add 17
+has 6
+add 14
+add 14
+ends
+ends
+add 18
+add 1
+ends
+add 7
+del 19
+has 2
+add 8
+add 20
+add 10
+add 13
+del 1
+add 12
+add 13
+add 8
+has 7
+del 4
+has 15
+del 14
+del 17
+ends
+ends
+del 13
+ends
+ends
+add 20
+del 9
+add 14
+ends
+add 15
+del 4
+add 13
+ends
+add 19
+ends
+del 12
+add 9
+ends
+add 5
+has 17
+add 14
+add 2
+has 8
+ends
+has 15
+add 5
+add 20
+ends
+ends
+has 12
+has 8
+add 6
+ends
+del 14
+has 16
+ends
+has 20
+ends
+has 13
+has 20
+add 18
+del 17
+has 6
+add 3
+has 6
+add 14
+ends
+ends
+ends
+del 1
+del 7
+add 13
+ends
+add 10
+ends
+add 11
+add 8
+add 15
+ends
+has 13
+has 19
+add 12
+del 1
+ends
+has 3
+add 9
+has 6
+del 9
+add 8
+has 4
+ends
+ends
+ends
+add 9
+has 2
+del 20
+add 16
+ends
+del 11
+add 3
+has 5
+add 14
+=====
+180
+add 79
+has 97
+add 42
+ends
+has 54
+add 25
+add 52
+del 87
+ends
+add 52
+has 50
+add 69
+add 81
+add 86
+ends
+ends
+ends
+del 85
+has 31
+add 96
+ends
+has 91
+add 55
+ends
+add 85
+add 87
+add 38
+del 65
+del 51
+has 7
+add 93
+add 14
+add 50
+del 92
+del 61
+has 75
+add 77
+has 6
+del 21
+add 37
+has 66
+has 94
+add 5
+del 4
+del 61
+add 81
+ends
+add 7
+ends
+add 40
+add 5
+has 74
+add 70
+ends
+add 81
+add 6
+del 55
+add 80
+add 87
+del 100
+add 8
+add 7
+ends
+add 71
+has 20
+ends
+add 32
+add 77
+del 36
+add 23
+ends
+add 48
+ends
+del 64
+has 96
+has 51
+add 16
+add 62
+add 93
+add 83
+add 12
+ends
+has 47
+del 86
+del 13
+add 13
+add 54
+has 97
+del 90
+add 23
+has 57
+add 32
+add 61
+add 71
+add 78
+add 94
+ends
+del 36
+del 71
+del 67
+add 52
+add 36
+has 94
+add 32
+ends
+del 40
+ends
+add 28
+add 48
+add 83
+add 74
+del 90
+add 23
+has 19
+del 44
+del 21
+del 98
+add 35
+has 10
+del 54
+del 49
+del 45
+add 98
+ends
+add 88
+del 56
+ends
+add 61
+ends
+add 2
+has 59
+ends
+add 22
+add 79
+ends
+add 2
+add 7
+del 12
+add 81
+add 26
+add 43
+add 66
+has 13
+ends
+add 15
+del 87
+ends
+add 42
+add 52
+has 23
+has 14
+add 31
+add 35
+ends
+add 75
+add 36
+del 98
+has 38
+has 74
+add 70
+ends
+has 85
+add 81
+del 3
+add 91
+del 45
+has 79
+has 73
+has 21
+add 19
+add 5
+has 71
+ends
+has 41
+ends
+add 83
+add 29
+add 44
+add 72
+add 10

@@ -1,5 +1,5 @@
 4
-alice 90
+anna 90
 bob 85
 carol 90
 dave 70
@@ -10,7 +10,7 @@ amy 50
 kim 50
 =====
 1
-rabbit 100
+mina 100
 =====
 5
 b 0
