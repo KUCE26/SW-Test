@@ -37,7 +37,8 @@ python3 pages.py                           # 두 책의 PDF 를 files/ 로 옮�
 | `index.html?cpp=1~10` | 대시보드의 C++ 문법 1~10장 |
 | `index.html?unit=0~12` | 대시보드. 0 = 워밍업, 1~12 = 유형별 단원. 값이 없으면 아직 끝나지 않은 첫 줄 |
 | `index.html?step=1~4` | 대시보드의 SWEA 로드맵 1~4단계 |
-| `practice.html?set=N&q=K` | 실습 화면. 워밍업은 `set=12`(기초프로그래밍 때 번호 그대로), 유형별 단원은 `set=101~112`, C++ 문법은 `set=151~160` |
+| `unit.html?cpp=1~10` · `unit.html?unit=0~12` | 단원 쪽. 설명 영상(속도 0.75~2배, 첫 화면 사이트의 강의 영상과 같은 모양) · 핵심 정리 · 개념서 · 문제 목록. 끝에 `#note` 를 붙이면 핵심 정리부터 |
+| `practice.html?set=N&q=K` | 실습 화면(문제 · 코드 · 채점만). 워밍업은 `set=12`(기초프로그래밍 때 번호 그대로), 유형별 단원은 `set=101~112`, C++ 문법은 `set=151~160` |
 
 옛 주소(`/Basic-Programming/index.html?track=ct`, `/Basic-Programming/practice.html?set=12&q=K`)로 오면 여기로 넘어와요.
 
@@ -86,4 +87,4 @@ SWEA 로드맵 목록은 `assets/index.js` 의 `ROADMAP` 에 있어요.
 
 ## 디자인
 
-`assets/dash.css` 는 KUCE26 사이트 공통 정본의 사본이라 여기서 고치지 않아요. 대시보드만의 스타일은 `assets/site.css` 에 있어요. 실습 화면은 화면을 꽉 채우는 유리 창 모양이라 공통 양식을 쓰지 않고 `assets/ide.css` 하나만 써요.
+`assets/dash.css` 는 KUCE26 사이트 공통 정본의 사본이라 여기서 고치지 않아요. 대시보드와 단원 쪽만의 스타일은 `assets/site.css` 에 있어요. 실습 화면은 화면을 꽉 채우는 유리 창 모양이라 공통 양식을 쓰지 않고 `assets/ide.css` 하나만 써요.
