@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SW 테스트 준비 · KUCE26</title>
+  <meta name="description" content="삼성 SW역량테스트 A형 준비 — C++ 워밍업 8문제를 브라우저에서 바로 풀고 채점하고, SWEA 방학특강 35문제를 C++로 다시 푸는 로드맵">
+  <meta name="theme-color" content="#72081f">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/dash.css?v=1797934475">
+  <link rel="stylesheet" href="assets/site.css?v=1797934475">
+  <script defer src="assets/problems.js?v=1797934475"></script>
+  <script defer src="assets/common.js?v=1797934475"></script>
+  <script defer src="assets/index.js?v=1797934475"></script>
+</head>
+<body class="sw-index">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">개인 학습 기록</span>
+      </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="index.html" aria-current="page">대시보드</a>
+        <a href="practice.html?set=12&amp;q=1">실습</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; <a href="/personal.html">개인 작업</a> &nbsp;›&nbsp; SW 테스트 준비</nav>
+    <h1 class="hero-title">SW 테스트 준비&ensp;SW TEST</h1>
+    <p class="hero-lead">삼성 SW역량테스트 A형을 준비해요. C++ 워밍업으로 손을 풀고, 풀어 본 SWEA 문제를 C++로 다시 풀어요.</p>
+    <div class="hero-rule" aria-hidden="true">
+      <svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg>
+    </div>
+
+    <div class="cols">
+      <!-- 왼쪽: 사이트 소개 · 내 기록 -->
+      <div class="col col-l">
+        <section class="gold-card" aria-label="사이트 소개">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="gc-head">
+            <span class="gc-title">SW 테스트 준비</span>
+            <span class="gc-sub">개인 작업 · 실습 사이트</span>
+          </div>
+          <p>아는 문제를 C++로 다시 풀면서<br>언어 차이에만 집중해요</p>
+          <div class="pills"><span class="pill">C++</span><span class="pill">STL</span><span class="pill">SWEA</span><span class="pill">자동 채점</span></div>
+        </section>
+        <h2 class="sec" id="rec-h">MY RECORD (내 기록)</h2>
+        <section class="panel log grow" aria-labelledby="rec-h">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="kv-list" id="record"></div>
+          <div class="toolrow">
+            <p class="toolnote">통과 기록 · 체크 · 작성 중인 코드는 <b>이 브라우저에만</b> 저장돼요. 다른 기기에서는 처음부터 시작해요.</p>
+            <div class="tools"><button class="tool" type="button" id="reset">기록 초기화</button></div>
+          </div>
+        </section>
+        <section class="totals" aria-label="전체 규모">
+          <i class="wire pr b" aria-hidden="true"></i>
+          <div><span class="k">워밍업</span><span class="v" id="t-warm">–</span></div>
+          <div><span class="k">SWEA</span><span class="v" id="t-swea">–</span></div>
+        </section>
+      </div>
+
+      <!-- 가운데: 고른 단계의 안내 · 할 일 -->
+      <div class="col col-c">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first" id="featured">FEATURED: <span id="h1" aria-live="polite"></span></h2>
+        <section class="panel grow" aria-labelledby="featured">
+          <i class="wire pl" aria-hidden="true"></i>
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="well text">
+            <noscript><p class="para">대시보드를 보려면 JavaScript를 켜 주세요.</p></noscript>
+            <p class="para lead" id="lead"></p>
+            <div class="view" id="view"></div>
+          </div>
+          <div class="panel-foot"><span id="foot-note"></span><a class="btn-link" id="go" href="practice.html?set=12&amp;q=1">실습 열기 →</a></div>
+        </section>
+      </div>
+
+      <!-- 오른쪽: 목차(워밍업 → SWEA 네 단계) · 시험 정보 -->
+      <div class="col col-r">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first tight" id="toc-h">CONTENTS (목차)</h2>
+        <p class="note">위에서부터 순서대로 풀어요</p>
+        <div class="rows">
+          <i class="wire pl" aria-hidden="true"></i>
+          <div class="rows" id="steps" role="group" aria-labelledby="toc-h"></div>
+        </div>
+        <h2 class="sec" id="info-h">SAMSUNG SW TEST (시험 정보)</h2>
+        <section class="side" aria-labelledby="info-h">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <div class="kv-list facts">
+            <div class="kv"><div class="kv-line"><span class="k">A형 = <b>완전탐색 · 시뮬레이션 · BFS/DFS · 백트래킹</b></span></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">STL 사용 가능 (B형과 다름)</span></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">g++ <b>-std=c++17 -O2</b> 로 실행</span></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">기말 끝난 뒤 시작, 월·수 2시간</span></div><div class="kv-hair"></div></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 아래: 일러두기 -->
+      <div class="col col-g">
+        <h2 class="sec" id="howto-h">GUIDE (일러두기)</h2>
+        <section class="howto" aria-labelledby="howto-h">
+          <div class="sub-panel"><h3>이렇게 쓰세요</h3><ol><li>C 기말이 끝난 주부터 <b>워밍업 8문제</b>를 두 세션 안에 끝내요. C 에서 바뀌는 건 입출력과 STL 뿐이에요.</li><li>SWEA 문제는 <b>코드를 치기 전에 입출력 예시를 손으로 따라가</b> 보세요. 삼성 유형은 조건 하나 놓치면 끝이에요.</li><li>30분 넘게 막히면 풀이를 보고, <b>다음 세션 첫 15분에 다시</b> 풀어요.</li><li>모의 SW 역량테스트 단계(4단계)부터는 SWEA 에서 시간을 재고 푸세요. A형은 보통 3시간에 1~2문제예요.</li></ol></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="foot">C++ 워밍업은 새로 만든 문제예요. SWEA 문제 목록은 solving club 「26년 차세대통신 SW 방학특강」 기준이고, 문제 본문은 SWEA 에서 풀어요. C++ 코드는 실행할 때만 godbolt.org 로 보내 컴파일해요 (g++, -std=c++17).<br>기록은 이 브라우저에만 저장돼요.</footer>
+    <nav class="foot-nav" aria-label="쪽 이동"><a href="/personal.html">← 개인 작업</a><a href="#toc-h">목차로 ↑</a></nav>
+  </main>
+</body>
+</html>
