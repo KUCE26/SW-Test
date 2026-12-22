@@ -127,7 +127,7 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 .u-card img { flex: none; width: 132px; height: auto; border-radius: var(--r-s); }
 .uc-t { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; line-height: 1.5; color: var(--ink-4); }
 .uc-t b { font-size: 13px; font-weight: 700; color: var(--ink); }
-.uc-t b span { margin-left: 4px; font-weight: 600; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.uc-t b span { font-weight: 600; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
 .uc-go { margin: 0 8px 0 auto; font-weight: 700; color: var(--gold); }
 
 /* ── 단원 쪽 (unit.html) ──
