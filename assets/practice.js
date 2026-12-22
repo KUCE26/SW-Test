@@ -22,7 +22,9 @@
   /* ── 화면 취향: 칸 크기·글자 (이 브라우저에만 저장) ── */
   var UKEY = 'sw.ui.v1', ui = {};
   try { ui = JSON.parse(localStorage.getItem(UKEY)) || {}; } catch (e) {}
-  function keep(k, v) { ui[k] = v; try { localStorage.setItem(UKEY, JSON.stringify(ui)); } catch (e) {} }
+  function keep(k, v) {   // 다른 쪽(단원 쪽의 영상 속도)에서 바꾼 취향을 지우지 않게 다시 읽고 고쳐요
+    try { ui = JSON.parse(localStorage.getItem(UKEY)) || ui; } catch (e) {}
+    ui[k] = v; try { localStorage.setItem(UKEY, JSON.stringify(ui)); } catch (e) {} }
   /* ── 언어: 고른 언어를 기억해요. C++ 문법 문제는 C++ 만 ── */
   var MODE = { cpp: ['main.cpp', 'c_cpp', 'C++'], c: ['main.c', 'c_cpp', 'C'], py: ['main.py', 'python', 'Python'] };
   var START = { c: '#include <stdio.h>\n\nint main(void) {\n    // 여기에 코드를 작성하세요.\n\n    return 0;\n}\n', py: '# 여기에 코드를 작성하세요.\n# 입력을 읽는 방법은 위의 「입출력 예제」에 있어요.\n\n' };

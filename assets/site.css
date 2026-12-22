@@ -153,6 +153,7 @@ a.row:hover, a.row:focus-visible { border-left-color: var(--cream-on); box-shado
 .u-main .howto.text { flex-direction: column; flex-wrap: nowrap; gap: 18px; }
 .u-next { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .u-next #next { margin-left: auto; }
+#title:focus:not(:focus-visible) { outline: none; }
 @media (max-width: 900px) { .u-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {   /* 휴대폰: 영상을 되도록 넓게, 카드는 그림을 줄이고 제목만 */
   .u-panel { padding: 16px 12px 12px; }

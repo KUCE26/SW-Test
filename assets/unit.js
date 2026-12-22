@@ -15,8 +15,9 @@
   /* 화면 취향(언어 · 영상 속도)은 실습 화면과 같은 자리에 기억해요 */
   function ui() { try { return JSON.parse(localStorage.getItem('sw.ui.v1')) || {}; } catch (e) { return {}; } }
   function keep(k, v) { var u = ui(); u[k] = v; try { localStorage.setItem('sw.ui.v1', JSON.stringify(u)); } catch (e) {} }
-  var codeLang = /^(c|py)$/.test(ui().lang) ? ui().lang : 'cpp';
-  var rate = RATES.indexOf(ui().rate) < 0 ? 1 : ui().rate;
+  var codeLang, rate;
+  function taste() { var u = ui(); codeLang = /^(c|py)$/.test(u.lang) ? u.lang : 'cpp'; rate = RATES.indexOf(u.rate) < 0 ? 1 : u.rate; }
+  taste();
 
   var kind, K, no, S, V, mat;
   function url(n, m) { return 'unit.html?' + kind + '=' + n + (m === 'note' ? '#note' : ''); }
@@ -112,10 +113,10 @@
   ['prev', 'next'].forEach(function (id) {
     $(id).onclick = function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // 새 탭으로 열기는 그대로
-      e.preventDefault(); go(+this.getAttribute('data-no')); window.scrollTo(0, 0);
+      e.preventDefault(); go(+this.getAttribute('data-no')); window.scrollTo(0, 0); $('title').focus({ preventScroll: true });
     };
   });
   window.addEventListener('popstate', function () { read(); render(); });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) render(); });   // 실습에서 돌아왔을 때 통과 표시
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { taste(); render(); } });   // 실습에서 돌아왔을 때 통과 표시 · 고른 언어
   read(); render();
 })();
