@@ -6,7 +6,7 @@ int rightChild[101];
 
 void preorder(int node) {
     if (node == 0) return;
-    cout << node << " "; // 나 먼저
+    cout << node << " "; // 자신 먼저
     preorder(leftChild[node]);
     preorder(rightChild[node]);
 }
@@ -22,7 +22,7 @@ void postorder(int node) {
     if (node == 0) return;
     postorder(leftChild[node]);
     postorder(rightChild[node]);
-    cout << node << " "; // 나는 마지막
+    cout << node << " "; // 자신은 마지막
 }
 
 int main() {

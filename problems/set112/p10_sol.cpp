@@ -8,11 +8,11 @@ using namespace std;
 int main() {
     int n, m, k;
     cin >> n >> m >> k;
-    vector<bool> isShop(n + 1, false);
+    vector<bool> isOffice(n + 1, false);
     for (int i = 0; i < k; i++) {
-        int shop;
-        cin >> shop;
-        isShop[shop] = true;
+        int office;
+        cin >> office;
+        isOffice[office] = true;
     }
     vector<vector<pair<int, long long>>> edge(n + 1);
     for (int i = 0; i < m; i++) {
@@ -22,10 +22,10 @@ int main() {
         edge[a].push_back({b, c});
         edge[b].push_back({a, c});
     }
-    // 상태 번호 = 장소 * 3 + 할인권 (0: 없음, 1: 가짐, 2: 씀)
+    // 상태 번호 = 도시 * 3 + 할인권 (0: 없음, 1: 가짐, 2: 씀)
     vector<long long> dist((n + 1) * 3, -1);
     priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
-    int start = 1 * 3 + (isShop[1] ? 1 : 0);
+    int start = 1 * 3 + (isOffice[1] ? 1 : 0);
     dist[start] = 0;
     pq.push({0, start});
     while (!pq.empty()) {
@@ -41,7 +41,7 @@ int main() {
                 if (use == 1 && coupon != 1) continue; // 가지고 있어야 사용
                 long long nd = d + (use == 1 ? price / 2 : price);
                 int after = (use == 1) ? 2 : coupon;
-                if (after == 0 && isShop[next]) after = 1; // 찻집에서 받기
+                if (after == 0 && isOffice[next]) after = 1; // 발급소에서 받기
                 int state = next * 3 + after;
                 if (dist[state] == -1 || nd < dist[state]) {
                     dist[state] = nd;

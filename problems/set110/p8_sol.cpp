@@ -6,25 +6,25 @@ using namespace std;
 
 int main() {
     int n, k;
-    long long queen;
-    cin >> n >> k >> queen;
+    long long must;
+    cin >> n >> k >> must;
     vector<long long> x(n);
     for (int i = 0; i < n; i++) cin >> x[i];
     sort(x.begin(), x.end());
-    int q = lower_bound(x.begin(), x.end(), queen) - x.begin();
+    int q = lower_bound(x.begin(), x.end(), must) - x.begin();
     long long low = 1, high = x[n - 1] - x[0], answer = 0;
     while (low <= high) {
         long long gap = (low + high) / 2;
-        int count = 1; // 여왕의 자리
-        long long last = queen;
-        for (int i = q + 1; i < n; i++) { // 오른쪽으로 놓기
+        int count = 1; // 필수 위치
+        long long last = must;
+        for (int i = q + 1; i < n; i++) { // 오른쪽으로 설치
             if (x[i] - last >= gap) {
                 count++;
                 last = x[i];
             }
         }
-        last = queen;
-        for (int i = q - 1; i >= 0; i--) { // 왼쪽으로 놓기
+        last = must;
+        for (int i = q - 1; i >= 0; i--) { // 왼쪽으로 설치
             if (last - x[i] >= gap) {
                 count++;
                 last = x[i];

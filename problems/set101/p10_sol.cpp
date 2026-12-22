@@ -24,9 +24,9 @@ int main() {
                     for (int d = s * 4; d < s * 4 + 4; d++)
                         for (int t = 1; t <= len; t++)
                             sum += a[r + dr[d] * t][c + dc[d] * t];
-                    int score = sum - cost * len;
-                    if (score > best) {  // 클 때만 갱신
-                        best = score;
+                    int profit = sum - cost * len;
+                    if (profit > best) {  // 클 때만 갱신
+                        best = profit;
                         shape = (s == 0) ? '+' : 'X';
                         bl = len;
                         br = r + 1;

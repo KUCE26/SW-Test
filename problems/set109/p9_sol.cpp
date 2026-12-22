@@ -4,7 +4,7 @@
 using namespace std;
 
 pair<int, int> job[1005];  // (점수, 마감)
-int room[1005];            // 시간마다 더 할 수 있는 심부름 수
+int room[1005];            // 시간마다 더 처리할 수 있는 작업 수
 
 int main() {
     int n, d, k, b;
@@ -13,7 +13,7 @@ int main() {
     for (int i = 0; i < max(b, 1); i++) {
         int t;
         cin >> t;
-        if (t > 0) room[t] = 0;  // 차 마시는 시간
+        if (t > 0) room[t] = 0;  // 점검 시간
     }
     for (int i = 0; i < n; i++) cin >> job[i].second >> job[i].first;
     sort(job, job + n);

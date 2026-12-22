@@ -17,7 +17,7 @@ void solve(int start, int cnt) {
     }
     for (int i = start; i < n; i++) {
         pick[cnt] = num[i];
-        solve(i + 1, cnt + 1);  // 다음에는 i 뒤의 손님만 골라요
+        solve(i + 1, cnt + 1);  // 다음에는 i 뒤의 제품만 골라요
     }
 }
 

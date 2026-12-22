@@ -2,7 +2,7 @@
 using namespace std;
 
 int h, w, k;
-int board[5][5];  // 1이면 나무 또는 이미 타일이 놓인 칸
+int board[5][5];  // 1이면 기둥 또는 이미 타일이 놓인 칸
 long long answer = 0;
 
 // 첫 칸(읽는 순서로 가장 앞) 말고 더 덮는 칸들: 막대 2가지, ㄱ자 4가지
@@ -14,7 +14,7 @@ bool isEmpty(int r, int c) {
     return r >= 0 && r < h && c >= 0 && c < w && board[r][c] == 0;
 }
 
-void solve(int pos, int pebble) {
+void solve(int pos, int single) {
     while (pos < h * w && board[pos / w][pos % w] == 1) pos++;
     if (pos == h * w) {
         answer++;
@@ -23,7 +23,7 @@ void solve(int pos, int pebble) {
     int r = pos / w;
     int c = pos % w;
     board[r][c] = 1;
-    if (pebble < k) solve(pos + 1, pebble + 1);  // 조약돌
+    if (single < k) solve(pos + 1, single + 1);  // 한 칸 타일
     for (int s = 0; s < 6; s++) {
         bool ok = true;
         for (int i = 0; i < cnt[s]; i++) {
@@ -31,7 +31,7 @@ void solve(int pos, int pebble) {
         }
         if (!ok) continue;
         for (int i = 0; i < cnt[s]; i++) board[r + dr[s][i]][c + dc[s][i]] = 1;
-        solve(pos + 1, pebble);
+        solve(pos + 1, single);
         for (int i = 0; i < cnt[s]; i++) board[r + dr[s][i]][c + dc[s][i]] = 0;
     }
     board[r][c] = 0;

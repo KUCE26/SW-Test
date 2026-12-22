@@ -3,7 +3,7 @@ using namespace std;
 
 int parent[100001];
 int member[100001];
-long long score[100001];
+long long capacity[100001];
 
 int findRoot(int x) {
     if (parent[x] == x) return x;
@@ -14,7 +14,7 @@ int main() {
     int n, q, limit;
     cin >> n >> q >> limit;
     for (int i = 1; i <= n; i++) {
-        cin >> score[i];
+        cin >> capacity[i];
         parent[i] = i;
         member[i] = 1;
     }
@@ -26,15 +26,15 @@ int main() {
             cin >> a >> b;
             a = findRoot(a);
             b = findRoot(b);
-            if (a == b || member[a] + member[b] > limit) continue; // 정원 초과는 거절
+            if (a == b || member[a] + member[b] > limit) continue; // 최대 서버 수를 넘으면 거절
             parent[a] = b;
             member[b] += member[a];
-            score[b] += score[a];
+            capacity[b] += capacity[a];
         } else {
             int a;
             cin >> a;
             a = findRoot(a);
-            cout << member[a] << " " << score[a] << "\n";
+            cout << member[a] << " " << capacity[a] << "\n";
         }
     }
     return 0;

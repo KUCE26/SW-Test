@@ -1,0 +1,37 @@
+2
+open the main door
+hello
+=====
+1
+a
+=====
+3
+check every line
+read the whole input
+x y z
+=====
+2
+two  spaces  here
+same same
+=====
+20
+data end
+data data end
+data data data end
+data data data data end
+data data data data data end
+data end
+data data end
+data data data end
+data data data data end
+data data data data data end
+data end
+data data end
+data data data end
+data data data data end
+data data data data data end
+data end
+data data end
+data data data end
+data data data data end
+data data data data data end

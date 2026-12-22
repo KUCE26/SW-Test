@@ -13,7 +13,7 @@ void solve(int r, int sum) {
         return;
     }
     for (int c = 0; c < n; c++) {
-        if (used[c] || cost[r][c] == -1) continue;  // 맡은 일, 못 하는 일 제외
+        if (used[c] || cost[r][c] == -1) continue;  // 배정된 작업, 처리할 수 없는 작업 제외
         used[c] = true;
         solve(r + 1, sum + cost[r][c]);
         used[c] = false;

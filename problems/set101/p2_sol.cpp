@@ -16,7 +16,7 @@ int main() {
     for (int d = 0; d < 4; d++) {
         int nr = r + dr[d];
         int nc = c + dc[d];
-        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;  // 밭 밖은 건너뜀
+        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;  // 격자 밖은 건너뜀
         sum += a[nr][nc];
     }
     cout << sum << "\n";

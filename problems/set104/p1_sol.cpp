@@ -7,9 +7,9 @@ int main() {
     cin >> n;
     stack<int> st;
     for (int i = 0; i < n; i++) {
-        int card;
-        cin >> card;
-        st.push(card);
+        int box;
+        cin >> box;
+        st.push(box);
     }
     while (!st.empty()) {
         int x = st.top(); st.pop();

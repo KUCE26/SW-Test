@@ -8,7 +8,7 @@ int main() {
     int n;
     cin >> n;
     string text;
-    stack<pair<char, char>> history;  // (한 일, 글자)
+    stack<pair<char, char>> history;  // (명령, 글자)
     for (int i = 0; i < n; i++) {
         char cmd;
         cin >> cmd;

@@ -11,7 +11,7 @@ int main() {
     deque<int> mx, mn;  // 번호 저장: 맨 앞이 구간의 최댓값 / 최솟값
     int left = 0, best = 0, start = 0;
     for (int r = 0; r < n; r++) {
-        if (h[r] == 0) {  // 웅덩이 다음부터 새로 시작
+        if (h[r] == 0) {  // 측정 실패 지점 다음부터 새로 시작
             mx.clear();
             mn.clear();
             left = r + 1;

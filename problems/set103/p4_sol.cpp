@@ -10,7 +10,7 @@ int main() {
     for (int i = 1; i <= c; i++) {
         count[pos]++;
         last = pos + 1;
-        if (i % t == 0) dir = -dir;  // 카드를 준 뒤 방향 바꿈
+        if (i % t == 0) dir = -dir;  // 작업을 배정한 뒤 방향 바꿈
         pos = (pos + dir * jump + n) % n;  // 음수가 되지 않게 n 더하기
     }
     for (int i = 0; i < n; i++) {

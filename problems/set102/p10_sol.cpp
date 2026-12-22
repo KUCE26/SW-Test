@@ -11,7 +11,7 @@ int main() {
             cin >> a[i][j];
 
     int best = -1000000;
-    for (int mask = 0; mask < (1 << n); mask++) {  // 뒤집을 행을 먼저 정해요
+    for (int mask = 0; mask < (1 << n); mask++) {  // 반전할 행을 먼저 정해요
         int score = 0;
         for (int i = 0; i < n; i++)
             if (mask & (1 << i)) score -= rowCost;

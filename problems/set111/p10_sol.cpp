@@ -4,7 +4,7 @@ using namespace std;
 
 int parent[100001];
 long long member[100001];
-long long joinedPairs = 0; // 서로 갈 수 있는 섬 쌍의 수
+long long joinedPairs = 0; // 서로 갈 수 있는 도시 쌍의 수
 
 int findRoot(int x) {
     if (parent[x] == x) return x;
@@ -24,24 +24,24 @@ int main() {
     int n, m, k;
     cin >> n >> m >> k;
     vector<int> from(m), to(m), order(k);
-    vector<bool> broken(m, false);
+    vector<bool> closed(m, false);
     for (int i = 0; i < m; i++) cin >> from[i] >> to[i];
     for (int i = 0; i < k; i++) {
         cin >> order[i];
         order[i]--;
-        broken[order[i]] = true;
+        closed[order[i]] = true;
     }
     for (int i = 1; i <= n; i++) {
         parent[i] = i;
         member[i] = 1;
     }
     for (int i = 0; i < m; i++) {
-        if (!broken[i]) unite(from[i], to[i]); // 끝까지 남는 다리
+        if (!closed[i]) unite(from[i], to[i]); // 끝까지 남는 도로
     }
     long long all = (long long)n * (n - 1) / 2;
     vector<long long> answer(k);
-    int cut = -1; // 1번과 N번이 처음 끊기는 붕괴 차례
-    for (int i = k - 1; i >= 0; i--) { // 거꾸로 다시 놓기
+    int cut = -1; // 1번과 N번이 처음 끊기는 폐쇄 차례
+    for (int i = k - 1; i >= 0; i--) { // 거꾸로 다시 잇기
         answer[i] = all - joinedPairs;
         bool before = findRoot(1) == findRoot(n);
         unite(from[order[i]], to[order[i]]);

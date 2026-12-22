@@ -18,7 +18,7 @@ int main() {
         else if (cmd[i] == 'D') nr++;
         else if (cmd[i] == 'L') nc--;
         else nc++;
-        // 밖인지 먼저 보고 그다음 돌인지 검사
+        // 밖인지 먼저 보고 그다음 바위인지 검사
         if (nr < 0 || nr >= n || nc < 0 || nc >= m || a[nr][nc] == '#') {
             skip++;
             continue;

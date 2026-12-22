@@ -7,7 +7,7 @@ int main() {
     int n, m;
     cin >> n >> m;
     vector<int> after[1001];
-    int indegree[1001] = {0}; // 아직 안 끝난 앞 일의 수
+    int indegree[1001] = {0}; // 아직 빌드하지 않은 선행 모듈의 수
     for (int i = 0; i < m; i++) {
         int a, b;
         cin >> a >> b;

@@ -15,7 +15,7 @@ int main() {
         c[i]--;
     }
     while (t--) {
-        int weight[20][20] = {};  // 이번 초에 새로 만드는 판
+        int weight[20][20] = {};  // 이번 초에 새로 만드는 격자
         int dirSum[20][20] = {};
         for (int i = 0; i < k; i++) {
             int nr = r[i] + dr[d[i]], nc = c[i] + dc[d[i]];
@@ -27,7 +27,7 @@ int main() {
             weight[nr][nc] += w[i];
             dirSum[nr][nc] += d[i];
         }
-        k = 0;  // 판에 남은 것만 다시 목록으로
+        k = 0;  // 격자에 남은 것만 다시 목록으로
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 if (weight[i][j] == 0) continue;

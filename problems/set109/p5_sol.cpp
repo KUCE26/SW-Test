@@ -8,7 +8,7 @@ int main() {
     int n;
     cin >> n;
     for (int i = 0; i < n; i++) cin >> t[i];
-    sort(t, t + n);  // 빨리 끝나는 손님부터
+    sort(t, t + n);  // 처리 시간이 짧은 작업부터
     long long now = 0;
     long long total = 0;
     for (int i = 0; i < n; i++) {

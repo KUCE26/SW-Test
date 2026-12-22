@@ -19,8 +19,8 @@ int main() {
         cin >> a >> b >> c;
         dist[a][b] = min(dist[a][b], c); // 한 방향, 가장 짧은 것
     }
-    int home[101];
-    for (int i = 0; i < f; i++) cin >> home[i];
+    int place[101];
+    for (int i = 0; i < f; i++) cin >> place[i];
     for (int k = 1; k <= n; k++) { // 거쳐 가는 곳이 바깥
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= n; j++) {
@@ -32,7 +32,7 @@ int main() {
     long long bestTime = FAR;
     for (int v = 1; v <= n; v++) {
         long long latest = 0;
-        for (int i = 0; i < f; i++) latest = max(latest, dist[home[i]][v]);
+        for (int i = 0; i < f; i++) latest = max(latest, dist[place[i]][v]);
         if (latest < bestTime) { // 같으면 작은 번호 유지
             bestTime = latest;
             best = v;

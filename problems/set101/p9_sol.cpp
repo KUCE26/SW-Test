@@ -13,7 +13,7 @@ int main() {
     while (q--) {
         char cmd;
         cin >> cmd;
-        int b[10][10];  // 바뀐 판을 따로 만들어요
+        int b[10][10];  // 바뀐 배열을 따로 만들어요
         int nn = n, nm = m;
         if (cmd == 'T') swap(nn, nm);
         int x = 0, k = 0;
@@ -23,7 +23,7 @@ int main() {
         }
         for (int i = 0; i < nn; i++) {
             for (int j = 0; j < nm; j++) {
-                // 새 칸 (i, j)에 올 수를 옛 판에서 가져오기
+                // 새 칸 (i, j)에 올 수를 옛 배열에서 가져오기
                 if (cmd == 'H') b[i][j] = a[i][m - 1 - j];
                 else if (cmd == 'V') b[i][j] = a[n - 1 - i][j];
                 else if (cmd == 'T') b[i][j] = a[j][i];

@@ -5,7 +5,7 @@ using namespace std;
 
 int a[205];
 int pre[205];      // 누적 합
-int dp[205][205];  // dp[l][r]: l~r 덩이를 하나로 만드는 최소 힘
+int dp[205][205];  // dp[l][r]: l~r 더미를 하나로 만드는 최소 비용
 
 int main() {
     int n;
@@ -20,8 +20,8 @@ int main() {
             int r = l + len - 1;
             dp[l][r] = 1000000000;
             for (int k = l; k < r; k++) {
-                int x = pre[k] - pre[l - 1];  // 왼쪽 덩이 무게
-                int y = pre[r] - pre[k];      // 오른쪽 덩이 무게
+                int x = pre[k] - pre[l - 1];  // 왼쪽 더미 무게
+                int y = pre[r] - pre[k];      // 오른쪽 더미 무게
                 int cost = dp[l][k] + dp[k + 1][r] + x + y + abs(x - y);
                 dp[l][r] = min(dp[l][r], cost);
             }

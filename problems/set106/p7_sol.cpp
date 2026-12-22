@@ -23,7 +23,7 @@ int main() {
                 sr = i;
                 sc = j;
             }
-            if (grid[i][j] == 'E') {  // 거꾸로: 도착점에서 출발
+            if (grid[i][j] == 'E') {  // 거꾸로: 도착 칸에서 출발
                 dist[i][j] = 0;
                 q.push({i, j});
             }

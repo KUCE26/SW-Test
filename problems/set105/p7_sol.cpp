@@ -9,7 +9,7 @@ bool hasCycle;
 void dfs(int v, int parent) {
     visited[v] = true;
     for (int next = 1; next <= n; next++) {
-        if (!adj[v][next] || next == parent) continue;  // 온 길은 제외
+        if (!adj[v][next] || next == parent) continue;  // 지나온 케이블은 제외
         if (visited[next]) hasCycle = true;
         else dfs(next, v);
     }
@@ -26,7 +26,7 @@ int main() {
     int count = 0;
     for (int v = 1; v <= n; v++) {
         if (visited[v]) continue;
-        hasCycle = false;  // 구역마다 새로 시작
+        hasCycle = false;  // 네트워크마다 새로 시작
         dfs(v, 0);
         if (hasCycle) count++;
     }

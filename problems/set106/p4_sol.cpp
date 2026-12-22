@@ -24,7 +24,7 @@ int main() {
         int r = q.front().first;
         int c = q.front().second;
         q.pop();
-        for (int d = 0; d < 8; d++) {  // 점프 8가지
+        for (int d = 0; d < 8; d++) {  // 비행 8가지
             int nr = r + dr[d];
             int nc = c + dc[d];
             if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;

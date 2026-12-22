@@ -12,7 +12,7 @@ int main() {
     cin >> n >> m;
     string grid[30];
     int dist[30][30];
-    pair<int, int> door[10][2];  // 숫자별 두 거울 위치
+    pair<int, int> gate[10][2];  // 숫자별 두 장치의 위치
     int cnt[10] = {0};
     queue<pair<int, int>> q;
     int er = 0, ec = 0;
@@ -29,7 +29,7 @@ int main() {
                 er = i;
                 ec = j;
             }
-            if (x >= '1' && x <= '9') door[x - '0'][cnt[x - '0']++] = {i, j};
+            if (x >= '1' && x <= '9') gate[x - '0'][cnt[x - '0']++] = {i, j};
         }
     }
     while (!q.empty()) {
@@ -46,9 +46,9 @@ int main() {
         }
         char x = grid[r][c];
         if (x >= '1' && x <= '9') {
-            for (int k = 0; k < 2; k++) {  // 짝 거울로 건너가기
-                int nr = door[x - '0'][k].first;
-                int nc = door[x - '0'][k].second;
+            for (int k = 0; k < 2; k++) {  // 짝 장치로 이동
+                int nr = gate[x - '0'][k].first;
+                int nc = gate[x - '0'][k].second;
                 if (dist[nr][nc] != -1) continue;
                 dist[nr][nc] = dist[r][c] + 1;
                 q.push({nr, nc});

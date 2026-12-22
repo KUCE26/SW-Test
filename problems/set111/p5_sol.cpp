@@ -23,7 +23,7 @@ int main() {
         cin >> a >> b;
         a = findRoot(a);
         b = findRoot(b);
-        if (a == b) continue; // 이미 같은 무리
+        if (a == b) continue; // 이미 같은 그룹
         parent[a] = b;
         member[b] += member[a];
         biggest = max(biggest, member[b]);

@@ -3,7 +3,7 @@
 #include <vector>
 using namespace std;
 
-struct Road {
+struct Line {
     int a, b;
     long long cost;
 };
@@ -15,39 +15,39 @@ int findRoot(int x) {
     return parent[x] = findRoot(parent[x]);
 }
 
-bool cheaper(const Road& x, const Road& y) {
+bool cheaper(const Line& x, const Line& y) {
     return x.cost < y.cost;
 }
 
 int main() {
     int n, m, k;
     cin >> n >> m >> k;
-    vector<Road> roads;
+    vector<Line> lines;
     for (int i = 1; i <= n; i++) {
-        long long well;
-        cin >> well;
-        if (well >= 0) roads.push_back({0, i, well}); // 우물 = 0번(지하수)과 잇기
+        long long generator;
+        cin >> generator;
+        if (generator >= 0) lines.push_back({0, i, generator}); // 발전기 = 0번(전력원)과 잇기
     }
     for (int i = 0; i < m; i++) {
-        Road r;
+        Line r;
         cin >> r.a >> r.b >> r.cost;
-        roads.push_back(r);
+        lines.push_back(r);
     }
     for (int i = 0; i < k; i++) {
         int a, b;
         cin >> a >> b;
-        roads.push_back({a, b, 0}); // 이미 놓인 수로는 공짜
+        lines.push_back({a, b, 0}); // 이미 놓인 송전선은 비용 0
     }
     for (int i = 0; i <= n; i++) parent[i] = i;
-    sort(roads.begin(), roads.end(), cheaper);
+    sort(lines.begin(), lines.end(), cheaper);
     long long total = 0;
     int joined = 0;
-    for (int i = 0; i < (int)roads.size(); i++) {
-        int a = findRoot(roads[i].a);
-        int b = findRoot(roads[i].b);
+    for (int i = 0; i < (int)lines.size(); i++) {
+        int a = findRoot(lines[i].a);
+        int b = findRoot(lines[i].b);
         if (a == b) continue;
         parent[a] = b;
-        total += roads[i].cost;
+        total += lines[i].cost;
         joined++;
     }
     if (joined == n) cout << total << "\n";

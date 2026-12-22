@@ -10,7 +10,7 @@ int dc[4] = {0, 0, -1, 1};
 void dfs(int r, int c, int got) {
     if (grid[r][c] == 2) got++;
     if (r == n - 1 && c == m - 1) {
-        if (got == total) ways++;  // 당근을 다 챙긴 길만
+        if (got == total) ways++;  // 점검 지점을 모두 지난 경로만
         return;
     }
     visited[r][c] = true;

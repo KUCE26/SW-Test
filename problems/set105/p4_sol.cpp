@@ -25,7 +25,7 @@ int main() {
     int count = 0;
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
-            if (grid[i][j] == 1 && !visited[i][j]) {  // 새 무리 발견
+            if (grid[i][j] == 1 && !visited[i][j]) {  // 새 묶음 발견
                 count++;
                 dfs(i, j);
             }

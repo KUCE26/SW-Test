@@ -11,7 +11,7 @@ void solve(int idx, int sum) {
         return;
     }
     solve(idx + 1, sum + w[idx]);
-    solve(idx + 1, sum);  // 담지 않고 다음 과자로
+    solve(idx + 1, sum);  // 담지 않고 다음 상자로
 }
 
 int main() {

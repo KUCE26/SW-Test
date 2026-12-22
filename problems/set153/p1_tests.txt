@@ -1,0 +1,14 @@
+4
+t c s t
+=====
+3
+x t y
+=====
+1
+s
+=====
+5
+z z z z z
+=====
+12
+c c t s q c t s s t c w

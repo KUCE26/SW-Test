@@ -15,8 +15,8 @@ int main() {
     for (int i = 0; i < p; i++) cin >> pr[i] >> pc[i];
 
     while (t--) {
-        for (int i = 0; i < p; i++) a[pr[i] - 1][pc[i] - 1] += s;  // 1) 새기
-        int change[10][10] = {};  // 2) 변화량만 따로 모으기
+        for (int i = 0; i < p; i++) a[pr[i] - 1][pc[i] - 1] += s;  // 1) 누출
+        int change[10][10] = {};  // 2) 확산: 변화량만 따로 모으기
         for (int r = 0; r < n; r++) {
             for (int c = 0; c < m; c++) {
                 for (int k = 0; k < 4; k++) {
@@ -31,7 +31,7 @@ int main() {
         }
         for (int r = 0; r < n; r++)
             for (int c = 0; c < m; c++)
-                if (a[r][c] >= 0) a[r][c] = max(0, a[r][c] + change[r][c] - e);  // 3) 마르기
+                if (a[r][c] >= 0) a[r][c] = max(0, a[r][c] + change[r][c] - e);  // 3) 증발
     }
     int total = 0, big = 0;
     for (int r = 0; r < n; r++) {

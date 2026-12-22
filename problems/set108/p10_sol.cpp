@@ -21,7 +21,7 @@ int main() {
     for (int mask = 0; mask < (1 << n); mask++) {
         for (int v = 0; v < n; v++) dp[mask][v] = INF;
     }
-    dp[1][0] = 0;  // 성만 들른 상태
+    dp[1][0] = 0;  // 물류 센터만 들른 상태
     for (int mask = 1; mask < (1 << n); mask++) {
         for (int u = 0; u < n; u++) {
             if (dp[mask][u] == INF) continue;

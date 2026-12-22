@@ -1,0 +1,284 @@
+5
+order nut 2
+order bolt 2
+order pin 1
+serve
+order pin 3
+=====
+4
+serve
+cancel gear
+order gear 1
+cancel gear
+=====
+1
+serve
+=====
+5
+order a 1
+order b 1
+order a 1
+serve
+serve
+=====
+6
+order x 5
+order y 4
+cancel x
+order x 1
+serve
+serve
+=====
+130
+order bolt 5
+order nut 3
+order gear 3
+order nut 3
+cancel nut
+order gear 3
+order nut 5
+cancel pipe
+order pipe 3
+cancel pin
+serve
+order pipe 1
+serve
+order pipe 3
+order pipe 3
+serve
+serve
+order bolt 5
+order pipe 3
+cancel gear
+order bolt 4
+order nut 3
+order gear 5
+order wire 2
+order wire 3
+order nut 4
+cancel pin
+order pipe 4
+cancel pipe
+order wire 1
+order bolt 1
+order pin 5
+cancel pipe
+order bolt 5
+cancel pin
+cancel pin
+serve
+cancel bolt
+order gear 3
+order gear 4
+order wire 2
+order wire 1
+order bolt 4
+cancel gear
+serve
+order pin 2
+order pin 1
+order pipe 1
+serve
+order wire 2
+order nut 1
+cancel pin
+serve
+cancel pin
+order pipe 2
+cancel pipe
+cancel gear
+serve
+order pin 3
+order pipe 5
+serve
+order gear 4
+order pin 3
+order pin 4
+order bolt 3
+order bolt 4
+order bolt 5
+cancel gear
+serve
+order pin 4
+order pipe 1
+cancel bolt
+order pin 5
+order pin 3
+cancel pin
+serve
+cancel pipe
+order gear 1
+serve
+serve
+serve
+cancel pipe
+serve
+order gear 5
+serve
+serve
+order pin 5
+order pin 5
+order pipe 4
+serve
+serve
+cancel wire
+order nut 2
+order pin 2
+order pipe 2
+serve
+serve
+serve
+order wire 2
+order bolt 5
+order bolt 2
+serve
+cancel nut
+order wire 3
+cancel bolt
+serve
+serve
+order gear 5
+order pipe 4
+order gear 2
+cancel pin
+serve
+order pin 4
+serve
+order pipe 3
+order nut 3
+order bolt 3
+order wire 4
+order wire 5
+order bolt 1
+order pin 5
+order nut 1
+cancel gear
+serve
+serve
+serve
+order gear 2
+order pin 2
+cancel bolt
+cancel bolt
+=====
+120
+order ypaqwqf 3
+order zrsbfyb 4
+order osprly 1
+serve
+serve
+order ccql 3
+order zrsbfyb 4
+order xwcnkqru 2
+serve
+order ccql 3
+order tpszo 4
+cancel pkzg
+order xwcnkqru 3
+serve
+order pkzg 3
+order zrsbfyb 2
+order wyanoxkc 5
+order ccql 1
+order tpszo 3
+order pkzg 3
+serve
+order qjsu 3
+order bivv 5
+order uazvum 5
+cancel xwqnh
+serve
+order tpszo 1
+order f 5
+serve
+order osprly 3
+order s 5
+order osprly 3
+order s 4
+order vzu 1
+cancel f
+order xwcnkqru 3
+order mewthp 1
+order f 3
+cancel geksxlie
+order qjsu 1
+cancel s
+cancel f
+cancel vzu
+order vzu 5
+cancel u
+cancel bivv
+serve
+order uazvum 1
+order xwqnh 2
+order kll 2
+order zrsbfyb 4
+cancel pkzg
+order osprly 3
+order vzu 4
+order vzu 5
+order bivv 5
+serve
+order zrsbfyb 3
+order osprly 1
+order kll 1
+cancel pkzg
+serve
+order ypaqwqf 3
+serve
+order xwcnkqru 1
+order osprly 4
+order uazvum 5
+order sawgqp 4
+serve
+serve
+order f 4
+order tpszo 2
+serve
+order bivv 5
+order geksxlie 1
+cancel pkzg
+order xwcnkqru 5
+cancel qjsu
+order xwcnkqru 4
+serve
+order qjsu 1
+cancel s
+order u 1
+order xwqnh 4
+serve
+order tpszo 5
+serve
+order qjsu 4
+order ccql 1
+serve
+serve
+cancel pkzg
+order qjsu 4
+order osprly 4
+order sawgqp 2
+cancel mewthp
+serve
+order osprly 4
+order xwqnh 2
+serve
+serve
+order u 2
+order geksxlie 2
+order f 1
+order s 3
+order mewthp 5
+order u 2
+order s 2
+order u 1
+order geksxlie 4
+cancel bivv
+order pkzg 4
+order vzu 2
+order geksxlie 5
+order ccql 5
+serve
+order zrsbfyb 5
+order uazvum 1
+order wyanoxkc 1
+order ypaqwqf 4

@@ -9,7 +9,7 @@ int main() {
     int n, m, k, len;
     string a[10];
     cin >> n >> m >> k >> len;
-    int pr[12], pc[12], p = 0;  // 받침대 위치
+    int pr[12], pc[12], p = 0;  // 설치 지점의 위치
     for (int i = 0; i < n; i++) {
         cin >> a[i];
         for (int j = 0; j < m; j++) {
@@ -23,7 +23,7 @@ int main() {
     int best = 0;
     for (int mask = 0; mask < (1 << p); mask++) {
         int used = 0;
-        bool lit[10][10] = {};  // 경우마다 새로 끄기
+        bool lit[10][10] = {};  // 경우마다 새로 시작
         for (int i = 0; i < p; i++) {
             if (!(mask & (1 << i))) continue;
             used++;

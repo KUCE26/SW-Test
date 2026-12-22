@@ -15,9 +15,9 @@ void solve(int depth) {
         found++;
         return;
     }
-    for (int c = 1; c <= n; c++) {
-        if (depth > 0 && path[depth - 1] == c) continue;  // 바로 앞 화단과 같은 색은 건너뜀
-        path[depth] = c;  // 다음 색을 넣으면 덮어써져요
+    for (int p = 1; p <= n; p++) {
+        if (depth > 0 && path[depth - 1] == p) continue;  // 바로 앞 시간대와 같은 제품은 건너뜀
+        path[depth] = p;  // 다음 제품을 넣으면 덮어써져요
         solve(depth + 1);
     }
 }

@@ -31,15 +31,15 @@ long long shortest(int start, int goal) {
 }
 
 int main() {
-    int m, home, shop;
-    cin >> n >> m >> home >> shop;
+    int m, depot, store;
+    cin >> n >> m >> depot >> store;
     for (int i = 0; i < m; i++) {
         int a, b, c;
         cin >> a >> b >> c;
         edge[a].push_back({b, c}); // 한 방향
     }
-    long long go = shortest(home, shop);
-    long long back = shortest(shop, home);
+    long long go = shortest(depot, store);
+    long long back = shortest(store, depot);
     if (go == -1 || back == -1) cout << -1 << "\n";
     else cout << go + back << "\n";
     return 0;

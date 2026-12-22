@@ -14,9 +14,9 @@ int main() {
     vector<int> indegree(n + 1, 0);
     for (int i = 0; i < m; i++) {
         int a, b;
-        long long rest;
-        cin >> a >> b >> rest;
-        after[a].push_back({b, rest});
+        long long delay;
+        cin >> a >> b >> delay;
+        after[a].push_back({b, delay});
         indegree[b]++;
     }
     queue<int> q;
